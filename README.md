@@ -28,6 +28,41 @@ The project extends the base paper's lightweight CNN and evaluates it across tra
 7. **Explainability and dataset-shift analysis:** Apply LIME and SHAP to representative correctly and incorrectly classified samples. Compare predictive performance and feature-attribution patterns across datasets, using a simple top-k feature-overlap measure as an exploratory indicator of explanation consistency.
 8. **Result analysis:** Identify where the lightweight model generalizes or degrades, relate changes to dataset characteristics, and document limitations and possible future improvements.
 
+## Training and Evaluation
+
+The training runner accepts a local JSON configuration that points to datasets without adding those datasets to Git. CSV files can be labeled by a column; a directory or ZIP archive can instead use the parent folder of each CSV as its label. Use `label_map` to map dataset-specific labels to the same explicitly agreed class names across domains. Cross-dataset evaluation stops with an error if fewer than two labels overlap.
+
+The local midterm capture is labeled by network protocol, while the 5G archive is labeled by application folder. Those label types are not interchangeable; use the intended Unicauca/UTMobileTraffic2021 application labels or a documented, semantically valid class mapping before comparing domains.
+
+Example configuration (replace paths and labels with the available, verified datasets):
+
+```json
+{
+  "source": {
+    "name": "Unicauca",
+    "path": "path/to/source.csv",
+    "label_column": "application",
+    "label_map": {"source-label-a": "class-a", "source-label-b": "class-b"}
+  },
+  "targets": [
+    {
+      "name": "5G",
+      "path": "path/to/5g-traffic.zip",
+      "label_source": "parent_directory",
+      "label_map": {"app-a": "class-a", "app-b": "class-b"}
+    }
+  ]
+}
+```
+
+Run the DSC-CNN and conventional CNN baseline from the project root:
+
+```bash
+python train_and_eval.py --config path/to/experiment.json --output-dir results
+```
+
+Use `--xai` to additionally run SHAP/LIME analysis for the DSC-CNN. Results and checkpoints are written to the ignored `results/` directory. Feature imputation and standardization are fitted only on source-domain training data and then reused for the source test split and target domains. The runner caps CSV input per class by default; adjust `--max-rows-per-class` and `--chunk-size` to fit available memory.
+
 ## Tools and Requirements
 
 ### Hardware
