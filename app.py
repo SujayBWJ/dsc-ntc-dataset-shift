@@ -431,13 +431,8 @@ def main() -> None:
             "binary-task result. If a label says DHCP, that means Dynamic Host Configuration Protocol traffic.</div>",
             unsafe_allow_html=True,
         )
-        if model_choice == "XGBoost":
-            st.info(
-                "XGBoost example playback is not available in the current saved experiment "
-                "because only aggregate seed results and timings were exported."
-            )
-        else:
-            st.write("")
+        st.write("")
+        if model_choice != "XGBoost":
             if f"sample_number_{dataset}_{model_choice}" not in st.session_state:
                 st.session_state[f"sample_number_{dataset}_{model_choice}"] = 1
             number_key = f"sample_number_{dataset}_{model_choice}"
@@ -471,6 +466,39 @@ def main() -> None:
                     "DHCP means Dynamic Host Configuration Protocol: it commonly assigns devices "
                     "an IP address and network settings."
                 )
+            if predicted_label != true_label:
+                st.warning(
+                    f"This example was predicted as {predicted_label}, but the true label was {true_label}."
+                )
+        else:
+            number_key = f"sample_number_xgb_{dataset}"
+            if number_key not in st.session_state:
+                st.session_state[number_key] = 1
+            prev_col, number_col, next_col = st.columns([1, 3, 1])
+            if prev_col.button("Previous", key=f"xgb_sample_prev_{dataset}"):
+                st.session_state[number_key] = max(1, st.session_state[number_key] - 1)
+            chosen_number = number_col.number_input(
+                "Example number",
+                min_value=1,
+                max_value=len(sample_features),
+                key=number_key,
+            )
+            if next_col.button("Next", key=f"xgb_sample_next_{dataset}"):
+                st.session_state[number_key] = min(
+                    len(sample_features),
+                    st.session_state[number_key] + 1,
+                )
+            row_index = int(chosen_number) - 1
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Predicted class", class_names[int(predictions[row_index])])
+            c2.metric("Model confidence", f"{confidences[row_index]:.3%}")
+            c3.metric(
+                "This example",
+                "Correct" if predictions[row_index] == sample_labels[row_index] else "Incorrect",
+            )
+            true_label = class_names[int(sample_labels[row_index])]
+            predicted_label = class_names[int(predictions[row_index])]
+            st.write(f"Example {row_index + 1} — True label: **{true_label}**")
             if predicted_label != true_label:
                 st.warning(
                     f"This example was predicted as {predicted_label}, but the true label was {true_label}."
