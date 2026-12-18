@@ -336,6 +336,193 @@ Tabs:
   including XGBoost.
 - **Glossary:** plain-English terms.
 
+### 13.1 Overview tab
+
+**Purpose:** orient the user before they interpret individual metrics.
+
+The Overview tab:
+
+1. shows the dashboard title and startup instructions;
+2. summarizes the currently selected dataset and model;
+3. provides a three-step route for using the dashboard;
+4. for Unicauca, shows the focused task summary/accuracy;
+5. for neural packet datasets, can show within-dataset accuracy, parameter count,
+   and FLOPs/sample.
+
+The user should read this tab first because the repository contains several
+different tasks. The 97% Unicauca number is not the same task as a 141-class
+Unicauca reconstruction or an exact paper reproduction.
+
+Code locations: the `with overview:` block in `app.py`, plus `load_bundle()`
+and `load_real_metrics()`.
+
+### 13.2 Results tab
+
+**Purpose:** show aggregate performance and confidence/calibration for the
+selected model/task.
+
+For neural DSC-CNN/Baseline selections, the tab can display:
+
+- saved within-dataset or task metrics;
+- mean confidence;
+- sample accuracy;
+- confidence minus accuracy;
+- ECE.
+
+For Unicauca XGBoost, the tab loads `results-unicauca-binary/result.json`
+and presents the focused binary-task accuracy and saved calibration values.
+
+For packet XGBoost, the tab loads
+`results-final-v2/report/cross_dataset_xgb/evaluation.json` and builds a table
+of within-dataset and target/cross-dataset accuracy, seed standard deviation,
+training time, and inference time.
+
+What to interpret:
+
+- accuracy: fraction of test examples predicted correctly;
+- mean confidence: average maximum model probability;
+- sample accuracy: correctness on the loaded sample set;
+- confidence minus accuracy: aggregate confidence/calibration gap;
+- ECE: confidence bin error, generally lower is better.
+
+This tab should not be read as if every metric applies to every task. In
+particular, within-dataset and cross-dataset accuracy answer different questions.
+
+Code locations: `with results:` in `app.py`; `load_real_metrics()`;
+`confidence_summary()`; `_evaluate()` in `train_and_eval.py`; XGBoost
+`_metrics()` and summaries in `cross_dataset_xgb.py`.
+
+### 13.3 Try a sample tab
+
+**Purpose:** inspect one saved test example instead of only looking at aggregate
+metrics.
+
+Controls:
+
+- Previous/Next or an example-number control;
+- a row index derived from the selected control;
+- saved prediction;
+- true label;
+- model confidence;
+- correct/incorrect status.
+
+For neural models, `app.py` loads saved test features/labels and runs the
+checkpoint model in inference mode. For XGBoost, it loads the seed-0
+`model.joblib`, `sample_data.npz`, and feature names, calls `predict_proba()`,
+and derives the selected row.
+
+What to interpret:
+
+- “Predicted class” is the model's answer;
+- “True label” is the known answer for that saved row;
+- “Confidence” is the model's probability for the selected/predicted answer;
+- “Correct/Incorrect” compares prediction and true label.
+
+Changing the example number should change the selected row. It should not change
+the aggregate 97% or other overall task metric.
+
+Code locations: `load_bundle()`, `load_xgb_bundle()`, `predict()`,
+`predict_probabilities()`, and `with sample:` in `app.py`.
+
+### 13.4 Explain prediction tab
+
+**Purpose:** show which features or feature directions contributed to one
+prediction.
+
+Controls:
+
+- selected example number;
+- SHAP/TreeSHAP calculation for the chosen row;
+- a bar or force-style explanation, depending on implementation.
+
+For neural saved checkpoints, the app uses SHAP/KernelExplainer-like logic in
+`explain_sample()` and evaluates the selected probability/output.
+
+For XGBoost, the app uses `shap.TreeExplainer(model)` on saved transformed test
+features. For binary XGBoost, SHAP values are interpreted for the selected
+predicted/output class.
+
+What to interpret:
+
+- positive values generally push the selected output in a positive direction;
+- negative values generally push it in the opposite direction;
+- absolute magnitude indicates influence for the selected row/output;
+- SHAP does not prove causation;
+- correlated features can share or distort explanations.
+
+The tab does not prove that a feature is the real-world cause of traffic
+behavior.
+
+Code locations: `explain_sample()` and `with explain:` in `app.py`, and the
+SHAP export/usage in `explainability_v2.py` and XGBoost artifact loading.
+
+### 13.5 Research findings tab
+
+**Purpose:** compare experimental scopes and place model results in the project
+story.
+
+The tab combines or displays:
+
+- neural within-dataset summaries;
+- neural target/cross-dataset summaries;
+- XGBoost within-dataset summaries;
+- XGBoost target/cross-dataset summaries;
+- Unicauca focused XGBoost where included;
+- training/inference time for XGBoost.
+
+Users should distinguish:
+
+- within-dataset/source holdout;
+- target/cross-dataset;
+- bidirectional transfer pairs;
+- Unicauca tasks;
+- classical XGBoost versus neural DSC/baseline.
+
+The tab also should surface dataset limitations, especially 5G capture
+confounding if applicable.
+
+Code locations: `with findings:` in `app.py`,
+`results-final-v2/report/cross_dataset/evaluation.json`,
+`results-final-v2/report/cross_dataset_xgb/evaluation.json`, and
+`results-unicauca-binary/result.json`.
+
+### 13.6 Glossary tab
+
+**Purpose:** explain technical and network terms for a user who is not familiar
+with the project.
+
+The glossary should define, for example:
+
+- accuracy;
+- confidence;
+- ECE;
+- balanced accuracy;
+- macro F1;
+- within-dataset;
+- cross-dataset;
+- dataset shift;
+- SHAP;
+- parameters;
+- FLOPs;
+- packet and flow;
+- DHCP, DNS, HTTP/HTTPS, TLS/SSL, NetBIOS, and TCP flags.
+
+Users should open each term and read the short definition and, where provided,
+the practical example or interpretation.
+
+Code location: `with glossary:` in `app.py`.
+
+### 13.7 Tab/session caveats
+
+If a tab appears to “not change”:
+
+- verify the sidebar dataset/model selection;
+- verify the example-number control and rerun state;
+- distinguish “saved aggregate 97%” from “one-row prediction”;
+- check that the running Streamlit process is serving the updated repository;
+- hard-refresh after code updates;
+- for XGBoost SHAP/sample, verify model and `.npz`/JSON artifacts exist.
+
 XGBoost is added to the model selector. For Unicauca XGBoost, the app loads
 the focused binary model and samples. For packet XGBoost, the app loads
 the seed-0 saved model/sample for the selected transfer pair.
