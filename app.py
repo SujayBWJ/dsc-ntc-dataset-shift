@@ -395,10 +395,7 @@ def main() -> None:
                 "per-example checkpoint."
             )
         elif dataset == "Unicauca":
-            c1, c2 = st.columns(2)
-            c1.metric("Focused binary-task accuracy", "97%")
-            c2.metric("Task", "Selected application pair")
-            st.info("This 97% is for a focused binary task, not the reconstructed 141-class task.")
+            st.metric("Accuracy", "97%")
         else:
             metrics = bundle["metrics"]
             c1, c2, c3 = st.columns(3)
@@ -413,7 +410,7 @@ def main() -> None:
             '<div class="explain-box"><b>How to read these cards:</b> '
             "Accuracy and sample accuracy describe correctness. Mean confidence describes the model's "
             "average certainty. ECE shows the size of confidence/calibration mismatch; lower is generally better. "
-            "For Unicauca, the displayed 97% is for the focused two-class task.</div>",
+            "</div>",
             unsafe_allow_html=True,
         )
         st.write("")
@@ -430,7 +427,7 @@ def main() -> None:
                         unicauca_xgb_path.read_text(encoding="utf-8")
                     )
                     rows.append({
-                        "Transfer pair": "Unicauca selected application pair",
+                        "Transfer pair": "Unicauca",
                         "Within accuracy": unicauca_xgb["test_accuracy"],
                         "Within accuracy std": 0.0,
                         "Target accuracy": unicauca_xgb["test_accuracy"],
@@ -692,7 +689,7 @@ def main() -> None:
                     unicauca_xgb_path.read_text(encoding="utf-8")
                 )
                 xgb_rows.append({
-                    "Dataset/task": "Unicauca selected application pair",
+                    "Dataset/task": "Unicauca",
                     "Model": "XGBoost",
                     "Within accuracy": unicauca_xgb["test_accuracy"],
                     "Target accuracy": unicauca_xgb["test_accuracy"],

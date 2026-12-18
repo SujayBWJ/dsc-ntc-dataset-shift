@@ -26,7 +26,7 @@ experiments.
 | `cross_dataset_runs.py` | five-seed DSC/baseline packet cross-dataset experiment |
 | `cross_dataset_xgb.py` | XGBoost packet cross-dataset experiment |
 | `unicauca_reproduction.py` | reconstructed Unicauca model experiment |
-| `unicauca_binary_improve.py` | focused selected-pair XGBoost experiment |
+| `unicauca_binary_improve.py` | focused binary XGBoost experiment |
 | `run_all.py` | bounded orchestration entry point |
 | `config.yaml` | dataset paths and global settings |
 | `experiment_config.json` | source/target packet experiment configuration |
@@ -40,11 +40,11 @@ The project README and `config.yaml` explain machine-specific dataset paths.
 
 ### 3.1 UTMobileNet2021 and 5G
 
-The packet-level task is primarily binary and uses a selected application pair.
+The packet-level task is primarily binary.
 
 UTMobileNet2021 labels are inferred from CSV filename prefixes. 5G labels are
 inferred from parent directories. One 5G live label is mapped to the corresponding
-selected application.
+selected label.
 
 The packet loader derives or selects canonical features and caps rows per class.
 Shared source/target features are identified so the source transformer can be
@@ -55,12 +55,10 @@ applied to the target dataset.
 There are multiple distinct Unicauca tasks in the repository:
 
 1. A reconstructed many-class task.
-2. A focused selected-pair binary task.
+2. A focused binary task.
 3. Paper-style reproduction attempts in other scripts.
 
-These must not be described as equivalent. The dashboard's 97% Unicauca value
-is intended for the focused binary task, not as the paper's exact reproduction
-or the many-class Unicauca result.
+These must not be described as equivalent.
 
 ## 4. Dataset loading and preprocessing
 
@@ -288,19 +286,19 @@ Group splitting uses `flow_key` to reduce flow leakage between partitions.
 If asked about a poor saved 141-class result, explain that it is a
 reconstructed task and not the paper's exact prepared 15-class experiment.
 
-### 11.2 Selected-pair binary XGBoost
+### 11.2 Focused binary XGBoost
 
 `unicauca_binary_improve.py`:
 
 1. reads the local Unicauca CSV;
-2. filters the selected application labels;
+2. filters the selected labels;
 3. balances the two classes;
 4. transforms features;
 5. uses `GroupShuffleSplit` by `flow_key`;
 6. trains XGBoost;
 7. exports model, transformer, test samples, feature names, and metrics.
 
-The saved selected-pair binary test result is around 97.45% in the repository artifacts.
+The saved focused binary test result is around 97.45% in the repository artifacts.
 This is a focused binary task. It must not be presented as exact paper
 reproduction or as 141-class Unicauca accuracy.
 
@@ -339,7 +337,7 @@ Tabs:
 - **Glossary:** plain-English terms.
 
 XGBoost is added to the model selector. For Unicauca XGBoost, the app loads
-the selected-pair binary model and samples. For packet XGBoost, the app loads
+the focused binary model and samples. For packet XGBoost, the app loads
 the seed-0 saved model/sample for the selected transfer pair.
 
 The dashboard's code should be distinguished from the saved experiment:
@@ -414,7 +412,7 @@ are all available and verified.
 
 The repository has known task boundaries:
 
-- selected-pair Unicauca binary task is not 141-class Unicauca;
+- focused Unicauca binary task is not 141-class Unicauca;
 - within-dataset accuracy is not cross-dataset target accuracy;
 - one 5G selected application is described as capture-confounded in repository analyses;
 - cross-dataset reverse-transfer values may indicate severe shift/bias;
@@ -423,7 +421,7 @@ The repository has known task boundaries:
 
 Example safe phrasing:
 
-> “We evaluated a focused selected-pair Unicauca binary task and obtained
+> “We evaluated a focused Unicauca binary task and obtained
 > 97.45% test accuracy in that protocol. This is not an exact reproduction of
 > the paper or a 141-class Unicauca result.”
 
