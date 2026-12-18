@@ -5,6 +5,7 @@ scikit-learn
 joblib
 shap
 lime
+xgboost
 matplotlib
 seaborn
 streamlit

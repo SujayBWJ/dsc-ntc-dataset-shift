@@ -37,6 +37,7 @@ def main() -> None:
         "--per-class-cap", "200", "--epochs", "12",
     )
     _run("cross_dataset_runs.py")
+    _run("cross_dataset_xgb.py")
     _run("generate_final_reports.py")
     _run("diagnose_unicauca.py")
     _run("explainability_v2.py")

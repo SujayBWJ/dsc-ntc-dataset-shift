@@ -433,6 +433,32 @@ def main() -> None:
             st.info("Within-dataset = train and test from the same source task. Target = test on another dataset.")
             st.warning("All 5G Netflix samples in the evaluated captures came from one capture file.")
 
+        xgb_path = REPORT / "cross_dataset_xgb" / "evaluation.json"
+        if xgb_path.is_file():
+            st.markdown("### Third-model comparison: XGBoost")
+            st.markdown(
+                "XGBoost is a classical gradient-boosted-tree model. "
+                "It is compared using the same datasets, labels, features, and seeds "
+                "where applicable. Neural parameter/FLOP counts are not directly comparable "
+                "to tree-model structure."
+            )
+            xgb = json.loads(xgb_path.read_text(encoding="utf-8"))
+            xgb_rows = []
+            for pair, pair_result in xgb["results"].items():
+                xgb_rows.append({
+                    "Transfer pair": pair,
+                    "Model": "XGBoost",
+                    "Within accuracy": pair_result["within_summary"]["accuracy"]["mean"],
+                    "Target accuracy": pair_result["target_summary"]["accuracy"]["mean"],
+                    "Mean training seconds": pair_result["mean_training_seconds"],
+                    "Mean inference seconds": pair_result["mean_inference_seconds"],
+                })
+            st.dataframe(
+                pd.DataFrame(xgb_rows),
+                hide_index=True,
+                use_container_width=True,
+            )
+
     with glossary:
         st.markdown("### Guide: terms and symbols")
         st.markdown('<p class="tabnote"><b>Purpose:</b> translate research terms into simple meanings.</p>', unsafe_allow_html=True)
