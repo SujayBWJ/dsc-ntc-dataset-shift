@@ -165,25 +165,25 @@ def main() -> None:
     st.markdown("""
     <style>
     html, body, [class*="css"] { font-family: Arial, sans-serif; }
-    .stApp { background:#f3f4f1 !important; color:#20231f !important; }
-    .block-container { max-width:1450px; padding-top:1.1rem; color:#20231f; }
-    [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p { color:#20231f; }
-    [data-testid="stSidebar"] { background:#20231f; }
-    [data-testid="stSidebar"] * { color:#f7f8f4 !important; }
-    [data-testid="stMetric"] { background:#ffffff !important; border:1px solid #dcddd6; border-radius:18px; padding:14px; }
-    [data-testid="stMetricLabel"], [data-testid="stMetricValue"], [data-testid="stMetricDelta"] { color:#20231f !important; }
-    .workspace-title { color:#20231f !important; font-size:1.65rem; font-weight:700; }
-    .ready { background:#e8f7c7; color:#314514; border-radius:999px; padding:7px 12px; font-size:.78rem; font-weight:700; }
-    .intro { background:#20231f; color:#ffffff; border-radius:22px; padding:18px 22px; margin:12px 0 16px; }
-    .intro h3 { margin:0 0 5px 0; color:#ffffff !important; }
-    .intro p { margin:0; color:#d9dbd4 !important; }
-    .step { background:#ffffff; color:#20231f; border:1px solid #dfe0d9; border-radius:16px; padding:14px; min-height:95px; }
-    .step b, .step span { color:#20231f; }
-    .stepnum { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#dff29b; color:#20231f; font-weight:700; margin-bottom:5px; }
-    .tabnote { color:#686a63; font-size:.9rem; margin:-5px 0 15px 0; }
-    .stTabs [data-baseweb="tab-list"] { gap:8px; background:#fff; border:1px solid #dedfd8; border-radius:999px; padding:5px; }
-    .stTabs [data-baseweb="tab"] { border-radius:999px; padding:8px 15px; }
-    .stTabs [aria-selected="true"] { background:#20231f !important; color:white !important; }
+    .stApp { background:#f4f7fb !important; color:#172033 !important; }
+    .block-container { max-width:1450px; padding-top:1.1rem; }
+    [data-testid="stSidebar"] { background:#172033; }
+    [data-testid="stSidebar"] * { color:#ffffff !important; }
+    [data-testid="stMetric"] { background:#ffffff !important; border:1px solid #d8e0ec; border-radius:14px; padding:14px; }
+    [data-testid="stMetricLabel"], [data-testid="stMetricValue"] { color:#172033 !important; }
+    .page-title { color:#172033; font-size:1.8rem; font-weight:700; }
+    .ready { background:#dff4ea; color:#176b52; border:1px solid #b9dfd1; border-radius:999px; padding:7px 12px; font-weight:700; text-align:center; }
+    .intro { background:#ffffff; border:1px solid #d8e0ec; border-left:6px solid #2878b5; border-radius:14px; padding:18px 22px; margin:12px 0 16px; }
+    .intro h3 { color:#172033; margin:0 0 5px; }
+    .intro p { color:#4b5568; margin:0; }
+    .step { background:#ffffff; color:#172033; border:1px solid #d8e0ec; border-radius:14px; padding:16px; min-height:105px; }
+    .stepnum { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#2878b5; color:#ffffff; font-weight:700; margin-bottom:6px; }
+    .tabnote { color:#566176; font-size:.94rem; margin:-5px 0 15px 0; }
+    .stTabs [data-baseweb="tab-list"] { gap:6px; background:#ffffff; border:1px solid #d8e0ec; border-radius:12px; padding:5px; }
+    .stTabs [data-baseweb="tab"] { border-radius:8px; padding:8px 14px; color:#344054; }
+    .stTabs [aria-selected="true"] { background:#2878b5 !important; color:#ffffff !important; }
+    .explain-box { background:#ffffff; border:1px solid #d8e0ec; border-radius:14px; padding:16px; }
+    .small-text { color:#566176; }
     </style>
     """, unsafe_allow_html=True)
 
@@ -213,7 +213,7 @@ def main() -> None:
     class_names = bundle["class_names"]
 
     title_column, status_column = st.columns([5, 1])
-    title_column.markdown('<div class="workspace-title">Traffic Lab</div>', unsafe_allow_html=True)
+    title_column.markdown('<div class="page-title">Traffic Lab</div>', unsafe_allow_html=True)
     status_column.markdown('<div class="ready" style="text-align:center;">Ready to explore</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="intro"><h3>Start here</h3>'
@@ -228,6 +228,13 @@ def main() -> None:
     with overview:
         st.markdown("### What are you looking at?")
         st.markdown('<p class="tabnote"><b>Purpose:</b> understand the current experiment and choose the next useful tab.</p>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="explain-box"><b>How to read this page:</b> '
+            "Accuracy tells you how often the model was correct. Confidence tells you how strongly "
+            "the model favored the answer it gave. These are related but not identical.</div>",
+            unsafe_allow_html=True,
+        )
+        st.write("")
         a, b, c = st.columns(3)
         a.markdown('<div class="step"><div class="stepnum">1</div><br><b>Choose</b><br>Pick a dataset and model in the sidebar.</div>', unsafe_allow_html=True)
         b.markdown('<div class="step"><div class="stepnum">2</div><br><b>Read Results</b><br>Compare accuracy and confidence.</div>', unsafe_allow_html=True)
@@ -247,6 +254,14 @@ def main() -> None:
     with results:
         st.markdown("### Accuracy and confidence")
         st.markdown('<p class="tabnote"><b>Purpose:</b> see how often the model is correct and whether confidence is reasonably calibrated.</p>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="explain-box"><b>How to read these cards:</b> '
+            "Accuracy and sample accuracy describe correctness. Mean confidence describes the model's "
+            "average certainty. ECE shows the size of confidence/calibration mismatch; lower is generally better. "
+            "For Unicauca, the displayed 97% is for the focused Netflix vs YouTube task.</div>",
+            unsafe_allow_html=True,
+        )
+        st.write("")
         if dataset == "Unicauca":
             path = ROOT / "results-unicauca-binary" / "result.json"
             if path.is_file():
@@ -269,6 +284,13 @@ def main() -> None:
     with sample:
         st.markdown("### Try one saved example")
         st.markdown('<p class="tabnote"><b>Purpose:</b> inspect one test row, the model prediction, and the true label.</p>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="explain-box"><b>How to use:</b> move the example number selector. '
+            "The predicted class is the model's answer. The true label is the known correct answer. "
+            "For datasets other than Unicauca, confidence is the probability assigned to the predicted class.</div>",
+            unsafe_allow_html=True,
+        )
+        st.write("")
         row_index = st.selectbox("Choose an example", range(len(sample_features)))
         c1, c2 = st.columns(2)
         c1.metric("Predicted class", class_names[int(predictions[row_index])])
@@ -278,6 +300,14 @@ def main() -> None:
     with explain:
         st.markdown("### Explain a prediction")
         st.markdown('<p class="tabnote"><b>Purpose:</b> see which input features most strongly influenced this prediction.</p>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="explain-box"><b>How to read SHAP:</b> choose an example, then calculate the explanation. '
+            "Positive bars generally pushed the selected output upward; negative bars pushed it downward. "
+            "The exact meaning depends on the predicted class and feature unit. SHAP is an explanation aid, "
+            "not proof that the model used a feature for a correct reason.</div>",
+            unsafe_allow_html=True,
+        )
+        st.write("")
         row_index = st.selectbox("Choose an example", range(len(sample_features)), key="shap_row")
         if st.button("Calculate explanation"):
             values = explain_sample(model, sample_features[:min(100, len(sample_features))], sample_features[row_index], int(predictions[row_index]))
@@ -292,6 +322,14 @@ def main() -> None:
     with findings:
         st.markdown("### Research findings")
         st.markdown('<p class="tabnote"><b>Purpose:</b> compare within-dataset results with cross-dataset transfer results.</p>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="explain-box"><b>How to compare:</b> within-dataset accuracy is a simpler test on '
+            "held-out rows from the training dataset. Target/cross-dataset accuracy trains on one network "
+            "dataset and tests on another, so lower numbers may indicate dataset shift rather than simply "
+            "a worse model.</div>",
+            unsafe_allow_html=True,
+        )
+        st.write("")
         result_path = REPORT / "cross_dataset" / "evaluation.json"
         if not result_path.is_file():
             st.error("Missing cross-dataset results.")
@@ -308,21 +346,68 @@ def main() -> None:
     with glossary:
         st.markdown("### Guide: terms and symbols")
         st.markdown('<p class="tabnote"><b>Purpose:</b> translate research terms into simple meanings.</p>', unsafe_allow_html=True)
+        st.info("Open a term below. The entries explain both common research words and network terms such as DHCP, DNS, TCP flags, flows, and packets.")
         terms = (
-            ("Accuracy", "How often the model is correct across test rows."),
-            ("Confidence", "How strongly the model favors its predicted class."),
-            ("ECE", "How far reported confidence is from observed correctness."),
-            ("Balanced accuracy", "Average accuracy across classes, so rare classes count equally."),
-            ("Macro F1", "Precision and recall combined across classes."),
-            ("Within-dataset", "Training and testing use splits from the same dataset."),
-            ("Cross-dataset", "Training on one dataset and testing on another."),
-            ("SHAP", "A method showing how much each input pushed a prediction up or down."),
-            ("Parameters", "The number of trainable weights in the model."),
-            ("FLOPs", "Approximate operations needed for one prediction."),
+            ("Accuracy",
+             "Accuracy is the percentage of test examples the model predicted correctly. "
+             "Example: 97 correct predictions out of 100 test examples = 97% accuracy."),
+            ("Confidence",
+             "Confidence is the model's estimated probability for its chosen answer. "
+             "A model that predicts 'Netflix' with 90% confidence is expressing more certainty "
+             "than one predicting Netflix with 55% confidence. It is not guaranteed to be correct."),
+            ("ECE",
+             "Expected Calibration Error (ECE) checks whether confidence matches real-world correctness. "
+             "If many predictions at about 80% confidence are correct 80% of the time, calibration is good. "
+             "Lower ECE is better."),
+            ("Balanced accuracy",
+             "Balanced accuracy averages the recall of each class. It is useful when classes have very "
+             "different numbers of examples, because a large class cannot dominate the result."),
+            ("Macro F1",
+             "Macro F1 computes precision and recall for each class, combines them into each class's F1 "
+             "score, then averages those scores equally. It is useful when all classes should matter equally."),
+            ("DHCP",
+             "DHCP is Dynamic Host Configuration Protocol. It automatically gives devices network settings "
+             "such as an IP address. DHCP traffic may appear as a protocol class in flow data."),
+            ("DNS",
+             "DNS translates names such as example.com into IP addresses. It is usually used before many "
+             "network services are contacted."),
+            ("HTTP / HTTPS",
+             "HTTP carries normal web traffic; HTTPS is HTTP protected by encryption. HTTPS often appears "
+             "as TLS or SSL in older datasets."),
+            ("TLS / SSL",
+             "TLS is the security protocol used to encrypt many modern connections. SSL is its older name. "
+             "Traffic datasets may list HTTPS traffic as TLS or SSL."),
+            ("NetBIOS",
+             "NetBIOS is a legacy local-network naming/session service used mainly in Windows environments."),
+            ("RST / ACK / SYN / FIN",
+             "These are TCP flags used to manage connections. SYN starts a connection, ACK acknowledges data, "
+             "RST forcibly resets/ends it, and FIN indicates a normal connection close."),
+            ("Flow",
+             "A flow is a grouped sequence of packets with shared connection characteristics, often the same "
+             "source, destination, ports, and protocol."),
+            ("Packet",
+             "A packet is one small unit of data sent across a network. A flow usually contains many packets."),
+            ("Within-dataset",
+             "The model is trained and tested using different rows from the same dataset/task. It does not test "
+             "whether the model works on a completely different dataset."),
+            ("Cross-dataset",
+             "The model is trained on one dataset and tested on another dataset. This is a dataset-shift test "
+             "and is usually harder."),
+            ("Dataset shift",
+             "Dataset shift means the data used in the real/test environment differs from training data—for "
+             "example, a different network, capture device, protocol mix, or time period."),
+            ("SHAP",
+             "SHAP explains a prediction by estimating how much each input feature pushed it toward or away "
+             "from the predicted class."),
+            ("Parameters",
+             "Parameters are the learned numbers stored inside a model, such as weights and biases."),
+            ("FLOPs",
+             "FLOPs are an estimate of floating-point operations needed for one prediction. Lower FLOPs can "
+             "mean lower computational cost, but the exact hardware/time may differ."),
         )
         for term, meaning in terms:
             with st.expander(term):
-                st.write(meaning)
+                st.markdown(meaning)
 
 
 if __name__ == "__main__":
