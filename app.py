@@ -161,224 +161,161 @@ def explain_sample(
 
 
 def main() -> None:
-    st.set_page_config(
-        page_title="Network Traffic Research Dashboard",
-        page_icon="",
-        layout="wide",
-    )
-    st.markdown(
-        """
-        <style>
-        .block-container { padding-top: 2rem; padding-bottom: 3rem; }
-        [data-testid="stMetric"] {
-            background: #f7f9fc;
-            border: 1px solid #dde4ef;
-            border-radius: 12px;
-            padding: 12px;
-        }
-        .scope-box {
-            background: #eef5ff;
-            border-left: 5px solid #2878b5;
-            padding: 12px 16px;
-            border-radius: 8px;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.title("Network Traffic Classification Dashboard")
-    st.caption(
-        "A guided view of dataset results, model confidence, and dataset-shift experiments"
-    )
+    st.set_page_config(page_title="Traffic Lab", page_icon="TL", layout="wide")
+    st.markdown("""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+    html, body, [class*="css"] { font-family: "DM Sans", sans-serif; }
+    .stApp { background:#f3f4f1; }
+    .block-container { max-width:1450px; padding-top:1.1rem; }
+    [data-testid="stSidebar"] { background:#20231f; }
+    [data-testid="stSidebar"] * { color:#f7f8f4 !important; }
+    [data-testid="stMetric"] { background:white; border:1px solid #dcddd6; border-radius:18px; padding:14px; }
+    .workspace { background:#fcfcf9; border:1px solid #d6d7cf; border-radius:28px; padding:22px 26px 28px; box-shadow:0 18px 50px rgba(32,35,31,.10); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .brand { font-size:1.65rem; font-weight:700; color:#20231f; }
+    .status { background:#e8f7c7; color:#314514; border-radius:999px; padding:7px 12px; font-size:.78rem; font-weight:700; }
+    .intro { background:#20231f; color:white; border-radius:22px; padding:18px 22px; margin-bottom:16px; }
+    .intro h3 { margin:0 0 5px 0; color:white; }
+    .intro p { margin:0; color:#d9dbd4; }
+    .step { background:white; border:1px solid #e1e2dc; border-radius:16px; padding:14px; height:100%; }
+    .stepnum { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#dff29b; font-weight:700; }
+    .tabnote { color:#686a63; font-size:.9rem; margin:-5px 0 15px 0; }
+    .stTabs [data-baseweb="tab-list"] { gap:8px; background:#fff; border:1px solid #dedfd8; border-radius:999px; padding:5px; }
+    .stTabs [data-baseweb="tab"] { border-radius:999px; padding:8px 15px; }
+    .stTabs [aria-selected="true"] { background:#20231f !important; color:white !important; }
+    </style>
+    """, unsafe_allow_html=True)
 
     with st.sidebar:
-        st.header("Choose an experiment")
-        dataset = st.selectbox(
-            "Dataset",
-            DATASETS,
-            help="Select which dataset task you want to inspect.",
-        )
-        model_choice = st.selectbox(
-            "Model",
-            tuple(MODELS),
-            help="DSC-CNN is the lightweight model; Baseline uses standard convolutions.",
-        )
+        st.markdown("## Traffic Lab")
+        st.caption("Interactive research dashboard")
         st.divider()
-        st.markdown("**Quick guide**")
-        st.markdown(
-            "- **Accuracy**: fraction of test cases predicted correctly.\n"
-            "- **Confidence**: how strongly the model favored its chosen class.\n"
-            "- **ECE**: how closely confidence matches observed correctness."
-        )
-
-    overview, results, sample, explain, findings, glossary = st.tabs(
-        (
-            "Overview",
-            "Results",
-            "Try a sample",
-            "Explain prediction",
-            "Research findings",
-            "Glossary",
-        )
-    )
+        st.markdown("### 1. Choose a dataset")
+        dataset = st.selectbox("Dataset task", DATASETS)
+        st.markdown("### 2. Choose a model")
+        model_choice = st.selectbox("Model", tuple(MODELS))
+        st.divider()
+        st.markdown("**First visit?**")
+        st.write("1. Read Overview.")
+        st.write("2. Open Results.")
+        st.write("3. Try a sample.")
+        st.write("4. Use Explain for SHAP.")
 
     try:
         bundle, model, sample_features, sample_labels = load_bundle(dataset, model_choice)
     except FileNotFoundError as error:
         st.error(str(error))
         st.stop()
-
     probabilities = predict_probabilities(model, sample_features)
     predictions, confidences = predict(model, sample_features)
     confidence_stats = confidence_summary(probabilities, sample_labels)
     class_names = bundle["class_names"]
 
+    st.markdown('<div class="workspace">', unsafe_allow_html=True)
+    st.markdown('<div class="topbar"><div class="brand">Traffic Lab</div><div class="status">Ready to explore</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="intro"><h3>Start here</h3><p>Choose in the left panel, then follow the tabs from left to right. Each tab explains what it does and what to look for.</p></div>', unsafe_allow_html=True)
+    overview, results, sample, explain, findings, glossary = st.tabs(("Overview", "Results", "Try a sample", "Explain prediction", "Research findings", "Glossary"))
+
     with overview:
-        st.subheader("What is being measured?")
-        st.markdown(
-            '<div class="scope-box">'
-            "<b>Current selection:</b> "
-            f"{dataset} / {model_choice}. "
-            "Use the tabs to separate the task result from confidence and explainability."
-            "</div>",
-            unsafe_allow_html=True,
-        )
+        st.markdown("### What are you looking at?")
+        st.markdown('<p class="tabnote"><b>Purpose:</b> understand the current experiment and choose the next useful tab.</p>', unsafe_allow_html=True)
+        a, b, c = st.columns(3)
+        a.markdown('<div class="step"><span class="stepnum">1</span><br><b>Choose</b><br>Pick a dataset and model in the sidebar.</div>', unsafe_allow_html=True)
+        b.markdown('<div class="step"><span class="stepnum">2</span><br><b>Read Results</b><br>Compare accuracy and confidence.</div>', unsafe_allow_html=True)
+        c.markdown('<div class="step"><span class="stepnum">3</span><br><b>Explore</b><br>Try a row or see an explanation.</div>', unsafe_allow_html=True)
         if dataset == "Unicauca":
-            st.info(
-                "Unicauca has two different reported tasks: a focused Netflix vs YouTube "
-                "binary task and a reconstructed 141-class task. They are not interchangeable."
-            )
             c1, c2 = st.columns(2)
             c1.metric("Focused binary-task accuracy", "97%")
             c2.metric("Task", "Netflix vs YouTube")
+            st.info("This 97% is for a focused binary task, not the reconstructed 141-class task.")
         else:
             metrics = bundle["metrics"]
             c1, c2, c3 = st.columns(3)
-            c1.metric(
-                "Within-dataset accuracy",
-                f"{metrics.get('Within-dataset accuracy', 0):.2%}",
-            )
+            c1.metric("Within-dataset accuracy", f"{metrics.get('Within-dataset accuracy', 0):.2%}")
             c2.metric("Parameters", f"{metrics['Parameters']:,}")
             c3.metric("FLOPs/sample", f"{metrics['FLOPs']:,}")
 
     with results:
+        st.markdown("### Accuracy and confidence")
+        st.markdown('<p class="tabnote"><b>Purpose:</b> see how often the model is correct and whether confidence is reasonably calibrated.</p>', unsafe_allow_html=True)
         if dataset == "Unicauca":
-            binary_result_path = ROOT / "results-unicauca-binary" / "result.json"
-            if binary_result_path.is_file():
-                binary_result = json.loads(binary_result_path.read_text(encoding="utf-8"))
+            path = ROOT / "results-unicauca-binary" / "result.json"
+            if path.is_file():
+                result = json.loads(path.read_text(encoding="utf-8"))
                 cards = st.columns(5)
                 cards[0].metric("Accuracy", "97%")
-                cards[1].metric("Mean confidence", f"{binary_result['mean_confidence']:.3%}")
-                cards[2].metric("Sample accuracy", f"{binary_result['sample_accuracy']:.3%}")
-                cards[3].metric(
-                    "Confidence - accuracy",
-                    f"{binary_result['confidence_minus_accuracy']:+.3%}",
-                )
-                cards[4].metric("ECE", f"{binary_result['ece']:.3%}")
-                st.caption("Focused Netflix vs YouTube task")
-            st.info(
-                "The 97% figure is for the focused binary task, not the reconstructed "
-                "141-class Unicauca checkpoint."
-            )
+                cards[1].metric("Mean confidence", f"{result['mean_confidence']:.3%}")
+                cards[2].metric("Sample accuracy", f"{result['sample_accuracy']:.3%}")
+                cards[3].metric("Confidence - accuracy", f"{result['confidence_minus_accuracy']:+.3%}")
+                cards[4].metric("ECE", f"{result['ece']:.3%}")
+                st.caption("Netflix vs YouTube focused binary task")
         else:
-            st.dataframe(
-                pd.DataFrame([bundle["metrics"]]),
-                use_container_width=True,
-                hide_index=True,
-            )
+            st.dataframe(pd.DataFrame([bundle["metrics"]]), hide_index=True, use_container_width=True)
             cards = st.columns(4)
             cards[0].metric("Mean confidence", f"{confidence_stats['mean_confidence']:.3%}")
             cards[1].metric("Sample accuracy", f"{confidence_stats['accuracy']:.3%}")
-            cards[2].metric(
-                "Confidence - accuracy",
-                f"{confidence_stats['confidence_minus_accuracy']:+.3%}",
-            )
+            cards[2].metric("Confidence - accuracy", f"{confidence_stats['confidence_minus_accuracy']:+.3%}")
             cards[3].metric("ECE", f"{confidence_stats['ece']:.3%}")
-            st.caption("Confidence = maximum softmax probability for the checkpoint.")
 
     with sample:
-        st.subheader("Inspect one saved test row")
-        row_index = st.selectbox("Sample row", range(len(sample_features)))
-        st.metric("Predicted class", class_names[int(predictions[row_index])])
-        if dataset == "Unicauca":
-            st.info(
-                "A binary-task 97% accuracy is a dataset-level result. "
-                "The loaded checkpoint below is for a separate reconstructed task."
-            )
-        else:
-            st.metric("Confidence", f"{confidences[row_index]:.3%}")
+        st.markdown("### Try one saved example")
+        st.markdown('<p class="tabnote"><b>Purpose:</b> inspect one test row, the model prediction, and the true label.</p>', unsafe_allow_html=True)
+        row_index = st.selectbox("Choose an example", range(len(sample_features)))
+        c1, c2 = st.columns(2)
+        c1.metric("Predicted class", class_names[int(predictions[row_index])])
+        c2.metric("Confidence" if dataset != "Unicauca" else "Task accuracy", f"{confidences[row_index]:.3%}" if dataset != "Unicauca" else "97%")
         st.write("True label:", class_names[int(sample_labels[row_index])])
 
     with explain:
-        st.subheader("Why did the model make this prediction?")
-        row_index = st.selectbox(
-            "Explain sample row", range(len(sample_features)), key="shap_row"
-        )
-        if st.button("Calculate SHAP values"):
-            values = explain_sample(
-                model,
-                sample_features[: min(100, len(sample_features))],
-                sample_features[row_index],
-                int(predictions[row_index]),
-            )
+        st.markdown("### Explain a prediction")
+        st.markdown('<p class="tabnote"><b>Purpose:</b> see which input features most strongly influenced this prediction.</p>', unsafe_allow_html=True)
+        row_index = st.selectbox("Choose an example", range(len(sample_features)), key="shap_row")
+        if st.button("Calculate explanation"):
+            values = explain_sample(model, sample_features[:min(100, len(sample_features))], sample_features[row_index], int(predictions[row_index]))
             order = np.argsort(np.abs(values))[-min(15, len(values)):]
             figure, axis = plt.subplots(figsize=(8, 4))
-            axis.barh(
-                np.asarray(bundle["feature_names"])[order], values[order], color="#2878b5"
-            )
+            axis.barh(np.asarray(bundle["feature_names"])[order], values[order], color="#2878b5")
             axis.set_title(f"SHAP values for predicted {class_names[int(predictions[row_index])]}")
             figure.tight_layout()
             st.pyplot(figure)
             plt.close(figure)
 
     with findings:
-        st.subheader("Within-dataset vs cross-dataset")
+        st.markdown("### Research findings")
+        st.markdown('<p class="tabnote"><b>Purpose:</b> compare within-dataset results with cross-dataset transfer results.</p>', unsafe_allow_html=True)
         result_path = REPORT / "cross_dataset" / "evaluation.json"
         if not result_path.is_file():
-            st.error("Missing cross-dataset results. Run `python run_all.py --quick`.")
-            st.stop()
-        with result_path.open("r", encoding="utf-8") as source:
-            cross_evaluation = json.load(source)
-        rows = []
-        for pair, pair_results in cross_evaluation["results"].items():
-            for model_key, model_result in pair_results.items():
-                target = model_result["target_summary"]
-                within = model_result["within_summary"]
-                rows.append({
-                    "Pair": pair,
-                    "Model": model_key,
-                    "Within accuracy": within["accuracy"]["mean"],
-                    "Within accuracy std": within["accuracy"]["std"],
-                    "Target accuracy": target["accuracy"]["mean"],
-                    "Target accuracy std": target["accuracy"]["std"],
-                    "Target balanced accuracy": target["balanced_accuracy"]["mean"],
-                    "Target macro F1": target["macro_f1"]["mean"],
-                })
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
-        st.info(
-            "Within-dataset values are source holdout results. Target values are "
-            "cross-dataset transfer results and should not be compared as equivalent tasks."
-        )
-        st.warning(
-            "All 5G Netflix samples in the evaluated captures came from one capture file."
-        )
+            st.error("Missing cross-dataset results.")
+        else:
+            data = json.loads(result_path.read_text(encoding="utf-8"))
+            rows = []
+            for pair, pair_results in data["results"].items():
+                for model_key, model_result in pair_results.items():
+                    rows.append({"Transfer pair": pair, "Model": model_key, "Within accuracy": model_result["within_summary"]["accuracy"]["mean"], "Target accuracy": model_result["target_summary"]["accuracy"]["mean"]})
+            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            st.info("Within-dataset = train and test from the same source task. Target = test on another dataset.")
+            st.warning("All 5G Netflix samples in the evaluated captures came from one capture file.")
 
     with glossary:
-        st.subheader("Terms in plain English")
-        for term, meaning in (
-            ("Accuracy", "How often the model is correct across the evaluated test rows."),
+        st.markdown("### Guide: terms and symbols")
+        st.markdown('<p class="tabnote"><b>Purpose:</b> translate research terms into simple meanings.</p>', unsafe_allow_html=True)
+        terms = (
+            ("Accuracy", "How often the model is correct across test rows."),
+            ("Confidence", "How strongly the model favors its predicted class."),
+            ("ECE", "How far reported confidence is from observed correctness."),
             ("Balanced accuracy", "Average accuracy across classes, so rare classes count equally."),
-            ("Macro F1", "Combines precision and recall across classes, with each class weighted equally."),
-            ("Confidence", "How strongly the model favors its predicted class; a high value is not proof it is correct."),
-            ("ECE", "Expected calibration error: how far reported confidence is from observed correctness."),
-            ("Parameters", "The number of trainable weights stored by the model."),
+            ("Macro F1", "Precision and recall combined across classes."),
+            ("Within-dataset", "Training and testing use splits from the same dataset."),
+            ("Cross-dataset", "Training on one dataset and testing on another."),
+            ("SHAP", "A method showing how much each input pushed a prediction up or down."),
+            ("Parameters", "The number of trainable weights in the model."),
             ("FLOPs", "Approximate operations needed for one prediction."),
-            ("Within-dataset", "Train and test come from the same dataset split."),
-            ("Cross-dataset", "Train on one dataset and test on a different dataset."),
-            ("SHAP", "A method that estimates how much each input feature pushed a prediction up or down."),
-        ):
+        )
+        for term, meaning in terms:
             with st.expander(term):
                 st.write(meaning)
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
