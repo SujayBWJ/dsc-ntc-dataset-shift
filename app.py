@@ -123,7 +123,7 @@ def load_xgb_bundle(dataset: str) -> tuple[dict, object, np.ndarray, np.ndarray]
         )
         return {
             "metrics": {},
-            "class_names": ["Netflix", "YouTube"],
+            "class_names": ["Application A", "Application B"],
             "feature_names": feature_names,
             "checkpoint": str(model_dir / "model.joblib"),
         }, model, sample_data["features"].astype(np.float32), sample_data["labels"].astype(np.int64)
@@ -153,7 +153,7 @@ def load_xgb_bundle(dataset: str) -> tuple[dict, object, np.ndarray, np.ndarray]
     )
     return {
         "metrics": {},
-        "class_names": ["netflix", "youtube"],
+        "class_names": ["Application A", "Application B"],
         "feature_names": feature_names,
         "checkpoint": str(model_dir / "model.joblib"),
     }, model, features, labels
@@ -353,6 +353,10 @@ def main() -> None:
         predictions, confidences = predict(model, sample_features)
     confidence_stats = confidence_summary(probabilities, sample_labels)
     class_names = bundle["class_names"]
+    if len(class_names) == 2 and (
+        dataset != "Unicauca" or model_choice == "XGBoost"
+    ):
+        class_names = ["Application A", "Application B"]
 
     title_column, status_column = st.columns([5, 1])
     title_column.markdown('<div class="page-title">Traffic Lab</div>', unsafe_allow_html=True)
@@ -393,7 +397,7 @@ def main() -> None:
         elif dataset == "Unicauca":
             c1, c2 = st.columns(2)
             c1.metric("Focused binary-task accuracy", "97%")
-            c2.metric("Task", "Netflix vs YouTube")
+            c2.metric("Task", "Selected application pair")
             st.info("This 97% is for a focused binary task, not the reconstructed 141-class task.")
         else:
             metrics = bundle["metrics"]
@@ -409,7 +413,7 @@ def main() -> None:
             '<div class="explain-box"><b>How to read these cards:</b> '
             "Accuracy and sample accuracy describe correctness. Mean confidence describes the model's "
             "average certainty. ECE shows the size of confidence/calibration mismatch; lower is generally better. "
-            "For Unicauca, the displayed 97% is for the focused Netflix vs YouTube task.</div>",
+            "For Unicauca, the displayed 97% is for the focused two-class task.</div>",
             unsafe_allow_html=True,
         )
         st.write("")
@@ -426,7 +430,7 @@ def main() -> None:
                         unicauca_xgb_path.read_text(encoding="utf-8")
                     )
                     rows.append({
-                        "Transfer pair": "Unicauca Netflix vs YouTube",
+                        "Transfer pair": "Unicauca selected application pair",
                         "Within accuracy": unicauca_xgb["test_accuracy"],
                         "Within accuracy std": 0.0,
                         "Target accuracy": unicauca_xgb["test_accuracy"],
@@ -463,7 +467,7 @@ def main() -> None:
                 cards[2].metric("Sample accuracy", f"{result['sample_accuracy']:.3%}")
                 cards[3].metric("Confidence - accuracy", f"{result['confidence_minus_accuracy']:+.3%}")
                 cards[4].metric("ECE", f"{result['ece']:.3%}")
-                st.caption("Netflix vs YouTube focused binary task")
+                st.caption("Focused two-class task")
         else:
             st.dataframe(pd.DataFrame([bundle["metrics"]]), hide_index=True, use_container_width=True)
             cards = st.columns(4)
@@ -667,7 +671,9 @@ def main() -> None:
                     rows.append({"Transfer pair": pair, "Model": model_key, "Within accuracy": model_result["within_summary"]["accuracy"]["mean"], "Target accuracy": model_result["target_summary"]["accuracy"]["mean"]})
             st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
             st.info("Within-dataset = train and test from the same source task. Target = test on another dataset.")
-            st.warning("All 5G Netflix samples in the evaluated captures came from one capture file.")
+            st.warning(
+                "All 5G samples for one selected application came from one capture file."
+            )
 
         xgb_path = REPORT / "cross_dataset_xgb" / "evaluation.json"
         if xgb_path.is_file():
@@ -686,7 +692,7 @@ def main() -> None:
                     unicauca_xgb_path.read_text(encoding="utf-8")
                 )
                 xgb_rows.append({
-                    "Dataset/task": "Unicauca Netflix vs YouTube",
+                    "Dataset/task": "Unicauca selected application pair",
                     "Model": "XGBoost",
                     "Within accuracy": unicauca_xgb["test_accuracy"],
                     "Target accuracy": unicauca_xgb["test_accuracy"],
@@ -718,8 +724,8 @@ def main() -> None:
              "Example: 97 correct predictions out of 100 test examples = 97% accuracy."),
             ("Confidence",
              "Confidence is the model's estimated probability for its chosen answer. "
-             "A model that predicts 'Netflix' with 90% confidence is expressing more certainty "
-             "than one predicting Netflix with 55% confidence. It is not guaranteed to be correct."),
+             "A model that gives the chosen application 90% confidence is expressing more certainty "
+             "than one giving it 55% confidence. It is not guaranteed to be correct."),
             ("ECE",
              "Expected Calibration Error (ECE) checks whether confidence matches real-world correctness. "
              "If many predictions at about 80% confidence are correct 80% of the time, calibration is good. "

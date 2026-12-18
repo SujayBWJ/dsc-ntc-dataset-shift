@@ -11,8 +11,8 @@ compares a depthwise-separable-convolution CNN (DSC-CNN) with a conventional
 CNN baseline and, in the packet-transfer experiments, XGBoost. The packet
 experiments use UTMobileNet2021 and 5G traffic and evaluate both within-dataset
 holdouts and bidirectional cross-dataset transfer. Unicauca is handled separately;
-its repository includes a large-class reconstruction and focused Netflix vs
-YouTube experiments.
+its repository includes a large-class reconstruction and focused two-class
+experiments.
 
 ## 2. Repository layout
 
@@ -26,7 +26,7 @@ YouTube experiments.
 | `cross_dataset_runs.py` | five-seed DSC/baseline packet cross-dataset experiment |
 | `cross_dataset_xgb.py` | XGBoost packet cross-dataset experiment |
 | `unicauca_reproduction.py` | reconstructed Unicauca model experiment |
-| `unicauca_binary_improve.py` | focused Netflix vs YouTube XGBoost experiment |
+| `unicauca_binary_improve.py` | focused selected-pair XGBoost experiment |
 | `run_all.py` | bounded orchestration entry point |
 | `config.yaml` | dataset paths and global settings |
 | `experiment_config.json` | source/target packet experiment configuration |
@@ -40,13 +40,11 @@ The project README and `config.yaml` explain machine-specific dataset paths.
 
 ### 3.1 UTMobileNet2021 and 5G
 
-The packet-level task is primarily binary:
-
-- Netflix
-- YouTube
+The packet-level task is primarily binary and uses a selected application pair.
 
 UTMobileNet2021 labels are inferred from CSV filename prefixes. 5G labels are
-inferred from parent directories. YouTube_Live is mapped to YouTube.
+inferred from parent directories. One 5G live label is mapped to the corresponding
+selected application.
 
 The packet loader derives or selects canonical features and caps rows per class.
 Shared source/target features are identified so the source transformer can be
@@ -57,7 +55,7 @@ applied to the target dataset.
 There are multiple distinct Unicauca tasks in the repository:
 
 1. A reconstructed many-class task.
-2. A focused Netflix vs YouTube binary task.
+2. A focused selected-pair binary task.
 3. Paper-style reproduction attempts in other scripts.
 
 These must not be described as equivalent. The dashboard's 97% Unicauca value
@@ -170,7 +168,7 @@ for exact learning rate, batch size, epochs, and device behavior.
 
 For each seed:
 
-1. select Netflix and YouTube;
+1. select the two applications in scope;
 2. split the source dataset into train/test;
 3. fit source preprocessing on source training data;
 4. transform source test and target data;
@@ -200,7 +198,7 @@ For every seed it:
 4. trains on source train data;
 5. predicts source test rows;
 6. predicts target rows;
-7. calculates accuracy, balanced accuracy, macro F1, and Netflix fraction;
+7. calculates accuracy, balanced accuracy, macro F1, and selected-class fraction;
 8. saves seed model, transformer, feature names, and test samples.
 
 The XGBoost configuration is documented in the script:
@@ -240,8 +238,8 @@ The confusion matrix shows:
 - diagonal: correct predictions;
 - off-diagonal: mistakes.
 
-The Netflix fraction is simply the fraction of predictions assigned to the
-Netflix class when that class exists.
+The selected-class fraction is simply the fraction of predictions assigned to
+the selected reference class when that class exists.
 
 Accuracy should not be used alone for every claim:
 
@@ -290,19 +288,19 @@ Group splitting uses `flow_key` to reduce flow leakage between partitions.
 If asked about a poor saved 141-class result, explain that it is a
 reconstructed task and not the paper's exact prepared 15-class experiment.
 
-### 11.2 Netflix vs YouTube binary XGBoost
+### 11.2 Selected-pair binary XGBoost
 
 `unicauca_binary_improve.py`:
 
 1. reads the local Unicauca CSV;
-2. filters Netflix/YouTube labels;
+2. filters the selected application labels;
 3. balances the two classes;
 4. transforms features;
 5. uses `GroupShuffleSplit` by `flow_key`;
 6. trains XGBoost;
 7. exports model, transformer, test samples, feature names, and metrics.
 
-The saved binary test result is around 97.45% in the repository artifacts.
+The saved selected-pair binary test result is around 97.45% in the repository artifacts.
 This is a focused binary task. It must not be presented as exact paper
 reproduction or as 141-class Unicauca accuracy.
 
@@ -341,7 +339,7 @@ Tabs:
 - **Glossary:** plain-English terms.
 
 XGBoost is added to the model selector. For Unicauca XGBoost, the app loads
-the binary Netflix/YouTube model and samples. For packet XGBoost, the app loads
+the selected-pair binary model and samples. For packet XGBoost, the app loads
 the seed-0 saved model/sample for the selected transfer pair.
 
 The dashboard's code should be distinguished from the saved experiment:
@@ -416,16 +414,16 @@ are all available and verified.
 
 The repository has known task boundaries:
 
-- binary Unicauca Netflix vs YouTube is not 141-class Unicauca;
+- selected-pair Unicauca binary task is not 141-class Unicauca;
 - within-dataset accuracy is not cross-dataset target accuracy;
-- 5G Netflix is described as capture-confounded in repository analyses;
+- one 5G selected application is described as capture-confounded in repository analyses;
 - cross-dataset reverse-transfer values may indicate severe shift/bias;
 - saved hardcoded or synthetic metrics in older artifacts should not be trusted
   over honest reruns.
 
 Example safe phrasing:
 
-> “We evaluated a focused Netflix vs YouTube Unicauca binary task and obtained
+> “We evaluated a focused selected-pair Unicauca binary task and obtained
 > 97.45% test accuracy in that protocol. This is not an exact reproduction of
 > the paper or a 141-class Unicauca result.”
 
