@@ -118,6 +118,13 @@ def predict_probabilities(
 
 
 def confidence_summary(probabilities: np.ndarray, labels: np.ndarray) -> dict:
+    if len(labels) == 0:
+        return {
+            "mean_confidence": 0.0,
+            "accuracy": 0.0,
+            "confidence_minus_accuracy": 0.0,
+            "ece": 0.0,
+        }
     predictions = probabilities.argmax(axis=1)
     confidence = probabilities.max(axis=1)
     correct = predictions == labels
@@ -264,40 +271,26 @@ def main() -> None:
         st.write("4. Use Explain for SHAP.")
 
     if model_choice == "XGBoost":
-        st.markdown("## XGBoost comparison")
-        st.info(
-            "XGBoost is a classical gradient-boosted-tree model, not a neural-network "
-            "checkpoint. The table below is the saved cross-dataset XGBoost evaluation."
-        )
-        xgb_path = REPORT / "cross_dataset_xgb" / "evaluation.json"
-        if not xgb_path.is_file():
-            st.error("Missing XGBoost results. Run `python cross_dataset_xgb.py`.")
+        bundle = {
+            "metrics": {},
+            "class_names": ["netflix", "youtube"],
+            "feature_names": [],
+            "checkpoint": "Saved XGBoost evaluation",
+        }
+        model = None
+        sample_features = np.empty((0, 0), dtype=np.float32)
+        sample_labels = np.empty((0,), dtype=np.int64)
+        probabilities = np.empty((0, 2), dtype=float)
+        predictions = np.empty((0,), dtype=int)
+        confidences = np.empty((0,), dtype=float)
+    else:
+        try:
+            bundle, model, sample_features, sample_labels = load_bundle(dataset, model_choice)
+        except FileNotFoundError as error:
+            st.error(str(error))
             st.stop()
-        xgb = json.loads(xgb_path.read_text(encoding="utf-8"))
-        rows = []
-        for pair, pair_result in xgb["results"].items():
-            rows.append({
-                "Transfer pair": pair,
-                "Within accuracy": pair_result["within_summary"]["accuracy"]["mean"],
-                "Within accuracy std": pair_result["within_summary"]["accuracy"]["std"],
-                "Target accuracy": pair_result["target_summary"]["accuracy"]["mean"],
-                "Target accuracy std": pair_result["target_summary"]["accuracy"]["std"],
-                "Mean training seconds": pair_result["mean_training_seconds"],
-                "Mean inference seconds": pair_result["mean_inference_seconds"],
-            })
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
-        st.caption(
-            "Neural parameters/FLOPs are not directly comparable with XGBoost tree structure."
-        )
-        st.stop()
-
-    try:
-        bundle, model, sample_features, sample_labels = load_bundle(dataset, model_choice)
-    except FileNotFoundError as error:
-        st.error(str(error))
-        st.stop()
-    probabilities = predict_probabilities(model, sample_features)
-    predictions, confidences = predict(model, sample_features)
+        probabilities = predict_probabilities(model, sample_features)
+        predictions, confidences = predict(model, sample_features)
     confidence_stats = confidence_summary(probabilities, sample_labels)
     class_names = bundle["class_names"]
 
@@ -328,7 +321,16 @@ def main() -> None:
         a.markdown('<div class="step"><div class="stepnum">1</div><br><b>Choose</b><br>Pick a dataset and model in the sidebar.</div>', unsafe_allow_html=True)
         b.markdown('<div class="step"><div class="stepnum">2</div><br><b>Read Results</b><br>Compare accuracy and confidence.</div>', unsafe_allow_html=True)
         c.markdown('<div class="step"><div class="stepnum">3</div><br><b>Explore</b><br>Try a row or see an explanation.</div>', unsafe_allow_html=True)
-        if dataset == "Unicauca":
+        if model_choice == "XGBoost":
+            c1, c2 = st.columns(2)
+            c1.metric("Model type", "Gradient-boosted trees")
+            c2.metric("Interface", "Same 6-tab layout")
+            st.info(
+                "XGBoost uses saved aggregate experiment results. Individual-sample and "
+                "SHAP views are not available because this dashboard has no saved XGBoost "
+                "per-example checkpoint."
+            )
+        elif dataset == "Unicauca":
             c1, c2 = st.columns(2)
             c1.metric("Focused binary-task accuracy", "97%")
             c2.metric("Task", "Netflix vs YouTube")
@@ -351,7 +353,28 @@ def main() -> None:
             unsafe_allow_html=True,
         )
         st.write("")
-        if dataset == "Unicauca":
+        if model_choice == "XGBoost":
+            xgb_path = REPORT / "cross_dataset_xgb" / "evaluation.json"
+            if not xgb_path.is_file():
+                st.error("Missing XGBoost evaluation.")
+            else:
+                xgb = json.loads(xgb_path.read_text(encoding="utf-8"))
+                rows = []
+                for pair, pair_result in xgb["results"].items():
+                    rows.append({
+                        "Transfer pair": pair,
+                        "Within accuracy": pair_result["within_summary"]["accuracy"]["mean"],
+                        "Within accuracy std": pair_result["within_summary"]["accuracy"]["std"],
+                        "Target accuracy": pair_result["target_summary"]["accuracy"]["mean"],
+                        "Target accuracy std": pair_result["target_summary"]["accuracy"]["std"],
+                        "Mean training seconds": pair_result["mean_training_seconds"],
+                        "Mean inference seconds": pair_result["mean_inference_seconds"],
+                    })
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+                st.caption(
+                    "XGBoost has no directly comparable neural parameters/FLOPs."
+                )
+        elif dataset == "Unicauca":
             path = ROOT / "results-unicauca-binary" / "result.json"
             if path.is_file():
                 result = json.loads(path.read_text(encoding="utf-8"))
@@ -379,44 +402,50 @@ def main() -> None:
             "binary-task result. If a label says DHCP, that means Dynamic Host Configuration Protocol traffic.</div>",
             unsafe_allow_html=True,
         )
-        st.write("")
-        if f"sample_number_{dataset}_{model_choice}" not in st.session_state:
-            st.session_state[f"sample_number_{dataset}_{model_choice}"] = 1
-        number_key = f"sample_number_{dataset}_{model_choice}"
-        prev_col, number_col, next_col = st.columns([1, 3, 1])
-        if prev_col.button("Previous", key=f"sample_prev_{dataset}_{model_choice}"):
-            st.session_state[number_key] = max(1, st.session_state[number_key] - 1)
-        chosen_number = number_col.number_input(
-            "Example number",
-            min_value=1,
-            max_value=len(sample_features),
-            key=number_key,
-        )
-        if next_col.button("Next", key=f"sample_next_{dataset}_{model_choice}"):
-            st.session_state[number_key] = min(
-                len(sample_features),
-                st.session_state[number_key] + 1,
-            )
-        row_index = int(chosen_number) - 1
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Predicted class", class_names[int(predictions[row_index])])
-        c2.metric("Model confidence", f"{confidences[row_index]:.3%}")
-        c3.metric(
-            "This example",
-            "Correct" if predictions[row_index] == sample_labels[row_index] else "Incorrect",
-        )
-        true_label = class_names[int(sample_labels[row_index])]
-        predicted_label = class_names[int(predictions[row_index])]
-        st.write(f"Example {row_index + 1} — True label: **{true_label}**")
-        if true_label == "DHCP":
+        if model_choice == "XGBoost":
             st.info(
-                "DHCP means Dynamic Host Configuration Protocol: it commonly assigns devices "
-                "an IP address and network settings."
+                "XGBoost example playback is not available in the current saved experiment "
+                "because only aggregate seed results and timings were exported."
             )
-        if predicted_label != true_label:
-            st.warning(
-                f"This example was predicted as {predicted_label}, but the true label was {true_label}."
+        else:
+            st.write("")
+            if f"sample_number_{dataset}_{model_choice}" not in st.session_state:
+                st.session_state[f"sample_number_{dataset}_{model_choice}"] = 1
+            number_key = f"sample_number_{dataset}_{model_choice}"
+            prev_col, number_col, next_col = st.columns([1, 3, 1])
+            if prev_col.button("Previous", key=f"sample_prev_{dataset}_{model_choice}"):
+                st.session_state[number_key] = max(1, st.session_state[number_key] - 1)
+            chosen_number = number_col.number_input(
+                "Example number",
+                min_value=1,
+                max_value=len(sample_features),
+                key=number_key,
             )
+            if next_col.button("Next", key=f"sample_next_{dataset}_{model_choice}"):
+                st.session_state[number_key] = min(
+                    len(sample_features),
+                    st.session_state[number_key] + 1,
+                )
+            row_index = int(chosen_number) - 1
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Predicted class", class_names[int(predictions[row_index])])
+            c2.metric("Model confidence", f"{confidences[row_index]:.3%}")
+            c3.metric(
+                "This example",
+                "Correct" if predictions[row_index] == sample_labels[row_index] else "Incorrect",
+            )
+            true_label = class_names[int(sample_labels[row_index])]
+            predicted_label = class_names[int(predictions[row_index])]
+            st.write(f"Example {row_index + 1} — True label: **{true_label}**")
+            if true_label == "DHCP":
+                st.info(
+                    "DHCP means Dynamic Host Configuration Protocol: it commonly assigns devices "
+                    "an IP address and network settings."
+                )
+            if predicted_label != true_label:
+                st.warning(
+                    f"This example was predicted as {predicted_label}, but the true label was {true_label}."
+                )
 
     with explain:
         st.markdown("### Explain a prediction")
@@ -428,45 +457,51 @@ def main() -> None:
             "not proof that the model used a feature for a correct reason.</div>",
             unsafe_allow_html=True,
         )
-        st.write("")
-        if f"shap_number_{dataset}_{model_choice}" not in st.session_state:
-            st.session_state[f"shap_number_{dataset}_{model_choice}"] = 1
-        shap_number_key = f"shap_number_{dataset}_{model_choice}"
-        shap_prev_col, shap_number_col, shap_next_col = st.columns([1, 3, 1])
-        if shap_prev_col.button("Previous", key=f"shap_prev_{dataset}_{model_choice}"):
-            st.session_state[shap_number_key] = max(1, st.session_state[shap_number_key] - 1)
-        shap_number = shap_number_col.number_input(
-            "SHAP example number",
-            min_value=1,
-            max_value=len(sample_features),
-            key=shap_number_key,
-        )
-        if shap_next_col.button("Next", key=f"shap_next_{dataset}_{model_choice}"):
-            st.session_state[shap_number_key] = min(
-                len(sample_features),
-                st.session_state[shap_number_key] + 1,
+        if model_choice == "XGBoost":
+            st.info(
+                "A SHAP plot needs a saved XGBoost model/checkpoint and per-example features. "
+                "The current XGBoost run exports aggregate results only."
             )
-        row_index = int(shap_number) - 1
-        st.caption(f"Explanation updates for example {row_index + 1}.")
-        with st.spinner("Calculating SHAP explanation..."):
-            values = explain_sample(
-                model,
-                sample_features[:min(100, len(sample_features))],
-                sample_features[row_index],
-                int(predictions[row_index]),
+        else:
+            st.write("")
+            if f"shap_number_{dataset}_{model_choice}" not in st.session_state:
+                st.session_state[f"shap_number_{dataset}_{model_choice}"] = 1
+            shap_number_key = f"shap_number_{dataset}_{model_choice}"
+            shap_prev_col, shap_number_col, shap_next_col = st.columns([1, 3, 1])
+            if shap_prev_col.button("Previous", key=f"shap_prev_{dataset}_{model_choice}"):
+                st.session_state[shap_number_key] = max(1, st.session_state[shap_number_key] - 1)
+            shap_number = shap_number_col.number_input(
+                "SHAP example number",
+                min_value=1,
+                max_value=len(sample_features),
+                key=shap_number_key,
             )
-        order = np.argsort(np.abs(values))[-min(15, len(values)):]
-        figure, axis = plt.subplots(figsize=(8, 4))
-        axis.barh(
-            np.asarray(bundle["feature_names"])[order],
-            values[order],
-            color="#2878b5",
-        )
-        axis.axvline(0, color="#172033", linewidth=0.8)
-        axis.set_title(f"SHAP values for example {row_index + 1}")
-        figure.tight_layout()
-        st.pyplot(figure)
-        plt.close(figure)
+            if shap_next_col.button("Next", key=f"shap_next_{dataset}_{model_choice}"):
+                st.session_state[shap_number_key] = min(
+                    len(sample_features),
+                    st.session_state[shap_number_key] + 1,
+                )
+            row_index = int(shap_number) - 1
+            st.caption(f"Explanation updates for example {row_index + 1}.")
+            with st.spinner("Calculating SHAP explanation..."):
+                values = explain_sample(
+                    model,
+                    sample_features[:min(100, len(sample_features))],
+                    sample_features[row_index],
+                    int(predictions[row_index]),
+                )
+            order = np.argsort(np.abs(values))[-min(15, len(values)):]
+            figure, axis = plt.subplots(figsize=(8, 4))
+            axis.barh(
+                np.asarray(bundle["feature_names"])[order],
+                values[order],
+                color="#2878b5",
+            )
+            axis.axvline(0, color="#172033", linewidth=0.8)
+            axis.set_title(f"SHAP values for example {row_index + 1}")
+            figure.tight_layout()
+            st.pyplot(figure)
+            plt.close(figure)
 
     with findings:
         st.markdown("### Research findings")
