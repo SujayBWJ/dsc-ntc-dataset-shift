@@ -280,11 +280,11 @@ def main() -> None:
 
     with sample:
         st.markdown("### Try one saved example")
-        st.markdown('<p class="tabnote"><b>Purpose:</b> inspect one test row, the model prediction, and the true label.</p>', unsafe_allow_html=True)
+        st.markdown('<p class="tabnote"><b>Purpose:</b> inspect one saved test row: the model prediction, the true label, and whether this example was correct.</p>', unsafe_allow_html=True)
         st.markdown(
-            '<div class="explain-box"><b>How to use:</b> move the example number selector. '
-            "The predicted class is the model's answer. The true label is the known correct answer. "
-            "For datasets other than Unicauca, confidence is the probability assigned to the predicted class.</div>",
+            '<div class="explain-box"><b>How to use:</b> enter an example number or use Previous/Next. '
+            "This tab checks individual rows from the loaded checkpoint; it does not change the overall "
+            "binary-task result. If a label says DHCP, that means Dynamic Host Configuration Protocol traffic.</div>",
             unsafe_allow_html=True,
         )
         st.write("")
@@ -306,10 +306,25 @@ def main() -> None:
                 st.session_state[number_key] + 1,
             )
         row_index = int(chosen_number) - 1
-        c1, c2 = st.columns(2)
+        c1, c2, c3 = st.columns(3)
         c1.metric("Predicted class", class_names[int(predictions[row_index])])
-        c2.metric("Confidence" if dataset != "Unicauca" else "Task accuracy", f"{confidences[row_index]:.3%}" if dataset != "Unicauca" else "97%")
-        st.write(f"Example {row_index + 1} — True label:", class_names[int(sample_labels[row_index])])
+        c2.metric("Model confidence", f"{confidences[row_index]:.3%}")
+        c3.metric(
+            "This example",
+            "Correct" if predictions[row_index] == sample_labels[row_index] else "Incorrect",
+        )
+        true_label = class_names[int(sample_labels[row_index])]
+        predicted_label = class_names[int(predictions[row_index])]
+        st.write(f"Example {row_index + 1} — True label: **{true_label}**")
+        if true_label == "DHCP":
+            st.info(
+                "DHCP means Dynamic Host Configuration Protocol: it commonly assigns devices "
+                "an IP address and network settings."
+            )
+        if predicted_label != true_label:
+            st.warning(
+                f"This example was predicted as {predicted_label}, but the true label was {true_label}."
+            )
 
     with explain:
         st.markdown("### Explain a prediction")
