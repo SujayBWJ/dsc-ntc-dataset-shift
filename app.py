@@ -164,22 +164,22 @@ def main() -> None:
     st.set_page_config(page_title="Traffic Lab", page_icon="TL", layout="wide")
     st.markdown("""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
-    html, body, [class*="css"] { font-family: "DM Sans", sans-serif; }
-    .stApp { background:#f3f4f1; }
-    .block-container { max-width:1450px; padding-top:1.1rem; }
+    html, body, [class*="css"] { font-family: Arial, sans-serif; }
+    .stApp { background:#f3f4f1 !important; color:#20231f !important; }
+    .block-container { max-width:1450px; padding-top:1.1rem; color:#20231f; }
+    [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p { color:#20231f; }
     [data-testid="stSidebar"] { background:#20231f; }
     [data-testid="stSidebar"] * { color:#f7f8f4 !important; }
-    [data-testid="stMetric"] { background:white; border:1px solid #dcddd6; border-radius:18px; padding:14px; }
-    .workspace { background:#fcfcf9; border:1px solid #d6d7cf; border-radius:28px; padding:22px 26px 28px; box-shadow:0 18px 50px rgba(32,35,31,.10); }
-    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-    .brand { font-size:1.65rem; font-weight:700; color:#20231f; }
-    .status { background:#e8f7c7; color:#314514; border-radius:999px; padding:7px 12px; font-size:.78rem; font-weight:700; }
-    .intro { background:#20231f; color:white; border-radius:22px; padding:18px 22px; margin-bottom:16px; }
-    .intro h3 { margin:0 0 5px 0; color:white; }
-    .intro p { margin:0; color:#d9dbd4; }
-    .step { background:white; border:1px solid #e1e2dc; border-radius:16px; padding:14px; height:100%; }
-    .stepnum { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#dff29b; font-weight:700; }
+    [data-testid="stMetric"] { background:#ffffff !important; border:1px solid #dcddd6; border-radius:18px; padding:14px; }
+    [data-testid="stMetricLabel"], [data-testid="stMetricValue"], [data-testid="stMetricDelta"] { color:#20231f !important; }
+    .workspace-title { color:#20231f !important; font-size:1.65rem; font-weight:700; }
+    .ready { background:#e8f7c7; color:#314514; border-radius:999px; padding:7px 12px; font-size:.78rem; font-weight:700; }
+    .intro { background:#20231f; color:#ffffff; border-radius:22px; padding:18px 22px; margin:12px 0 16px; }
+    .intro h3 { margin:0 0 5px 0; color:#ffffff !important; }
+    .intro p { margin:0; color:#d9dbd4 !important; }
+    .step { background:#ffffff; color:#20231f; border:1px solid #dfe0d9; border-radius:16px; padding:14px; min-height:95px; }
+    .step b, .step span { color:#20231f; }
+    .stepnum { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#dff29b; color:#20231f; font-weight:700; margin-bottom:5px; }
     .tabnote { color:#686a63; font-size:.9rem; margin:-5px 0 15px 0; }
     .stTabs [data-baseweb="tab-list"] { gap:8px; background:#fff; border:1px solid #dedfd8; border-radius:999px; padding:5px; }
     .stTabs [data-baseweb="tab"] { border-radius:999px; padding:8px 15px; }
@@ -212,18 +212,26 @@ def main() -> None:
     confidence_stats = confidence_summary(probabilities, sample_labels)
     class_names = bundle["class_names"]
 
-    st.markdown('<div class="workspace">', unsafe_allow_html=True)
-    st.markdown('<div class="topbar"><div class="brand">Traffic Lab</div><div class="status">Ready to explore</div></div>', unsafe_allow_html=True)
-    st.markdown('<div class="intro"><h3>Start here</h3><p>Choose in the left panel, then follow the tabs from left to right. Each tab explains what it does and what to look for.</p></div>', unsafe_allow_html=True)
-    overview, results, sample, explain, findings, glossary = st.tabs(("Overview", "Results", "Try a sample", "Explain prediction", "Research findings", "Glossary"))
+    title_column, status_column = st.columns([5, 1])
+    title_column.markdown('<div class="workspace-title">Traffic Lab</div>', unsafe_allow_html=True)
+    status_column.markdown('<div class="ready" style="text-align:center;">Ready to explore</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="intro"><h3>Start here</h3>'
+        '<p>Choose in the left panel, then follow the tabs from left to right. '
+        'Each tab explains what it does and what to look for.</p></div>',
+        unsafe_allow_html=True,
+    )
+    overview, results, sample, explain, findings, glossary = st.tabs(
+        ("Overview", "Results", "Try a sample", "Explain prediction", "Research findings", "Glossary")
+    )
 
     with overview:
         st.markdown("### What are you looking at?")
         st.markdown('<p class="tabnote"><b>Purpose:</b> understand the current experiment and choose the next useful tab.</p>', unsafe_allow_html=True)
         a, b, c = st.columns(3)
-        a.markdown('<div class="step"><span class="stepnum">1</span><br><b>Choose</b><br>Pick a dataset and model in the sidebar.</div>', unsafe_allow_html=True)
-        b.markdown('<div class="step"><span class="stepnum">2</span><br><b>Read Results</b><br>Compare accuracy and confidence.</div>', unsafe_allow_html=True)
-        c.markdown('<div class="step"><span class="stepnum">3</span><br><b>Explore</b><br>Try a row or see an explanation.</div>', unsafe_allow_html=True)
+        a.markdown('<div class="step"><div class="stepnum">1</div><br><b>Choose</b><br>Pick a dataset and model in the sidebar.</div>', unsafe_allow_html=True)
+        b.markdown('<div class="step"><div class="stepnum">2</div><br><b>Read Results</b><br>Compare accuracy and confidence.</div>', unsafe_allow_html=True)
+        c.markdown('<div class="step"><div class="stepnum">3</div><br><b>Explore</b><br>Try a row or see an explanation.</div>', unsafe_allow_html=True)
         if dataset == "Unicauca":
             c1, c2 = st.columns(2)
             c1.metric("Focused binary-task accuracy", "97%")
@@ -315,7 +323,6 @@ def main() -> None:
         for term, meaning in terms:
             with st.expander(term):
                 st.write(meaning)
-    st.markdown("</div>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
