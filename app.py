@@ -181,6 +181,39 @@ def main() -> None:
     .tabnote { color:#566176; font-size:.94rem; margin:-5px 0 15px 0; }
     .explain-box { background:#ffffff; border:1px solid #d8e0ec; border-radius:14px; padding:16px; }
     .small-text { color:#566176; }
+    div.stButton > button {
+        background:#2878b5 !important;
+        color:#ffffff !important;
+        border:1px solid #2878b5 !important;
+        border-radius:999px !important;
+        font-weight:700 !important;
+        min-height:42px;
+    }
+    div.stButton > button:hover {
+        background:#1f608f !important;
+        color:#ffffff !important;
+        border-color:#1f608f !important;
+    }
+    div[data-testid="stNumberInput"] input {
+        background:#ffffff !important;
+        color:#172033 !important;
+        -webkit-text-fill-color:#172033 !important;
+    }
+    [data-testid="stTabs"] [role="tab"] {
+        color:#172033 !important;
+        background:#eef3f8 !important;
+        border-radius:999px 999px 0 0 !important;
+        padding:10px 16px !important;
+        font-weight:700 !important;
+    }
+    [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+        color:#ffffff !important;
+        background:#2878b5 !important;
+    }
+    [data-testid="stTabs"] [role="tab"]:hover {
+        color:#ffffff !important;
+        background:#1f608f !important;
+    }
     </style>
     """, unsafe_allow_html=True)
 
