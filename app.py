@@ -104,6 +104,30 @@ def load_bundle(dataset: str, model_name: str) -> tuple[dict, torch.nn.Module, n
 
 
 def load_xgb_bundle(dataset: str) -> tuple[dict, object, np.ndarray, np.ndarray]:
+    if dataset == "Unicauca":
+        model_dir = ROOT / "results-unicauca-binary"
+        required = (
+            model_dir / "model.joblib",
+            model_dir / "sample_data.npz",
+            model_dir / "feature_names.json",
+        )
+        missing = [str(path) for path in required if not path.is_file()]
+        if missing:
+            raise FileNotFoundError(
+                "Missing saved Unicauca XGBoost artifact: " + ", ".join(missing)
+            )
+        model = joblib.load(model_dir / "model.joblib")
+        sample_data = np.load(model_dir / "sample_data.npz")
+        feature_names = json.loads(
+            (model_dir / "feature_names.json").read_text(encoding="utf-8")
+        )
+        return {
+            "metrics": {},
+            "class_names": ["Netflix", "YouTube"],
+            "feature_names": feature_names,
+            "checkpoint": str(model_dir / "model.joblib"),
+        }, model, sample_data["features"].astype(np.float32), sample_data["labels"].astype(np.int64)
+
     pair = (
         "utmobilenet2021_to_5g_traffic"
         if dataset == "UTMobileNet2021"

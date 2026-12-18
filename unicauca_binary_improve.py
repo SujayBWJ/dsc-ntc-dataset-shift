@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -158,6 +159,19 @@ def main() -> int:
     }
     (OUTPUT / "result.json").write_text(
         json.dumps(result, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    joblib.dump(model, OUTPUT / "model.joblib")
+    joblib.dump(transformer, OUTPUT / "transformer.joblib")
+    np.savez_compressed(
+        OUTPUT / "sample_data.npz",
+        features=test_x[:1000],
+        labels=test_y[:1000],
+        probabilities=probabilities[:1000],
+    )
+    (OUTPUT / "feature_names.json").write_text(
+        json.dumps([str(name) for name in transformer.get_feature_names_out()])
+        + "\n",
         encoding="utf-8",
     )
     print(json.dumps(result, indent=2))
