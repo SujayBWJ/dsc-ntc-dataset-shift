@@ -305,6 +305,13 @@ def main() -> None:
         color:#ffffff !important;
         background:#1f608f !important;
     }
+    [data-testid="stDataFrame"],
+    [data-testid="stDataFrame"] *,
+    [data-testid="glideDataEditor"],
+    [data-testid="glideDataEditor"] * {
+        color:#172033 !important;
+    }
+    [data-testid="stDataFrame"] { background:#ffffff !important; }
     </style>
     """, unsafe_allow_html=True)
 
@@ -413,6 +420,20 @@ def main() -> None:
             else:
                 xgb = json.loads(xgb_path.read_text(encoding="utf-8"))
                 rows = []
+                unicauca_xgb_path = ROOT / "results-unicauca-binary" / "result.json"
+                if unicauca_xgb_path.is_file():
+                    unicauca_xgb = json.loads(
+                        unicauca_xgb_path.read_text(encoding="utf-8")
+                    )
+                    rows.append({
+                        "Transfer pair": "Unicauca Netflix vs YouTube",
+                        "Within accuracy": unicauca_xgb["test_accuracy"],
+                        "Within accuracy std": 0.0,
+                        "Target accuracy": unicauca_xgb["test_accuracy"],
+                        "Target accuracy std": 0.0,
+                        "Mean training seconds": None,
+                        "Mean inference seconds": None,
+                    })
                 for pair, pair_result in xgb["results"].items():
                     rows.append({
                         "Transfer pair": pair,
@@ -426,6 +447,11 @@ def main() -> None:
                 st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
                 st.caption(
                     "XGBoost has no directly comparable neural parameters/FLOPs."
+                )
+                st.warning(
+                    "The 5G → UTMobileNet2021 target result is 50%: XGBoost predicts "
+                    "all/near-all target rows as one class. Treat this as failed transfer "
+                    "or severe dataset/capture bias, not as a strong 50% model."
                 )
         elif dataset == "Unicauca":
             path = ROOT / "results-unicauca-binary" / "result.json"
@@ -654,6 +680,19 @@ def main() -> None:
             )
             xgb = json.loads(xgb_path.read_text(encoding="utf-8"))
             xgb_rows = []
+            unicauca_xgb_path = ROOT / "results-unicauca-binary" / "result.json"
+            if unicauca_xgb_path.is_file():
+                unicauca_xgb = json.loads(
+                    unicauca_xgb_path.read_text(encoding="utf-8")
+                )
+                xgb_rows.append({
+                    "Dataset/task": "Unicauca Netflix vs YouTube",
+                    "Model": "XGBoost",
+                    "Within accuracy": unicauca_xgb["test_accuracy"],
+                    "Target accuracy": unicauca_xgb["test_accuracy"],
+                    "Mean training seconds": None,
+                    "Mean inference seconds": None,
+                })
             for pair, pair_result in xgb["results"].items():
                 xgb_rows.append({
                     "Transfer pair": pair,
