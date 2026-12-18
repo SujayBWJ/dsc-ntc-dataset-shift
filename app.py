@@ -123,7 +123,7 @@ def load_xgb_bundle(dataset: str) -> tuple[dict, object, np.ndarray, np.ndarray]
         )
         return {
             "metrics": {},
-            "class_names": ["Application A", "Application B"],
+            "class_names": ["Netflix", "YouTube"],
             "feature_names": feature_names,
             "checkpoint": str(model_dir / "model.joblib"),
         }, model, sample_data["features"].astype(np.float32), sample_data["labels"].astype(np.int64)
@@ -153,7 +153,7 @@ def load_xgb_bundle(dataset: str) -> tuple[dict, object, np.ndarray, np.ndarray]
     )
     return {
         "metrics": {},
-        "class_names": ["Application A", "Application B"],
+        "class_names": ["netflix", "youtube"],
         "feature_names": feature_names,
         "checkpoint": str(model_dir / "model.joblib"),
     }, model, features, labels
@@ -353,10 +353,6 @@ def main() -> None:
         predictions, confidences = predict(model, sample_features)
     confidence_stats = confidence_summary(probabilities, sample_labels)
     class_names = bundle["class_names"]
-    if len(class_names) == 2 and (
-        dataset != "Unicauca" or model_choice == "XGBoost"
-    ):
-        class_names = ["Application A", "Application B"]
 
     title_column, status_column = st.columns([5, 1])
     title_column.markdown('<div class="page-title">Traffic Lab</div>', unsafe_allow_html=True)
