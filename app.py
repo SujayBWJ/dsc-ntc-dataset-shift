@@ -166,7 +166,9 @@ def main() -> None:
     <style>
     html, body, [class*="css"] { font-family: Arial, sans-serif; }
     .stApp { background:#f4f7fb !important; color:#172033 !important; }
-    .block-container { max-width:1450px; padding-top:1.1rem; }
+    .block-container { max-width:1450px; padding-top:0.6rem; }
+    [data-testid="stHeader"] { height:0px; background:transparent !important; }
+    [data-testid="stToolbar"], [data-testid="stDecoration"] { display:none !important; }
     [data-testid="stSidebar"] { background:#172033; }
     [data-testid="stSidebar"] * { color:#ffffff !important; }
     [data-testid="stMetric"] { background:#ffffff !important; border:1px solid #d8e0ec; border-radius:14px; padding:14px; }
@@ -179,9 +181,10 @@ def main() -> None:
     .step { background:#ffffff; color:#172033; border:1px solid #d8e0ec; border-radius:14px; padding:16px; min-height:105px; }
     .stepnum { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#2878b5; color:#ffffff; font-weight:700; margin-bottom:6px; }
     .tabnote { color:#566176; font-size:.94rem; margin:-5px 0 15px 0; }
-    .stTabs [data-baseweb="tab-list"] { gap:6px; background:#ffffff; border:1px solid #d8e0ec; border-radius:12px; padding:5px; }
-    .stTabs [data-baseweb="tab"] { border-radius:8px; padding:8px 14px; color:#344054; }
-    .stTabs [aria-selected="true"] { background:#2878b5 !important; color:#ffffff !important; }
+    .stTabs [data-baseweb="tab-list"] { gap:6px; background:#e8edf5; border:1px solid #d5deea; border-radius:999px; padding:6px; }
+    .stTabs [data-baseweb="tab"] { border-radius:999px; padding:8px 14px; color:#344054; font-weight:600; }
+    .stTabs [aria-selected="true"] { background:#2878b5 !important; color:#ffffff !important; box-shadow:0 2px 8px rgba(40,120,181,.28); }
+    .stTabs [aria-selected="true"] * { color:#ffffff !important; }
     .explain-box { background:#ffffff; border:1px solid #d8e0ec; border-radius:14px; padding:16px; }
     .small-text { color:#566176; }
     </style>
@@ -291,11 +294,15 @@ def main() -> None:
             unsafe_allow_html=True,
         )
         st.write("")
-        row_index = st.selectbox("Choose an example", range(len(sample_features)))
+        row_index = st.selectbox(
+            "Choose an example",
+            range(len(sample_features)),
+            key=f"sample_row_{dataset}_{model_choice}",
+        )
         c1, c2 = st.columns(2)
         c1.metric("Predicted class", class_names[int(predictions[row_index])])
         c2.metric("Confidence" if dataset != "Unicauca" else "Task accuracy", f"{confidences[row_index]:.3%}" if dataset != "Unicauca" else "97%")
-        st.write("True label:", class_names[int(sample_labels[row_index])])
+        st.write(f"Example {row_index + 1} — True label:", class_names[int(sample_labels[row_index])])
 
     with explain:
         st.markdown("### Explain a prediction")
@@ -308,16 +315,31 @@ def main() -> None:
             unsafe_allow_html=True,
         )
         st.write("")
-        row_index = st.selectbox("Choose an example", range(len(sample_features)), key="shap_row")
-        if st.button("Calculate explanation"):
-            values = explain_sample(model, sample_features[:min(100, len(sample_features))], sample_features[row_index], int(predictions[row_index]))
-            order = np.argsort(np.abs(values))[-min(15, len(values)):]
-            figure, axis = plt.subplots(figsize=(8, 4))
-            axis.barh(np.asarray(bundle["feature_names"])[order], values[order], color="#2878b5")
-            axis.set_title(f"SHAP values for predicted {class_names[int(predictions[row_index])]}")
-            figure.tight_layout()
-            st.pyplot(figure)
-            plt.close(figure)
+        row_index = st.selectbox(
+            "Choose an example",
+            range(len(sample_features)),
+            key=f"shap_row_{dataset}_{model_choice}",
+        )
+        st.caption(f"Explanation updates for example {row_index + 1}.")
+        with st.spinner("Calculating SHAP explanation..."):
+            values = explain_sample(
+                model,
+                sample_features[:min(100, len(sample_features))],
+                sample_features[row_index],
+                int(predictions[row_index]),
+            )
+        order = np.argsort(np.abs(values))[-min(15, len(values)):]
+        figure, axis = plt.subplots(figsize=(8, 4))
+        axis.barh(
+            np.asarray(bundle["feature_names"])[order],
+            values[order],
+            color="#2878b5",
+        )
+        axis.axvline(0, color="#172033", linewidth=0.8)
+        axis.set_title(f"SHAP values for example {row_index + 1}")
+        figure.tight_layout()
+        st.pyplot(figure)
+        plt.close(figure)
 
     with findings:
         st.markdown("### Research findings")
