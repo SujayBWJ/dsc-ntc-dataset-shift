@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import joblib
 import os
 import time
 from pathlib import Path
@@ -157,6 +158,24 @@ def run() -> dict:
                     "within_dataset": _metrics(test_y, within_predictions),
                     "target": _metrics(target_y, target_predictions),
                 }
+            )
+            seed_directory = (
+                OUTPUT / pair_key / "xgboost" / f"seed_{seed}"
+            )
+            seed_directory.mkdir(parents=True, exist_ok=True)
+            joblib.dump(model, seed_directory / "model.joblib")
+            joblib.dump(transformer, seed_directory / "transformer.joblib")
+            probabilities = model.predict_proba(test_x)
+            np.savez_compressed(
+                seed_directory / "sample_data.npz",
+                features=test_x[:1000],
+                labels=test_y[:1000],
+                probabilities=probabilities[:1000],
+            )
+            (seed_directory / "feature_names.json").write_text(
+                json.dumps([str(name) for name in transformer.get_feature_names_out()])
+                + "\n",
+                encoding="utf-8",
             )
 
         metric_names = ("accuracy", "balanced_accuracy", "macro_f1", "predicted_netflix_fraction")

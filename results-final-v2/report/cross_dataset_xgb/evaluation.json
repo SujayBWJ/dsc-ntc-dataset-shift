@@ -14,7 +14,7 @@
       "per_seed": [
         {
           "seed": 0,
-          "training_seconds": 1.0416034000227228,
+          "training_seconds": 1.4819377000676468,
           "within_dataset": {
             "accuracy": 0.9775,
             "balanced_accuracy": 0.9775,
@@ -30,7 +30,7 @@
         },
         {
           "seed": 1,
-          "training_seconds": 1.0001628999598324,
+          "training_seconds": 1.08274139999412,
           "within_dataset": {
             "accuracy": 0.97625,
             "balanced_accuracy": 0.9762500000000001,
@@ -46,7 +46,7 @@
         },
         {
           "seed": 2,
-          "training_seconds": 1.120363299967721,
+          "training_seconds": 1.2592057000147179,
           "within_dataset": {
             "accuracy": 0.97375,
             "balanced_accuracy": 0.97375,
@@ -62,7 +62,7 @@
         },
         {
           "seed": 3,
-          "training_seconds": 1.3228481999831274,
+          "training_seconds": 1.0268257000716403,
           "within_dataset": {
             "accuracy": 0.9775,
             "balanced_accuracy": 0.9775,
@@ -78,7 +78,7 @@
         },
         {
           "seed": 4,
-          "training_seconds": 1.18219089997001,
+          "training_seconds": 1.0166929999832064,
           "within_dataset": {
             "accuracy": 0.9825,
             "balanced_accuracy": 0.9824999999999999,
@@ -145,14 +145,14 @@
           "max": 0.461
         }
       },
-      "mean_inference_seconds": 0.01759343999437988,
-      "mean_training_seconds": 1.1334337399806826
+      "mean_inference_seconds": 0.02019088005181402,
+      "mean_training_seconds": 1.1734807000262664
     },
     "5g_traffic_to_utmobilenet2021": {
       "per_seed": [
         {
           "seed": 0,
-          "training_seconds": 0.8497441000072286,
+          "training_seconds": 0.8542030000826344,
           "within_dataset": {
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
@@ -168,7 +168,7 @@
         },
         {
           "seed": 1,
-          "training_seconds": 0.8404394000535831,
+          "training_seconds": 0.917591099976562,
           "within_dataset": {
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
@@ -184,7 +184,7 @@
         },
         {
           "seed": 2,
-          "training_seconds": 0.8339722999371588,
+          "training_seconds": 0.9002904000226408,
           "within_dataset": {
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
@@ -200,7 +200,7 @@
         },
         {
           "seed": 3,
-          "training_seconds": 0.8274283000500873,
+          "training_seconds": 0.8451848999829963,
           "within_dataset": {
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
@@ -216,7 +216,7 @@
         },
         {
           "seed": 4,
-          "training_seconds": 0.8552244000602514,
+          "training_seconds": 0.8413696000352502,
           "within_dataset": {
             "accuracy": 1.0,
             "balanced_accuracy": 1.0,
@@ -283,8 +283,8 @@
           "max": 1.0
         }
       },
-      "mean_inference_seconds": 0.010526119987480343,
-      "mean_training_seconds": 0.8413617000216618
+      "mean_inference_seconds": 0.010602000006474554,
+      "mean_training_seconds": 0.8717278000200167
     }
   }
 }

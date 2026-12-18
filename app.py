@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import joblib
 import os
 from pathlib import Path
 
@@ -100,6 +101,38 @@ def load_bundle(dataset: str, model_name: str) -> tuple[dict, torch.nn.Module, n
         "feature_names": checkpoint["feature_names"],
         "checkpoint": str(model_dir / "model.pt"),
     }, classifier, features, labels
+
+
+def load_xgb_bundle(dataset: str) -> tuple[dict, object, np.ndarray, np.ndarray]:
+    pair = (
+        "utmobilenet2021_to_5g_traffic"
+        if dataset == "UTMobileNet2021"
+        else "5g_traffic_to_utmobilenet2021"
+    )
+    model_dir = REPORT / "cross_dataset_xgb" / pair / "xgboost" / "seed_0"
+    required = (
+        model_dir / "model.joblib",
+        model_dir / "sample_data.npz",
+        model_dir / "feature_names.json",
+    )
+    missing = [str(path) for path in required if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(
+            "Missing saved XGBoost artifact: " + ", ".join(missing)
+        )
+    model = joblib.load(model_dir / "model.joblib")
+    sample_data = np.load(model_dir / "sample_data.npz")
+    features = sample_data["features"].astype(np.float32)
+    labels = sample_data["labels"].astype(np.int64)
+    feature_names = json.loads(
+        (model_dir / "feature_names.json").read_text(encoding="utf-8")
+    )
+    return {
+        "metrics": {},
+        "class_names": ["netflix", "youtube"],
+        "feature_names": feature_names,
+        "checkpoint": str(model_dir / "model.joblib"),
+    }, model, features, labels
 
 
 def predict(model: torch.nn.Module, features: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -271,18 +304,14 @@ def main() -> None:
         st.write("4. Use Explain for SHAP.")
 
     if model_choice == "XGBoost":
-        bundle = {
-            "metrics": {},
-            "class_names": ["netflix", "youtube"],
-            "feature_names": [],
-            "checkpoint": "Saved XGBoost evaluation",
-        }
-        model = None
-        sample_features = np.empty((0, 0), dtype=np.float32)
-        sample_labels = np.empty((0,), dtype=np.int64)
-        probabilities = np.empty((0, 2), dtype=float)
-        predictions = np.empty((0,), dtype=int)
-        confidences = np.empty((0,), dtype=float)
+        try:
+            bundle, model, sample_features, sample_labels = load_xgb_bundle(dataset)
+        except FileNotFoundError as error:
+            st.error(str(error))
+            st.stop()
+        probabilities = model.predict_proba(sample_features)
+        predictions = probabilities.argmax(axis=1)
+        confidences = probabilities.max(axis=1)
     else:
         try:
             bundle, model, sample_features, sample_labels = load_bundle(dataset, model_choice)
@@ -459,9 +488,44 @@ def main() -> None:
         )
         if model_choice == "XGBoost":
             st.info(
-                "A SHAP plot needs a saved XGBoost model/checkpoint and per-example features. "
-                "The current XGBoost run exports aggregate results only."
+                "XGBoost SHAP uses tree-based SHAP values for the selected saved test row."
             )
+        else:
+            st.write("")
+        if model_choice == "XGBoost":
+            if f"shap_number_{dataset}_{model_choice}" not in st.session_state:
+                st.session_state[f"shap_number_{dataset}_{model_choice}"] = 1
+            shap_number_key = f"shap_number_{dataset}_{model_choice}"
+            shap_number = st.number_input(
+                "SHAP example number",
+                min_value=1,
+                max_value=len(sample_features),
+                key=shap_number_key,
+            )
+            row_index = int(shap_number) - 1
+            import shap
+            explainer = shap.TreeExplainer(model)
+            values = np.asarray(explainer.shap_values(sample_features[:min(100, len(sample_features))]))
+            if values.ndim == 3:
+                class_index = int(predictions[row_index])
+                row_values = values[row_index, :, class_index]
+            elif isinstance(values, list):
+                class_index = int(predictions[row_index])
+                row_values = np.asarray(values[class_index][row_index])
+            else:
+                row_values = np.asarray(values[row_index])
+            order = np.argsort(np.abs(row_values))[-min(15, len(row_values)):]
+            figure, axis = plt.subplots(figsize=(8, 4))
+            axis.barh(
+                np.asarray(bundle["feature_names"])[order],
+                row_values[order],
+                color="#2878b5",
+            )
+            axis.axvline(0, color="#172033", linewidth=0.8)
+            axis.set_title(f"XGBoost SHAP values for example {row_index + 1}")
+            figure.tight_layout()
+            st.pyplot(figure)
+            plt.close(figure)
         else:
             st.write("")
             if f"shap_number_{dataset}_{model_choice}" not in st.session_state:
