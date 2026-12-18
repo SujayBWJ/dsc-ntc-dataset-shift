@@ -1,0 +1,16 @@
+{
+  "n_estimators": 200,
+  "seed": 0,
+  "same_group_split_seed": 0,
+  "feature_count": 46,
+  "train_samples": 11883,
+  "test_samples": 3702,
+  "class_count": 141,
+  "accuracy": 0.7179902755267423,
+  "macro_precision": 0.6170089510204688,
+  "macro_recall": 0.6007922264323791,
+  "macro_f1": 0.6010578015723629,
+  "majority_class_accuracy": 0.014046461372231226,
+  "labels_fewer_than_10_sampled": 29,
+  "labels_fewer_than_10_raw": 29
+}

@@ -17,6 +17,7 @@ import pandas as pd
 import torch
 from sklearn.metrics import (
     accuracy_score,
+    balanced_accuracy_score,
     classification_report,
     confusion_matrix,
     precision_recall_fscore_support,
@@ -190,6 +191,12 @@ def _evaluate(
     return {
         "sample_count": int(len(labels)),
         "accuracy": float(accuracy_score(labels, predictions)),
+        "balanced_accuracy": float(
+            balanced_accuracy_score(labels, predictions)
+        ),
+        "predicted_netflix_fraction": float(
+            np.mean(predictions == class_names.index("netflix"))
+        ) if "netflix" in class_names else None,
         "macro_precision": float(macro_precision),
         "macro_recall": float(macro_recall),
         "macro_f1": float(macro_f1),
@@ -464,6 +471,61 @@ def run_experiment(
                 labels_by_dataset=xai_labels,
                 max_test_samples=xai_max_samples,
             )
+            source_shap = model_results["xai"]["shap_importance"][source.name]
+            feature_selection: dict[str, Any] = {}
+            for feature_count in sorted(
+                set((min(3, len(transformed_feature_names)), len(transformed_feature_names)))
+            ):
+                ranked_features = sorted(
+                    source_shap,
+                    key=lambda name: (-source_shap[name], name),
+                )[:feature_count]
+                selected_indices = [
+                    transformed_feature_names.index(feature)
+                    for feature in ranked_features
+                ]
+                selected_train_x = train_x[:, selected_indices]
+                selected_source_test_x = source_test_x[:, selected_indices]
+                selected_target_data = {
+                    name: (features[:, selected_indices], labels)
+                    for name, (features, labels) in target_data.items()
+                }
+                selected_model = LightweightDSCCNN(
+                    in_features=feature_count,
+                    num_classes=len(class_names),
+                )
+                selected_model = _train_model(
+                    selected_model,
+                    selected_train_x,
+                    _encode_labels(source.labels.iloc[train_indices], class_names),
+                    epochs=epochs,
+                    batch_size=batch_size,
+                    learning_rate=learning_rate,
+                    device=device,
+                    seed=seed,
+                )
+                feature_selection[f"top_{feature_count}"] = {
+                    "feature_names": ranked_features,
+                    "within_dataset": _evaluate(
+                        selected_model,
+                        selected_source_test_x,
+                        source_test_y,
+                        class_names,
+                        device,
+                    ),
+                    "cross_dataset": {
+                        name: _evaluate(
+                            selected_model,
+                            features,
+                            labels,
+                            class_names,
+                            device,
+                        )
+                        for name, (features, labels) in selected_target_data.items()
+                    },
+                    "efficiency": _model_efficiency(selected_model, feature_count),
+                }
+            model_results["feature_selection"] = feature_selection
         model_path = output_directory / f"{model_name}_model.pt"
         torch.save(
             {

@@ -1,0 +1,300 @@
+{
+  "seed": 42,
+  "shap_sample_count_per_domain": 500,
+  "lime_samples_per_domain": {
+    "correct": 50,
+    "incorrect": 50,
+    "aggregate": {
+      "UTMobileNet2021": {
+        "correct_selected": 50,
+        "incorrect_selected": 14,
+        "aggregate_method": "mean absolute local LIME weight"
+      },
+      "5G-Traffic": {
+        "correct_selected": 50,
+        "incorrect_selected": 50,
+        "aggregate_method": "mean absolute local LIME weight"
+      }
+    }
+  },
+  "shap": {
+    "UTMobileNet2021": {
+      "inter_arrival_seconds": 0.009210484506136995,
+      "packet_length": 0.07565013486167413,
+      "protocol_TCP": 0.2789872803327082,
+      "protocol_UDP": 0.012723666296860612,
+      "protocol_Unknown": 0.14238008468369331
+    },
+    "5G-Traffic": {
+      "inter_arrival_seconds": 0.0062966896978012945,
+      "packet_length": 0.21673139885498113,
+      "protocol_TCP": 0.20921048575295711,
+      "protocol_UDP": 0.03607347806320842,
+      "protocol_Unknown": 0.153650964075179
+    }
+  },
+  "lime": {
+    "UTMobileNet2021": {
+      "inter_arrival_seconds": 0.011441334381414262,
+      "packet_length": 0.18665132803018736,
+      "protocol_TCP": 0.4618934534542013,
+      "protocol_UDP": 0.010852413711079159,
+      "protocol_Unknown": 0.38133388091596465
+    },
+    "5G-Traffic": {
+      "inter_arrival_seconds": 0.007493455924555204,
+      "packet_length": 0.17810376316775417,
+      "protocol_TCP": 0.4657165845468748,
+      "protocol_UDP": 0.018060703934316854,
+      "protocol_Unknown": 0.3762666755296117
+    }
+  },
+  "consistency": {
+    "SHAP": {
+      "spearman": 0.7,
+      "top_k": {
+        "k_1": {
+          "jaccard": 0.0,
+          "random_jaccard_mean": 0.213,
+          "spearman_rank_correlation": 0.7,
+          "source_top_k": [
+            "protocol_TCP"
+          ],
+          "target_top_k": [
+            "packet_length"
+          ]
+        },
+        "k_2": {
+          "jaccard": 0.3333333333333333,
+          "random_jaccard_mean": 0.29166666666666663,
+          "spearman_rank_correlation": 0.7,
+          "source_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown"
+          ],
+          "target_top_k": [
+            "packet_length",
+            "protocol_TCP"
+          ]
+        },
+        "k_3": {
+          "jaccard": 1.0,
+          "random_jaccard_mean": 0.45439999999999997,
+          "spearman_rank_correlation": 0.7,
+          "source_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown",
+            "packet_length"
+          ],
+          "target_top_k": [
+            "packet_length",
+            "protocol_TCP",
+            "protocol_Unknown"
+          ]
+        },
+        "k_4": {
+          "jaccard": 1.0,
+          "random_jaccard_mean": 0.6795999999999999,
+          "spearman_rank_correlation": 0.7,
+          "source_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown",
+            "packet_length",
+            "protocol_UDP"
+          ],
+          "target_top_k": [
+            "packet_length",
+            "protocol_TCP",
+            "protocol_Unknown",
+            "protocol_UDP"
+          ]
+        }
+      }
+    },
+    "LIME": {
+      "spearman": 0.8999999999999998,
+      "top_k": {
+        "k_1": {
+          "jaccard": 1.0,
+          "random_jaccard_mean": 0.19,
+          "spearman_rank_correlation": 0.8999999999999998,
+          "source_top_k": [
+            "protocol_TCP"
+          ],
+          "target_top_k": [
+            "protocol_TCP"
+          ]
+        },
+        "k_2": {
+          "jaccard": 1.0,
+          "random_jaccard_mean": 0.29633333333333334,
+          "spearman_rank_correlation": 0.8999999999999998,
+          "source_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown"
+          ],
+          "target_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown"
+          ]
+        },
+        "k_3": {
+          "jaccard": 1.0,
+          "random_jaccard_mean": 0.45770000000000005,
+          "spearman_rank_correlation": 0.8999999999999998,
+          "source_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown",
+            "packet_length"
+          ],
+          "target_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown",
+            "packet_length"
+          ]
+        },
+        "k_4": {
+          "jaccard": 0.6,
+          "random_jaccard_mean": 0.6768,
+          "spearman_rank_correlation": 0.8999999999999998,
+          "source_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown",
+            "packet_length",
+            "inter_arrival_seconds"
+          ],
+          "target_top_k": [
+            "protocol_TCP",
+            "protocol_Unknown",
+            "packet_length",
+            "protocol_UDP"
+          ]
+        }
+      }
+    },
+    "SHAP_vs_LIME": {
+      "UTMobileNet2021": {
+        "spearman": 0.8999999999999998,
+        "top_k": {
+          "k_1": {
+            "jaccard": 1.0,
+            "random_jaccard_mean": 0.19,
+            "spearman_rank_correlation": 0.8999999999999998,
+            "source_top_k": [
+              "protocol_TCP"
+            ],
+            "target_top_k": [
+              "protocol_TCP"
+            ]
+          },
+          "k_2": {
+            "jaccard": 1.0,
+            "random_jaccard_mean": 0.29633333333333334,
+            "spearman_rank_correlation": 0.8999999999999998,
+            "source_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown"
+            ],
+            "target_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown"
+            ]
+          },
+          "k_3": {
+            "jaccard": 1.0,
+            "random_jaccard_mean": 0.45770000000000005,
+            "spearman_rank_correlation": 0.8999999999999998,
+            "source_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ],
+            "target_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          "k_4": {
+            "jaccard": 0.6,
+            "random_jaccard_mean": 0.6768,
+            "spearman_rank_correlation": 0.8999999999999998,
+            "source_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP"
+            ],
+            "target_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "inter_arrival_seconds"
+            ]
+          }
+        }
+      },
+      "5G-Traffic": {
+        "spearman": 0.7,
+        "top_k": {
+          "k_1": {
+            "jaccard": 0.0,
+            "random_jaccard_mean": 0.22,
+            "spearman_rank_correlation": 0.7,
+            "source_top_k": [
+              "packet_length"
+            ],
+            "target_top_k": [
+              "protocol_TCP"
+            ]
+          },
+          "k_2": {
+            "jaccard": 0.3333333333333333,
+            "random_jaccard_mean": 0.29266666666666663,
+            "spearman_rank_correlation": 0.7,
+            "source_top_k": [
+              "packet_length",
+              "protocol_TCP"
+            ],
+            "target_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown"
+            ]
+          },
+          "k_3": {
+            "jaccard": 1.0,
+            "random_jaccard_mean": 0.45520000000000005,
+            "spearman_rank_correlation": 0.7,
+            "source_top_k": [
+              "packet_length",
+              "protocol_TCP",
+              "protocol_Unknown"
+            ],
+            "target_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          "k_4": {
+            "jaccard": 1.0,
+            "random_jaccard_mean": 0.6751999999999998,
+            "spearman_rank_correlation": 0.7,
+            "source_top_k": [
+              "packet_length",
+              "protocol_TCP",
+              "protocol_Unknown",
+              "protocol_UDP"
+            ],
+            "target_top_k": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

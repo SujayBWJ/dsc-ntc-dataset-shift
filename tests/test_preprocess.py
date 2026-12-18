@@ -103,6 +103,33 @@ class LoadTrafficDatasetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Label column"):
                 load_traffic_dataset("capture", csv_path, label_column="label")
 
+    def test_derives_canonical_packet_features_and_filename_app_label(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            archive_path = Path(temporary_directory) / "mobile.zip"
+            csv_contents = (
+                "Unnamed: 0,frame.number,frame.time,frame.len,ip.proto,location\n"
+                "0,1,Apr 30 2019 19:07:17.184823000 CDT,886,6.0,EER\n"
+                "1,2,Apr 30 2019 19:07:17.207030000 CDT,68,17.0,EER\n"
+            )
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                archive.writestr(
+                    "UTMobileNet2021/Data/youtube_man-watch_1.csv",
+                    csv_contents,
+                )
+
+            dataset = load_traffic_dataset(
+                "UT",
+                archive_path,
+                label_source="filename_app",
+                label_map={"youtube": "youtube"},
+                chunk_size=1,
+            )
+
+        self.assertEqual(dataset.labels.tolist(), ["youtube", "youtube"])
+        self.assertIn("packet_length", dataset.features.columns)
+        self.assertIn("inter_arrival_seconds", dataset.features.columns)
+        self.assertIn("protocol", dataset.features.columns)
+
 
 class FeatureTransformTests(unittest.TestCase):
     def test_fit_source_transform_and_unknown_target_category(self) -> None:

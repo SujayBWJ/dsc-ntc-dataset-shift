@@ -1,0 +1,285 @@
+{
+  "source_dataset": "UTMobileNet2021",
+  "class_names": [
+    "netflix",
+    "youtube"
+  ],
+  "feature_names": [
+    "inter_arrival_seconds",
+    "packet_length",
+    "protocol_TCP",
+    "protocol_UDP",
+    "protocol_Unknown"
+  ],
+  "train_samples": 320,
+  "source_test_samples": 80,
+  "target_samples": {
+    "5G-Traffic": 400
+  },
+  "device": "cpu",
+  "feature_transformer": "E:\\mini project\\repo\\results-real\\feature_transformer.joblib",
+  "models": {
+    "dsc": {
+      "within_dataset": {
+        "sample_count": 80,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.625,
+        "predicted_netflix_fraction": 0.175,
+        "macro_precision": 0.7164502164502164,
+        "macro_recall": 0.625,
+        "macro_f1": 0.5807127882599581,
+        "confusion_matrix": [
+          [
+            12,
+            28
+          ],
+          [
+            2,
+            38
+          ]
+        ],
+        "class_metrics": {
+          "netflix": {
+            "precision": 0.8571428571428571,
+            "recall": 0.3,
+            "f1": 0.4444444444444444,
+            "support": 40
+          },
+          "youtube": {
+            "precision": 0.5757575757575758,
+            "recall": 0.95,
+            "f1": 0.7169811320754716,
+            "support": 40
+          }
+        },
+        "classification_report": {
+          "netflix": {
+            "precision": 0.8571428571428571,
+            "recall": 0.3,
+            "f1-score": 0.4444444444444444,
+            "support": 40.0
+          },
+          "youtube": {
+            "precision": 0.5757575757575758,
+            "recall": 0.95,
+            "f1-score": 0.7169811320754716,
+            "support": 40.0
+          },
+          "accuracy": 0.625,
+          "macro avg": {
+            "precision": 0.7164502164502164,
+            "recall": 0.625,
+            "f1-score": 0.5807127882599581,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.7164502164502164,
+            "recall": 0.625,
+            "f1-score": 0.5807127882599581,
+            "support": 80.0
+          }
+        }
+      },
+      "cross_dataset": {
+        "5G-Traffic": {
+          "sample_count": 400,
+          "accuracy": 0.635,
+          "balanced_accuracy": 0.635,
+          "predicted_netflix_fraction": 0.21,
+          "macro_precision": 0.7034358047016275,
+          "macro_recall": 0.635,
+          "macro_f1": 0.601484878261819,
+          "confusion_matrix": [
+            [
+              69,
+              131
+            ],
+            [
+              15,
+              185
+            ]
+          ],
+          "class_metrics": {
+            "netflix": {
+              "precision": 0.8214285714285714,
+              "recall": 0.345,
+              "f1": 0.4859154929577465,
+              "support": 200
+            },
+            "youtube": {
+              "precision": 0.5854430379746836,
+              "recall": 0.925,
+              "f1": 0.7170542635658915,
+              "support": 200
+            }
+          },
+          "classification_report": {
+            "netflix": {
+              "precision": 0.8214285714285714,
+              "recall": 0.345,
+              "f1-score": 0.4859154929577465,
+              "support": 200.0
+            },
+            "youtube": {
+              "precision": 0.5854430379746836,
+              "recall": 0.925,
+              "f1-score": 0.7170542635658915,
+              "support": 200.0
+            },
+            "accuracy": 0.635,
+            "macro avg": {
+              "precision": 0.7034358047016275,
+              "recall": 0.635,
+              "f1-score": 0.601484878261819,
+              "support": 400.0
+            },
+            "weighted avg": {
+              "precision": 0.7034358047016275,
+              "recall": 0.635,
+              "f1-score": 0.6014848782618191,
+              "support": 400.0
+            }
+          }
+        }
+      },
+      "efficiency": {
+        "trainable_parameters": 11650,
+        "approximate_flops_per_sample": 109952,
+        "cpu_inference_latency_ms_per_sample": 2.815243999939412,
+        "cpu_inference_threads": 1
+      },
+      "checkpoint": "E:\\mini project\\repo\\results-real\\dsc_model.pt"
+    },
+    "baseline": {
+      "within_dataset": {
+        "sample_count": 80,
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.875,
+        "predicted_netflix_fraction": 0.475,
+        "macro_precision": 0.8759398496240601,
+        "macro_recall": 0.875,
+        "macro_f1": 0.8749218261413383,
+        "confusion_matrix": [
+          [
+            34,
+            6
+          ],
+          [
+            4,
+            36
+          ]
+        ],
+        "class_metrics": {
+          "netflix": {
+            "precision": 0.8947368421052632,
+            "recall": 0.85,
+            "f1": 0.8717948717948718,
+            "support": 40
+          },
+          "youtube": {
+            "precision": 0.8571428571428571,
+            "recall": 0.9,
+            "f1": 0.8780487804878049,
+            "support": 40
+          }
+        },
+        "classification_report": {
+          "netflix": {
+            "precision": 0.8947368421052632,
+            "recall": 0.85,
+            "f1-score": 0.8717948717948718,
+            "support": 40.0
+          },
+          "youtube": {
+            "precision": 0.8571428571428571,
+            "recall": 0.9,
+            "f1-score": 0.8780487804878049,
+            "support": 40.0
+          },
+          "accuracy": 0.875,
+          "macro avg": {
+            "precision": 0.8759398496240601,
+            "recall": 0.875,
+            "f1-score": 0.8749218261413383,
+            "support": 80.0
+          },
+          "weighted avg": {
+            "precision": 0.8759398496240601,
+            "recall": 0.875,
+            "f1-score": 0.8749218261413384,
+            "support": 80.0
+          }
+        }
+      },
+      "cross_dataset": {
+        "5G-Traffic": {
+          "sample_count": 400,
+          "accuracy": 0.61,
+          "balanced_accuracy": 0.61,
+          "predicted_netflix_fraction": 0.825,
+          "macro_precision": 0.6904761904761905,
+          "macro_recall": 0.61,
+          "macro_f1": 0.5639412997903563,
+          "confusion_matrix": [
+            [
+              187,
+              13
+            ],
+            [
+              143,
+              57
+            ]
+          ],
+          "class_metrics": {
+            "netflix": {
+              "precision": 0.5666666666666667,
+              "recall": 0.935,
+              "f1": 0.7056603773584905,
+              "support": 200
+            },
+            "youtube": {
+              "precision": 0.8142857142857143,
+              "recall": 0.285,
+              "f1": 0.4222222222222222,
+              "support": 200
+            }
+          },
+          "classification_report": {
+            "netflix": {
+              "precision": 0.5666666666666667,
+              "recall": 0.935,
+              "f1-score": 0.7056603773584905,
+              "support": 200.0
+            },
+            "youtube": {
+              "precision": 0.8142857142857143,
+              "recall": 0.285,
+              "f1-score": 0.4222222222222222,
+              "support": 200.0
+            },
+            "accuracy": 0.61,
+            "macro avg": {
+              "precision": 0.6904761904761905,
+              "recall": 0.61,
+              "f1-score": 0.5639412997903563,
+              "support": 400.0
+            },
+            "weighted avg": {
+              "precision": 0.6904761904761905,
+              "recall": 0.61,
+              "f1-score": 0.5639412997903563,
+              "support": 400.0
+            }
+          }
+        }
+      },
+      "efficiency": {
+        "trainable_parameters": 37666,
+        "approximate_flops_per_sample": 370112,
+        "cpu_inference_latency_ms_per_sample": 1.3549560005776584,
+        "cpu_inference_threads": 1
+      },
+      "checkpoint": "E:\\mini project\\repo\\results-real\\baseline_model.pt"
+    }
+  }
+}

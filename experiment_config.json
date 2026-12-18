@@ -1,0 +1,23 @@
+{
+  "source": {
+    "name": "UTMobileNet2021",
+    "path": "../Dataset/UTMobileNet2021.zip",
+    "label_source": "filename_app",
+    "label_map": {
+      "youtube": "youtube",
+      "netflix": "netflix"
+    }
+  },
+  "targets": [
+    {
+      "name": "5G-Traffic",
+      "path": "../Dataset/5G_Traffic_Datasets.zip",
+      "label_source": "parent_directory",
+      "label_map": {
+        "YouTube": "youtube",
+        "YouTube_Live": "youtube",
+        "Netflix": "netflix"
+      }
+    }
+  ]
+}

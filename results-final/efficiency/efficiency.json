@@ -1,0 +1,53 @@
+{
+  "paper_reference": {
+    "trainable_parameters": 30611,
+    "flops": 627000,
+    "reported_unit": "approximate FLOPs"
+  },
+  "current_environment": {
+    "torch_threads": 1,
+    "timing_method": "100 warmup forwards, 5000 repeated forwards"
+  },
+  "models": {
+    "top_3": {
+      "dsc": {
+        "trainable_parameters": 11650,
+        "approximate_flops_per_sample": 66176,
+        "cpu_ms_per_sample": 2.242185539996717,
+        "cpu_inference_threads": 1,
+        "warmup_repetitions": 100,
+        "timed_repetitions": 5000,
+        "flops_method": "Forward-hook estimate: Conv1d = output_elements * (in_channels/groups * kernel_width) * 2; Linear = output_elements * in_features * 2."
+      },
+      "baseline": {
+        "trainable_parameters": 113442,
+        "approximate_flops_per_sample": 676928,
+        "cpu_ms_per_sample": 0.9494098199997097,
+        "cpu_inference_threads": 1,
+        "warmup_repetitions": 100,
+        "timed_repetitions": 5000,
+        "flops_method": "Forward-hook estimate: Conv1d = output_elements * (in_channels/groups * kernel_width) * 2; Linear = output_elements * in_features * 2."
+      }
+    },
+    "all": {
+      "dsc": {
+        "trainable_parameters": 11650,
+        "approximate_flops_per_sample": 109952,
+        "cpu_ms_per_sample": 2.1917944599990733,
+        "cpu_inference_threads": 1,
+        "warmup_repetitions": 100,
+        "timed_repetitions": 5000,
+        "flops_method": "Forward-hook estimate: Conv1d = output_elements * (in_channels/groups * kernel_width) * 2; Linear = output_elements * in_features * 2."
+      },
+      "baseline": {
+        "trainable_parameters": 113442,
+        "approximate_flops_per_sample": 1127872,
+        "cpu_ms_per_sample": 0.9500548999989405,
+        "cpu_inference_threads": 1,
+        "warmup_repetitions": 100,
+        "timed_repetitions": 5000,
+        "flops_method": "Forward-hook estimate: Conv1d = output_elements * (in_channels/groups * kernel_width) * 2; Linear = output_elements * in_features * 2."
+      }
+    }
+  }
+}

@@ -19,7 +19,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-LabelSource = Literal["column", "parent_directory"]
+LabelSource = Literal["column", "parent_directory", "filename_app"]
 
 
 @dataclass(frozen=True)
@@ -100,6 +100,13 @@ def _read_csv_chunks(source: Any, chunk_size: int) -> Iterator[pd.DataFrame]:
     header_present = bool(
         header_keys.intersection(
             {"time", "timestamp", "no", "protocol", "length", "info"}
+        )
+        or any(
+            str(field).strip().startswith("ip.")
+            or str(field).strip().startswith("frame.")
+            or str(field).strip().startswith("tcp.")
+            or str(field).strip().startswith("udp.")
+            for field in first_row
         )
     )
     headerless_columns = {
@@ -183,7 +190,7 @@ def _packet_features(
     columns = list(frame.columns)
     time_column = _find_column(columns, "Time") or _find_column(
         columns, "Timestamp"
-    )
+    ) or _find_column(columns, "frame.time")
     protocol_column = _find_column(columns, "Protocol")
 
     excluded = {
@@ -239,10 +246,37 @@ def _packet_features(
         if not valid_times.empty:
             previous_time = float(valid_times.iloc[-1])
 
-    if protocol_column is not None and _column_key(protocol_column) != label_key:
-        result["protocol"] = (
-            frame[protocol_column].astype("string").fillna("Unknown").astype(str)
+    packet_length_column = (
+        _find_column(columns, "Length")
+        or _find_column(columns, "frame.len")
+        or _find_column(columns, "frame.cap_len")
+        or _find_column(columns, "ip.len")
+    )
+    if packet_length_column is not None:
+        packet_length = pd.to_numeric(
+            frame[packet_length_column], errors="coerce"
         )
+        result["packet_length"] = packet_length.astype(np.float64)
+
+    protocol_values: pd.Series | None = None
+    if protocol_column is not None and _column_key(protocol_column) != label_key:
+        protocol_values = frame[protocol_column].astype("string").fillna("Unknown")
+    elif _find_column(columns, "ip.proto") is not None:
+        ip_protocol = pd.to_numeric(
+            frame[_find_column(columns, "ip.proto")], errors="coerce"
+        )
+        protocol_map = {
+            1.0: "ICMP",
+            6.0: "TCP",
+            17.0: "UDP",
+            47.0: "GRE",
+            50.0: "ESP",
+            58.0: "IPv6_ICMP",
+        }
+        protocol_values = ip_protocol.map(protocol_map).fillna("Unknown").astype(str)
+
+    if protocol_values is not None:
+        result["protocol"] = protocol_values
 
     if result.empty or not any(pd.api.types.is_numeric_dtype(result[column]) for column in result):
         raise ValueError(
@@ -271,8 +305,10 @@ def load_traffic_dataset(
     """
     if not name.strip():
         raise ValueError("name must be a non-empty string.")
-    if label_source not in ("column", "parent_directory"):
-        raise ValueError("label_source must be 'column' or 'parent_directory'.")
+    if label_source not in ("column", "parent_directory", "filename_app"):
+        raise ValueError(
+            "label_source must be 'column', 'parent_directory', or 'filename_app'."
+        )
     if max_rows_per_class < 1 or chunk_size < 1:
         raise ValueError("max_rows_per_class and chunk_size must be positive.")
 
@@ -287,9 +323,33 @@ def load_traffic_dataset(
 
     for source_name, chunks in _iter_csv_chunks(dataset_path, chunk_size):
         path_label = Path(source_name).parent.name
+        filename_app = Path(source_name).stem.split("_", 1)[0]
+        if (
+            label_source == "filename_app"
+            and label_mapping is not None
+            and filename_app not in label_mapping
+        ):
+            continue
+        if (
+            label_source == "parent_directory"
+            and label_mapping is not None
+            and path_label not in label_mapping
+        ):
+            continue
         if (
             label_source == "parent_directory"
             and row_counts.get(label_mapping.get(path_label, path_label) if label_mapping else path_label, 0)
+            >= max_rows_per_class
+        ):
+            continue
+        if (
+            label_source == "filename_app"
+            and row_counts.get(
+                label_mapping.get(filename_app, filename_app)
+                if label_mapping
+                else filename_app,
+                0,
+            )
             >= max_rows_per_class
         ):
             continue
@@ -312,12 +372,20 @@ def load_traffic_dataset(
                         f"Label column {label_column!r} is missing from {source_name}."
                     )
                 raw_labels = chunk[actual_label_column].astype("string").str.strip()
-            else:
+            elif label_source == "parent_directory":
                 if not path_label:
                     raise ValueError(
                         f"Cannot infer a label from the parent directory of {source_name}."
                     )
                 raw_labels = pd.Series(path_label, index=chunk.index, dtype="string")
+            else:
+                if not filename_app:
+                    raise ValueError(
+                        f"Cannot infer an application label from {source_name}."
+                    )
+                raw_labels = pd.Series(
+                    filename_app, index=chunk.index, dtype="string"
+                )
 
             raw_labels = raw_labels.fillna("").astype(str)
             chunk_features, previous_time = _packet_features(
@@ -352,6 +420,16 @@ def load_traffic_dataset(
                     label_mapping.get(path_label, path_label)
                     if label_mapping
                     else path_label
+                ]
+                >= max_rows_per_class
+            ):
+                break
+            if (
+                label_source == "filename_app"
+                and row_counts[
+                    label_mapping.get(filename_app, filename_app)
+                    if label_mapping
+                    else filename_app
                 ]
                 >= max_rows_per_class
             ):

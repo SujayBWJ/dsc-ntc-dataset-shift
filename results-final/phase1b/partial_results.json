@@ -1,0 +1,612 @@
+{
+  "utmobile": {
+    "packets_read": 861601,
+    "per_file": {
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Action-Specific Wild Test Data\\netflix_man-browse-home_2019-04-24_16-44-17_4fd1c357.csv": {
+        "packets_read": 31912,
+        "flows_produced": 309,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_09-30-14_5bd0c615.csv": {
+        "packets_read": 971,
+        "flows_produced": 37,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_11-26-28_5bd0c615.csv": {
+        "packets_read": 1825,
+        "flows_produced": 37,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_15-18-09_4fd1c357.csv": {
+        "packets_read": 1037,
+        "flows_produced": 36,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_18-05-41_4fd1c357.csv": {
+        "packets_read": 4574,
+        "flows_produced": 45,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_18-39-13_4fd1c357.csv": {
+        "packets_read": 4658,
+        "flows_produced": 70,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_20-02-37_4fd1c357.csv": {
+        "packets_read": 4596,
+        "flows_produced": 82,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_20-34-20_4fd1c357.csv": {
+        "packets_read": 4369,
+        "flows_produced": 40,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_20-37-53_5bd0c615.csv": {
+        "packets_read": 5462,
+        "flows_produced": 63,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-16_22-41-44_4fd1c357.csv": {
+        "packets_read": 4471,
+        "flows_produced": 59,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_00-29-43_4fd1c357.csv": {
+        "packets_read": 4431,
+        "flows_produced": 71,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_00-57-27_5bd0c615.csv": {
+        "packets_read": 6305,
+        "flows_produced": 62,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_01-58-13_5bd0c615.csv": {
+        "packets_read": 5653,
+        "flows_produced": 67,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_03-34-28_5bd0c615.csv": {
+        "packets_read": 5553,
+        "flows_produced": 70,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_04-47-23_4fd1c357.csv": {
+        "packets_read": 1466,
+        "flows_produced": 49,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_05-11-09_4fd1c357.csv": {
+        "packets_read": 1277,
+        "flows_produced": 37,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_05-30-15_4fd1c357.csv": {
+        "packets_read": 1250,
+        "flows_produced": 41,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_05-43-55_4fd1c357.csv": {
+        "packets_read": 1327,
+        "flows_produced": 39,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_06-27-33_5bd0c615.csv": {
+        "packets_read": 4462,
+        "flows_produced": 65,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_07-09-15_4fd1c357.csv": {
+        "packets_read": 18436,
+        "flows_produced": 72,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_07-43-27_4fd1c357.csv": {
+        "packets_read": 1437,
+        "flows_produced": 60,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_07-44-22_4fd1c357.csv": {
+        "packets_read": 1376,
+        "flows_produced": 40,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_08-12-55_5bd0c615.csv": {
+        "packets_read": 481,
+        "flows_produced": 16,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_09-27-47_5bd0c615.csv": {
+        "packets_read": 463,
+        "flows_produced": 24,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_11-06-31_4fd1c357.csv": {
+        "packets_read": 1257,
+        "flows_produced": 43,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_11-32-18_4fd1c357.csv": {
+        "packets_read": 1266,
+        "flows_produced": 48,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_11-40-04_4fd1c357.csv": {
+        "packets_read": 22185,
+        "flows_produced": 58,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_11-44-41_4fd1c357.csv": {
+        "packets_read": 21309,
+        "flows_produced": 52,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_15-57-16_5bd0c615.csv": {
+        "packets_read": 21384,
+        "flows_produced": 40,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_16-01-32_5bd0c615.csv": {
+        "packets_read": 21301,
+        "flows_produced": 44,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_19-32-07_4fd1c357.csv": {
+        "packets_read": 21184,
+        "flows_produced": 56,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_20-10-11_4fd1c357.csv": {
+        "packets_read": 21227,
+        "flows_produced": 53,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_20-25-58_5bd0c615.csv": {
+        "packets_read": 21253,
+        "flows_produced": 39,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_20-47-50_4fd1c357.csv": {
+        "packets_read": 21015,
+        "flows_produced": 38,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_20-51-27_5bd0c615.csv": {
+        "packets_read": 21034,
+        "flows_produced": 36,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_21-01-32_5bd0c615.csv": {
+        "packets_read": 21134,
+        "flows_produced": 36,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_21-01-50_4fd1c357.csv": {
+        "packets_read": 20928,
+        "flows_produced": 30,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_21-46-50_5bd0c615.csv": {
+        "packets_read": 21002,
+        "flows_produced": 35,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_21-50-19_4fd1c357.csv": {
+        "packets_read": 21203,
+        "flows_produced": 35,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-16_21-53-00_5bd0c615.csv": {
+        "packets_read": 21164,
+        "flows_produced": 31,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_02-10-38_4fd1c357.csv": {
+        "packets_read": 21092,
+        "flows_produced": 44,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_02-42-40_5bd0c615.csv": {
+        "packets_read": 21551,
+        "flows_produced": 38,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_02-44-24_4fd1c357.csv": {
+        "packets_read": 21187,
+        "flows_produced": 44,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_03-10-06_4fd1c357.csv": {
+        "packets_read": 21397,
+        "flows_produced": 47,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_03-46-06_4fd1c357.csv": {
+        "packets_read": 21185,
+        "flows_produced": 43,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_04-05-50_5bd0c615.csv": {
+        "packets_read": 21509,
+        "flows_produced": 29,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_04-26-18_5bd0c615.csv": {
+        "packets_read": 21603,
+        "flows_produced": 45,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_04-37-31_4fd1c357.csv": {
+        "packets_read": 21372,
+        "flows_produced": 41,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_04-46-19_4fd1c357.csv": {
+        "packets_read": 21363,
+        "flows_produced": 31,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_04-47-08_5bd0c615.csv": {
+        "packets_read": 21412,
+        "flows_produced": 41,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_05-03-23_4fd1c357.csv": {
+        "packets_read": 21314,
+        "flows_produced": 46,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_05-20-24_5bd0c615.csv": {
+        "packets_read": 21057,
+        "flows_produced": 48,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_07-29-54_4fd1c357.csv": {
+        "packets_read": 21105,
+        "flows_produced": 44,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_08-24-48_4fd1c357.csv": {
+        "packets_read": 21052,
+        "flows_produced": 39,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_10-34-44_4fd1c357.csv": {
+        "packets_read": 21437,
+        "flows_produced": 51,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_watch-video_2019-03-17_10-58-56_5bd0c615.csv": {
+        "packets_read": 570,
+        "flows_produced": 28,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_11-30-46_4fd1c357.csv": {
+        "packets_read": 959,
+        "flows_produced": 62,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_11-54-08_5bd0c615.csv": {
+        "packets_read": 1198,
+        "flows_produced": 70,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_12-07-31_4fd1c357.csv": {
+        "packets_read": 885,
+        "flows_produced": 65,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_15-53-53_5bd0c615.csv": {
+        "packets_read": 726,
+        "flows_produced": 76,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_19-37-30_4fd1c357.csv": {
+        "packets_read": 725,
+        "flows_produced": 72,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_21-10-42_4fd1c357.csv": {
+        "packets_read": 720,
+        "flows_produced": 73,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_21-13-10_4fd1c357.csv": {
+        "packets_read": 1035,
+        "flows_produced": 72,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_21-14-36_5bd0c615.csv": {
+        "packets_read": 825,
+        "flows_produced": 91,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_22-39-18_5bd0c615.csv": {
+        "packets_read": 490,
+        "flows_produced": 50,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_22-53-29_5bd0c615.csv": {
+        "packets_read": 403,
+        "flows_produced": 53,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-16_22-55-07_5bd0c615.csv": {
+        "packets_read": 561,
+        "flows_produced": 60,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_00-37-33_5bd0c615.csv": {
+        "packets_read": 658,
+        "flows_produced": 63,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_01-54-21_4fd1c357.csv": {
+        "packets_read": 879,
+        "flows_produced": 59,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_01-57-44_4fd1c357.csv": {
+        "packets_read": 549,
+        "flows_produced": 57,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_02-56-40_5bd0c615.csv": {
+        "packets_read": 564,
+        "flows_produced": 55,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_03-21-41_4fd1c357.csv": {
+        "packets_read": 512,
+        "flows_produced": 52,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_04-45-47_5bd0c615.csv": {
+        "packets_read": 563,
+        "flows_produced": 66,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_04-57-27_5bd0c615.csv": {
+        "packets_read": 505,
+        "flows_produced": 62,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_05-46-12_4fd1c357.csv": {
+        "packets_read": 634,
+        "flows_produced": 48,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_06-03-29_4fd1c357.csv": {
+        "packets_read": 600,
+        "flows_produced": 56,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_06-18-09_5bd0c615.csv": {
+        "packets_read": 638,
+        "flows_produced": 61,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_08-11-18_5bd0c615.csv": {
+        "packets_read": 415,
+        "flows_produced": 62,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_08-13-50_5bd0c615.csv": {
+        "packets_read": 237,
+        "flows_produced": 34,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_08-35-47_4fd1c357.csv": {
+        "packets_read": 773,
+        "flows_produced": 62,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_08-57-11_5bd0c615.csv": {
+        "packets_read": 124,
+        "flows_produced": 20,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_10-09-54_4fd1c357.csv": {
+        "packets_read": 1157,
+        "flows_produced": 61,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_catSearch_2019-03-17_10-31-39_5bd0c615.csv": {
+        "packets_read": 436,
+        "flows_produced": 53,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_09-37-03_5bd0c615.csv": {
+        "packets_read": 1728,
+        "flows_produced": 62,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_15-30-17_4fd1c357.csv": {
+        "packets_read": 1275,
+        "flows_produced": 70,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_15-44-38_4fd1c357.csv": {
+        "packets_read": 937,
+        "flows_produced": 59,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_15-47-41_5bd0c615.csv": {
+        "packets_read": 884,
+        "flows_produced": 62,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_15-51-55_4fd1c357.csv": {
+        "packets_read": 927,
+        "flows_produced": 71,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_15-58-14_4fd1c357.csv": {
+        "packets_read": 926,
+        "flows_produced": 73,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_20-22-54_4fd1c357.csv": {
+        "packets_read": 912,
+        "flows_produced": 56,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_22-38-28_4fd1c357.csv": {
+        "packets_read": 843,
+        "flows_produced": 60,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_23-19-07_5bd0c615.csv": {
+        "packets_read": 880,
+        "flows_produced": 69,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-16_23-56-09_5bd0c615.csv": {
+        "packets_read": 882,
+        "flows_produced": 63,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_00-31-57_4fd1c357.csv": {
+        "packets_read": 1093,
+        "flows_produced": 76,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_00-50-26_5bd0c615.csv": {
+        "packets_read": 897,
+        "flows_produced": 69,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_00-51-31_4fd1c357.csv": {
+        "packets_read": 1010,
+        "flows_produced": 65,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_01-09-04_5bd0c615.csv": {
+        "packets_read": 1058,
+        "flows_produced": 59,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_01-30-22_5bd0c615.csv": {
+        "packets_read": 951,
+        "flows_produced": 61,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_02-18-16_5bd0c615.csv": {
+        "packets_read": 904,
+        "flows_produced": 66,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_02-56-13_5bd0c615.csv": {
+        "packets_read": 892,
+        "flows_produced": 65,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_03-43-18_5bd0c615.csv": {
+        "packets_read": 1067,
+        "flows_produced": 63,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_03-48-24_4fd1c357.csv": {
+        "packets_read": 987,
+        "flows_produced": 64,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_04-53-02_5bd0c615.csv": {
+        "packets_read": 884,
+        "flows_produced": 67,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_05-46-48_4fd1c357.csv": {
+        "packets_read": 882,
+        "flows_produced": 56,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_05-54-30_4fd1c357.csv": {
+        "packets_read": 1249,
+        "flows_produced": 72,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_07-40-02_4fd1c357.csv": {
+        "packets_read": 1012,
+        "flows_produced": 70,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_08-01-37_4fd1c357.csv": {
+        "packets_read": 914,
+        "flows_produced": 75,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_08-02-05_4fd1c357.csv": {
+        "packets_read": 897,
+        "flows_produced": 52,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_09-01-07_4fd1c357.csv": {
+        "packets_read": 831,
+        "flows_produced": 45,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_09-59-59_4fd1c357.csv": {
+        "packets_read": 1319,
+        "flows_produced": 61,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_10-54-08_4fd1c357.csv": {
+        "packets_read": 1165,
+        "flows_produced": 63,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_11-00-39_5bd0c615.csv": {
+        "packets_read": 190,
+        "flows_produced": 26,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_11-07-25_4fd1c357.csv": {
+        "packets_read": 1297,
+        "flows_produced": 69,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\youtube_play-video_2019-03-17_11-47-34_4fd1c357.csv": {
+        "packets_read": 1607,
+        "flows_produced": 63,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Randomized Automated Data\\netflix_browse-home_2019-04-30_09-39-57_5bd0c615.csv": {
+        "packets_read": 4176,
+        "flows_produced": 81,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Randomized Automated Data\\netflix_browse-home_2019-04-30_10-05-44_5bd0c615.csv": {
+        "packets_read": 4285,
+        "flows_produced": 128,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Randomized Automated Data\\netflix_watch-video_2019-04-30_08-38-23_5bd0c615.csv": {
+        "packets_read": 34853,
+        "flows_produced": 36,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Randomized Automated Data\\netflix_watch-video_2019-04-30_12-08-28_5bd0c615.csv": {
+        "packets_read": 28292,
+        "flows_produced": 38,
+        "label": "netflix"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Randomized Automated Data\\youtube_search_2019-04-30_11-20-19_5bd0c615.csv": {
+        "packets_read": 1518,
+        "flows_produced": 144,
+        "label": "youtube"
+      },
+      "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Randomized Automated Data\\youtube_search_2019-04-30_12-42-37_5bd0c615.csv": {
+        "packets_read": 1562,
+        "flows_produced": 109,
+        "label": "youtube"
+      }
+    },
+    "flows_per_class": {
+      "youtube": 3820,
+      "netflix": 3107
+    }
+  },
+  "5g": null
+}

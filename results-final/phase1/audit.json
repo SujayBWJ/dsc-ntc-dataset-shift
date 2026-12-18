@@ -1,0 +1,3672 @@
+{
+  "label_map": {
+    "netflix": 0,
+    "youtube": 1,
+    "YouTube_Live": 1
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cap_per_class": 5000,
+  "sampling": {
+    "method": "random sampling without replacement where available",
+    "forced_replacement": {
+      "Unicauca": false,
+      "UTMobileNet2021": false,
+      "5G-Traffic": false
+    },
+    "5g_grouping": "source file/session for coarser groups; 5-tuple aggregation when available, with source/destination/protocol 3-tuple fallback for 5G because packet ports are not in the common flow feature space",
+    "unicauca_note": "Unicauca has 2068 raw Netflix flows; the flow dataset Netflix count must be checked against the generated flow frame. No replacement is used; the 5000 YouTube cap may be applied if available."
+  },
+  "model_classes": {
+    "dsc": "LightweightDSCCNN",
+    "baseline": "BaselineCNN",
+    "different_model_classes": true
+  },
+  "pairs": {
+    "Unicauca": {
+      "Unicauca": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7835926449787836,
+                "target_accuracy": 0.7717883418222977,
+                "target_fraction_predicted_netflix": 0.1464346349745331,
+                "target_fraction_predicted_youtube": 0.8535653650254669,
+                "within_confusion_matrix": [
+                  [
+                    161,
+                    253
+                  ],
+                  [
+                    53,
+                    947
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    745,
+                    1323
+                  ],
+                  [
+                    290,
+                    4710
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7970297029702971,
+                "target_accuracy": 0.7840973401245048,
+                "target_fraction_predicted_netflix": 0.18477645727221279,
+                "target_fraction_predicted_youtube": 0.8152235427277872,
+                "within_confusion_matrix": [
+                  [
+                    196,
+                    218
+                  ],
+                  [
+                    69,
+                    931
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    924,
+                    1144
+                  ],
+                  [
+                    382,
+                    4618
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7637906647807637,
+                "target_accuracy": 0.7628749292586304,
+                "target_fraction_predicted_netflix": 0.23486134691567628,
+                "target_fraction_predicted_youtube": 0.7651386530843237,
+                "within_confusion_matrix": [
+                  [
+                    204,
+                    210
+                  ],
+                  [
+                    124,
+                    876
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    1026,
+                    1042
+                  ],
+                  [
+                    634,
+                    4366
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.756011315417256,
+                "target_accuracy": 0.7645727221279004,
+                "target_fraction_predicted_netflix": 0.20345217883418223,
+                "target_fraction_predicted_youtube": 0.7965478211658178,
+                "within_confusion_matrix": [
+                  [
+                    180,
+                    234
+                  ],
+                  [
+                    111,
+                    889
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    921,
+                    1147
+                  ],
+                  [
+                    517,
+                    4483
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7934936350777935,
+                "target_accuracy": 0.7920203735144312,
+                "target_fraction_predicted_netflix": 0.1570458404074703,
+                "target_fraction_predicted_youtube": 0.8429541595925297,
+                "within_confusion_matrix": [
+                  [
+                    164,
+                    250
+                  ],
+                  [
+                    42,
+                    958
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    854,
+                    1214
+                  ],
+                  [
+                    256,
+                    4744
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7991513437057991,
+                "target_accuracy": 0.8070175438596491,
+                "target_fraction_predicted_netflix": 0.16270514997170346,
+                "target_fraction_predicted_youtube": 0.8372948500282965,
+                "within_confusion_matrix": [
+                  [
+                    173,
+                    241
+                  ],
+                  [
+                    43,
+                    957
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    927,
+                    1141
+                  ],
+                  [
+                    223,
+                    4777
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7446958981612447,
+                "target_accuracy": 0.7604697226938314,
+                "target_fraction_predicted_netflix": 0.10936615732880589,
+                "target_fraction_predicted_youtube": 0.8906338426711942,
+                "within_confusion_matrix": [
+                  [
+                    101,
+                    313
+                  ],
+                  [
+                    48,
+                    952
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    574,
+                    1494
+                  ],
+                  [
+                    199,
+                    4801
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7425742574257426,
+                "target_accuracy": 0.7497170345217884,
+                "target_fraction_predicted_netflix": 0.07823995472552349,
+                "target_fraction_predicted_youtube": 0.9217600452744765,
+                "within_confusion_matrix": [
+                  [
+                    78,
+                    336
+                  ],
+                  [
+                    28,
+                    972
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    426,
+                    1642
+                  ],
+                  [
+                    127,
+                    4873
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7701555869872702,
+                "target_accuracy": 0.7750424448217318,
+                "target_fraction_predicted_netflix": 0.11573288058856819,
+                "target_fraction_predicted_youtube": 0.8842671194114318,
+                "within_confusion_matrix": [
+                  [
+                    120,
+                    294
+                  ],
+                  [
+                    31,
+                    969
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    648,
+                    1420
+                  ],
+                  [
+                    170,
+                    4830
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7637906647807637,
+                "target_accuracy": 0.7734861346915677,
+                "target_fraction_predicted_netflix": 0.11644029428409734,
+                "target_fraction_predicted_youtube": 0.8835597057159027,
+                "within_confusion_matrix": [
+                  [
+                    118,
+                    296
+                  ],
+                  [
+                    38,
+                    962
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    645,
+                    1423
+                  ],
+                  [
+                    178,
+                    4822
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "youtube": 5000,
+          "netflix": 2068
+        },
+        "actual_target_flows_per_class": {
+          "youtube": 5000,
+          "netflix": 2068
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 1,
+          "youtube": 1
+        },
+        "sampling_used_replacement": false
+      },
+      "UTMobileNet2021": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7807637906647807,
+                "target_accuracy": 0.498,
+                "target_fraction_predicted_netflix": 0.002,
+                "target_fraction_predicted_youtube": 0.998,
+                "within_confusion_matrix": [
+                  [
+                    133,
+                    281
+                  ],
+                  [
+                    29,
+                    971
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    20,
+                    4980
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7970297029702971,
+                "target_accuracy": 0.3592,
+                "target_fraction_predicted_netflix": 0.1998,
+                "target_fraction_predicted_youtube": 0.8002,
+                "within_confusion_matrix": [
+                  [
+                    196,
+                    218
+                  ],
+                  [
+                    69,
+                    931
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    295,
+                    4705
+                  ],
+                  [
+                    1703,
+                    3297
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7637906647807637,
+                "target_accuracy": 0.3578,
+                "target_fraction_predicted_netflix": 0.197,
+                "target_fraction_predicted_youtube": 0.803,
+                "within_confusion_matrix": [
+                  [
+                    204,
+                    210
+                  ],
+                  [
+                    124,
+                    876
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    274,
+                    4726
+                  ],
+                  [
+                    1696,
+                    3304
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.756011315417256,
+                "target_accuracy": 0.3633,
+                "target_fraction_predicted_netflix": 0.1849,
+                "target_fraction_predicted_youtube": 0.8151,
+                "within_confusion_matrix": [
+                  [
+                    180,
+                    234
+                  ],
+                  [
+                    111,
+                    889
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    241,
+                    4759
+                  ],
+                  [
+                    1608,
+                    3392
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7934936350777935,
+                "target_accuracy": 0.3752,
+                "target_fraction_predicted_netflix": 0.1762,
+                "target_fraction_predicted_youtube": 0.8238,
+                "within_confusion_matrix": [
+                  [
+                    164,
+                    250
+                  ],
+                  [
+                    42,
+                    958
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    257,
+                    4743
+                  ],
+                  [
+                    1505,
+                    3495
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7991513437057991,
+                "target_accuracy": 0.3826,
+                "target_fraction_predicted_netflix": 0.1612,
+                "target_fraction_predicted_youtube": 0.8388,
+                "within_confusion_matrix": [
+                  [
+                    173,
+                    241
+                  ],
+                  [
+                    43,
+                    957
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    219,
+                    4781
+                  ],
+                  [
+                    1393,
+                    3607
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7446958981612447,
+                "target_accuracy": 0.4913,
+                "target_fraction_predicted_netflix": 0.0087,
+                "target_fraction_predicted_youtube": 0.9913,
+                "within_confusion_matrix": [
+                  [
+                    101,
+                    313
+                  ],
+                  [
+                    48,
+                    952
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    87,
+                    4913
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7425742574257426,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    78,
+                    336
+                  ],
+                  [
+                    28,
+                    972
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7701555869872702,
+                "target_accuracy": 0.4227,
+                "target_fraction_predicted_netflix": 0.0807,
+                "target_fraction_predicted_youtube": 0.9193,
+                "within_confusion_matrix": [
+                  [
+                    120,
+                    294
+                  ],
+                  [
+                    31,
+                    969
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    17,
+                    4983
+                  ],
+                  [
+                    790,
+                    4210
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7637906647807637,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    118,
+                    296
+                  ],
+                  [
+                    38,
+                    962
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "youtube": 5000,
+          "netflix": 2068
+        },
+        "actual_target_flows_per_class": {
+          "netflix": 5000,
+          "youtube": 5000
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 1,
+          "youtube": 1
+        },
+        "sampling_used_replacement": false
+      },
+      "5G-Traffic": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7807637906647807,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    133,
+                    281
+                  ],
+                  [
+                    29,
+                    971
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7970297029702971,
+                "target_accuracy": 0.8617886178861789,
+                "target_fraction_predicted_netflix": 0.032520325203252036,
+                "target_fraction_predicted_youtube": 0.967479674796748,
+                "within_confusion_matrix": [
+                  [
+                    196,
+                    218
+                  ],
+                  [
+                    69,
+                    931
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    4,
+                    106
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7637906647807637,
+                "target_accuracy": 0.7886178861788617,
+                "target_fraction_predicted_netflix": 0.13821138211382114,
+                "target_fraction_predicted_youtube": 0.8617886178861789,
+                "within_confusion_matrix": [
+                  [
+                    204,
+                    210
+                  ],
+                  [
+                    124,
+                    876
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2,
+                    11
+                  ],
+                  [
+                    15,
+                    95
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.756011315417256,
+                "target_accuracy": 0.7967479674796748,
+                "target_fraction_predicted_netflix": 0.13008130081300814,
+                "target_fraction_predicted_youtube": 0.8699186991869918,
+                "within_confusion_matrix": [
+                  [
+                    180,
+                    234
+                  ],
+                  [
+                    111,
+                    889
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2,
+                    11
+                  ],
+                  [
+                    14,
+                    96
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7934936350777935,
+                "target_accuracy": 0.8455284552845529,
+                "target_fraction_predicted_netflix": 0.04878048780487805,
+                "target_fraction_predicted_youtube": 0.9512195121951219,
+                "within_confusion_matrix": [
+                  [
+                    164,
+                    250
+                  ],
+                  [
+                    42,
+                    958
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    6,
+                    104
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7991513437057991,
+                "target_accuracy": 0.8048780487804879,
+                "target_fraction_predicted_netflix": 0.08943089430894309,
+                "target_fraction_predicted_youtube": 0.9105691056910569,
+                "within_confusion_matrix": [
+                  [
+                    173,
+                    241
+                  ],
+                  [
+                    43,
+                    957
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    11,
+                    99
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7446958981612447,
+                "target_accuracy": 0.8699186991869918,
+                "target_fraction_predicted_netflix": 0.024390243902439025,
+                "target_fraction_predicted_youtube": 0.975609756097561,
+                "within_confusion_matrix": [
+                  [
+                    101,
+                    313
+                  ],
+                  [
+                    48,
+                    952
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    3,
+                    107
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7425742574257426,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    78,
+                    336
+                  ],
+                  [
+                    28,
+                    972
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 1
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7701555869872702,
+                "target_accuracy": 0.8373983739837398,
+                "target_fraction_predicted_netflix": 0.056910569105691054,
+                "target_fraction_predicted_youtube": 0.943089430894309,
+                "within_confusion_matrix": [
+                  [
+                    120,
+                    294
+                  ],
+                  [
+                    31,
+                    969
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    7,
+                    103
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7637906647807637,
+                "target_accuracy": 0.8292682926829268,
+                "target_fraction_predicted_netflix": 0.06504065040650407,
+                "target_fraction_predicted_youtube": 0.9349593495934959,
+                "within_confusion_matrix": [
+                  [
+                    118,
+                    296
+                  ],
+                  [
+                    38,
+                    962
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    8,
+                    102
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "youtube": 5000,
+          "netflix": 2068
+        },
+        "actual_target_flows_per_class": {
+          "youtube": 110,
+          "netflix": 13
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 1,
+          "youtube": 1
+        },
+        "sampling_used_replacement": false
+      },
+      "source_unique_files_sessions": {
+        "netflix": 1,
+        "youtube": 1
+      }
+    },
+    "UTMobileNet2021": {
+      "Unicauca": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.706,
+                "target_accuracy": 0.2927277872099604,
+                "target_fraction_predicted_netflix": 0.9998585172608941,
+                "target_fraction_predicted_youtube": 0.0001414827391058291,
+                "within_confusion_matrix": [
+                  [
+                    660,
+                    340
+                  ],
+                  [
+                    248,
+                    752
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2068,
+                    0
+                  ],
+                  [
+                    4999,
+                    1
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7015,
+                "target_accuracy": 0.3012167515563101,
+                "target_fraction_predicted_netflix": 0.9913695529145444,
+                "target_fraction_predicted_youtube": 0.008630447085455574,
+                "within_confusion_matrix": [
+                  [
+                    621,
+                    379
+                  ],
+                  [
+                    218,
+                    782
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2068,
+                    0
+                  ],
+                  [
+                    4939,
+                    61
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.647,
+                "target_accuracy": 0.288907753254103,
+                "target_fraction_predicted_netflix": 0.9864176570458404,
+                "target_fraction_predicted_youtube": 0.013582342954159592,
+                "within_confusion_matrix": [
+                  [
+                    446,
+                    554
+                  ],
+                  [
+                    152,
+                    848
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2007,
+                    61
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.647,
+                "target_accuracy": 0.2890492359932088,
+                "target_fraction_predicted_netflix": 0.9865591397849462,
+                "target_fraction_predicted_youtube": 0.013440860215053764,
+                "within_confusion_matrix": [
+                  [
+                    417,
+                    583
+                  ],
+                  [
+                    123,
+                    877
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2008,
+                    60
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6365,
+                "target_accuracy": 0.28919071873231467,
+                "target_fraction_predicted_netflix": 0.9867006225240521,
+                "target_fraction_predicted_youtube": 0.013299377475947935,
+                "within_confusion_matrix": [
+                  [
+                    477,
+                    523
+                  ],
+                  [
+                    204,
+                    796
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2009,
+                    59
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.621,
+                "target_accuracy": 0.288907753254103,
+                "target_fraction_predicted_netflix": 0.9864176570458404,
+                "target_fraction_predicted_youtube": 0.013582342954159592,
+                "within_confusion_matrix": [
+                  [
+                    365,
+                    635
+                  ],
+                  [
+                    123,
+                    877
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2007,
+                    61
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6415,
+                "target_accuracy": 0.2890492359932088,
+                "target_fraction_predicted_netflix": 0.9865591397849462,
+                "target_fraction_predicted_youtube": 0.013440860215053764,
+                "within_confusion_matrix": [
+                  [
+                    484,
+                    516
+                  ],
+                  [
+                    201,
+                    799
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2008,
+                    60
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.5965,
+                "target_accuracy": 0.28933220147142047,
+                "target_fraction_predicted_netflix": 0.9868421052631579,
+                "target_fraction_predicted_youtube": 0.013157894736842105,
+                "within_confusion_matrix": [
+                  [
+                    510,
+                    490
+                  ],
+                  [
+                    317,
+                    683
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2010,
+                    58
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6335,
+                "target_accuracy": 0.28876627051499715,
+                "target_fraction_predicted_netflix": 0.9862761743067345,
+                "target_fraction_predicted_youtube": 0.013723825693265421,
+                "within_confusion_matrix": [
+                  [
+                    372,
+                    628
+                  ],
+                  [
+                    105,
+                    895
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2006,
+                    62
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.6315,
+                "target_accuracy": 0.28876627051499715,
+                "target_fraction_predicted_netflix": 0.9862761743067345,
+                "target_fraction_predicted_youtube": 0.013723825693265421,
+                "within_confusion_matrix": [
+                  [
+                    365,
+                    635
+                  ],
+                  [
+                    102,
+                    898
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2006,
+                    62
+                  ],
+                  [
+                    4965,
+                    35
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "netflix": 5000,
+          "youtube": 5000
+        },
+        "actual_target_flows_per_class": {
+          "youtube": 5000,
+          "netflix": 2068
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 298,
+          "youtube": 258
+        },
+        "sampling_used_replacement": false
+      },
+      "UTMobileNet2021": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7055,
+                "target_accuracy": 0.7205,
+                "target_fraction_predicted_netflix": 0.4643,
+                "target_fraction_predicted_youtube": 0.5357,
+                "within_confusion_matrix": [
+                  [
+                    654,
+                    346
+                  ],
+                  [
+                    243,
+                    757
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    3424,
+                    1576
+                  ],
+                  [
+                    1219,
+                    3781
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7015,
+                "target_accuracy": 0.7123,
+                "target_fraction_predicted_netflix": 0.4325,
+                "target_fraction_predicted_youtube": 0.5675,
+                "within_confusion_matrix": [
+                  [
+                    621,
+                    379
+                  ],
+                  [
+                    218,
+                    782
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    3224,
+                    1776
+                  ],
+                  [
+                    1101,
+                    3899
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.647,
+                "target_accuracy": 0.6426,
+                "target_fraction_predicted_netflix": 0.2974,
+                "target_fraction_predicted_youtube": 0.7026,
+                "within_confusion_matrix": [
+                  [
+                    446,
+                    554
+                  ],
+                  [
+                    152,
+                    848
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2200,
+                    2800
+                  ],
+                  [
+                    774,
+                    4226
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.647,
+                "target_accuracy": 0.6408,
+                "target_fraction_predicted_netflix": 0.2684,
+                "target_fraction_predicted_youtube": 0.7316,
+                "within_confusion_matrix": [
+                  [
+                    417,
+                    583
+                  ],
+                  [
+                    123,
+                    877
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2046,
+                    2954
+                  ],
+                  [
+                    638,
+                    4362
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6365,
+                "target_accuracy": 0.646,
+                "target_fraction_predicted_netflix": 0.355,
+                "target_fraction_predicted_youtube": 0.645,
+                "within_confusion_matrix": [
+                  [
+                    477,
+                    523
+                  ],
+                  [
+                    204,
+                    796
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2505,
+                    2495
+                  ],
+                  [
+                    1045,
+                    3955
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.621,
+                "target_accuracy": 0.6293,
+                "target_fraction_predicted_netflix": 0.2471,
+                "target_fraction_predicted_youtube": 0.7529,
+                "within_confusion_matrix": [
+                  [
+                    365,
+                    635
+                  ],
+                  [
+                    123,
+                    877
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    1882,
+                    3118
+                  ],
+                  [
+                    589,
+                    4411
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6415,
+                "target_accuracy": 0.6477,
+                "target_fraction_predicted_netflix": 0.3483,
+                "target_fraction_predicted_youtube": 0.6517,
+                "within_confusion_matrix": [
+                  [
+                    484,
+                    516
+                  ],
+                  [
+                    201,
+                    799
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2480,
+                    2520
+                  ],
+                  [
+                    1003,
+                    3997
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.5965,
+                "target_accuracy": 0.5938,
+                "target_fraction_predicted_netflix": 0.429,
+                "target_fraction_predicted_youtube": 0.571,
+                "within_confusion_matrix": [
+                  [
+                    510,
+                    490
+                  ],
+                  [
+                    317,
+                    683
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    2614,
+                    2386
+                  ],
+                  [
+                    1676,
+                    3324
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6335,
+                "target_accuracy": 0.6253,
+                "target_fraction_predicted_netflix": 0.2391,
+                "target_fraction_predicted_youtube": 0.7609,
+                "within_confusion_matrix": [
+                  [
+                    372,
+                    628
+                  ],
+                  [
+                    105,
+                    895
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    1822,
+                    3178
+                  ],
+                  [
+                    569,
+                    4431
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.6315,
+                "target_accuracy": 0.6249,
+                "target_fraction_predicted_netflix": 0.2327,
+                "target_fraction_predicted_youtube": 0.7673,
+                "within_confusion_matrix": [
+                  [
+                    365,
+                    635
+                  ],
+                  [
+                    102,
+                    898
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    1788,
+                    3212
+                  ],
+                  [
+                    539,
+                    4461
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "netflix": 5000,
+          "youtube": 5000
+        },
+        "actual_target_flows_per_class": {
+          "netflix": 5000,
+          "youtube": 5000
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 298,
+          "youtube": 258
+        },
+        "sampling_used_replacement": false
+      },
+      "5G-Traffic": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.7055,
+                "target_accuracy": 0.2845528455284553,
+                "target_fraction_predicted_netflix": 0.8211382113821138,
+                "target_fraction_predicted_youtube": 0.17886178861788618,
+                "within_confusion_matrix": [
+                  [
+                    654,
+                    346
+                  ],
+                  [
+                    243,
+                    757
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    88,
+                    22
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.7015,
+                "target_accuracy": 0.6585365853658537,
+                "target_fraction_predicted_netflix": 0.3821138211382114,
+                "target_fraction_predicted_youtube": 0.6178861788617886,
+                "within_confusion_matrix": [
+                  [
+                    621,
+                    379
+                  ],
+                  [
+                    218,
+                    782
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    9,
+                    4
+                  ],
+                  [
+                    38,
+                    72
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.647,
+                "target_accuracy": 0.13821138211382114,
+                "target_fraction_predicted_netflix": 0.967479674796748,
+                "target_fraction_predicted_youtube": 0.032520325203252036,
+                "within_confusion_matrix": [
+                  [
+                    446,
+                    554
+                  ],
+                  [
+                    152,
+                    848
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    106,
+                    4
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.647,
+                "target_accuracy": 0.13821138211382114,
+                "target_fraction_predicted_netflix": 0.967479674796748,
+                "target_fraction_predicted_youtube": 0.032520325203252036,
+                "within_confusion_matrix": [
+                  [
+                    417,
+                    583
+                  ],
+                  [
+                    123,
+                    877
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    106,
+                    4
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6365,
+                "target_accuracy": 0.13821138211382114,
+                "target_fraction_predicted_netflix": 0.967479674796748,
+                "target_fraction_predicted_youtube": 0.032520325203252036,
+                "within_confusion_matrix": [
+                  [
+                    477,
+                    523
+                  ],
+                  [
+                    204,
+                    796
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    106,
+                    4
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.621,
+                "target_accuracy": 0.16260162601626016,
+                "target_fraction_predicted_netflix": 0.943089430894309,
+                "target_fraction_predicted_youtube": 0.056910569105691054,
+                "within_confusion_matrix": [
+                  [
+                    365,
+                    635
+                  ],
+                  [
+                    123,
+                    877
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    103,
+                    7
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6415,
+                "target_accuracy": 0.13821138211382114,
+                "target_fraction_predicted_netflix": 0.967479674796748,
+                "target_fraction_predicted_youtube": 0.032520325203252036,
+                "within_confusion_matrix": [
+                  [
+                    484,
+                    516
+                  ],
+                  [
+                    201,
+                    799
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    106,
+                    4
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.5965,
+                "target_accuracy": 0.13821138211382114,
+                "target_fraction_predicted_netflix": 0.967479674796748,
+                "target_fraction_predicted_youtube": 0.032520325203252036,
+                "within_confusion_matrix": [
+                  [
+                    510,
+                    490
+                  ],
+                  [
+                    317,
+                    683
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    106,
+                    4
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 298,
+              "youtube": 258
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.6335,
+                "target_accuracy": 0.2032520325203252,
+                "target_fraction_predicted_netflix": 0.9024390243902439,
+                "target_fraction_predicted_youtube": 0.0975609756097561,
+                "within_confusion_matrix": [
+                  [
+                    372,
+                    628
+                  ],
+                  [
+                    105,
+                    895
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    98,
+                    12
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.6315,
+                "target_accuracy": 0.18699186991869918,
+                "target_fraction_predicted_netflix": 0.9186991869918699,
+                "target_fraction_predicted_youtube": 0.08130081300813008,
+                "within_confusion_matrix": [
+                  [
+                    365,
+                    635
+                  ],
+                  [
+                    102,
+                    898
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    13,
+                    0
+                  ],
+                  [
+                    100,
+                    10
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "netflix": 5000,
+          "youtube": 5000
+        },
+        "actual_target_flows_per_class": {
+          "youtube": 110,
+          "netflix": 13
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 298,
+          "youtube": 258
+        },
+        "sampling_used_replacement": false
+      },
+      "source_unique_files_sessions": {
+        "netflix": 298,
+        "youtube": 258
+      }
+    },
+    "5G-Traffic": {
+      "Unicauca": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 5000,
+              "netflix": 2068
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.7074136955291455,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    2068
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "youtube": 110,
+          "netflix": 13
+        },
+        "actual_target_flows_per_class": {
+          "youtube": 5000,
+          "netflix": 2068
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 1,
+          "youtube": 6
+        },
+        "sampling_used_replacement": false
+      },
+      "UTMobileNet2021": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "netflix": 5000,
+              "youtube": 5000
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.5,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    5000
+                  ],
+                  [
+                    0,
+                    5000
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "youtube": 110,
+          "netflix": 13
+        },
+        "actual_target_flows_per_class": {
+          "netflix": 5000,
+          "youtube": 5000
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 1,
+          "youtube": 6
+        },
+        "sampling_used_replacement": false
+      },
+      "5G-Traffic": {
+        "seeds": [
+          {
+            "seed": 0,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "source_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "target_flows_per_class": {
+              "youtube": 110,
+              "netflix": 13
+            },
+            "unique_source_files_sessions_per_class": {
+              "netflix": 1,
+              "youtube": 6
+            },
+            "sampling_used_replacement": false,
+            "models": {
+              "dsc": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              },
+              "baseline": {
+                "within_accuracy": 0.88,
+                "target_accuracy": 0.8943089430894309,
+                "target_fraction_predicted_netflix": 0.0,
+                "target_fraction_predicted_youtube": 1.0,
+                "within_confusion_matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "target_confusion_matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    110
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "actual_source_flows_per_class": {
+          "youtube": 110,
+          "netflix": 13
+        },
+        "actual_target_flows_per_class": {
+          "youtube": 110,
+          "netflix": 13
+        },
+        "unique_source_files_sessions_per_class": {
+          "netflix": 1,
+          "youtube": 6
+        },
+        "sampling_used_replacement": false
+      },
+      "source_unique_files_sessions": {
+        "netflix": 1,
+        "youtube": 6
+      }
+    }
+  },
+  "diagnostics": {
+    "UTMobileNet2021_to_Unicauca": {
+      "per_feature_ks": {
+        "duration": {
+          "ks_statistic": 0.9895302773061686,
+          "p_value": 0.0,
+          "source_mean": 0.0,
+          "target_mean": 41.258699739289675
+        },
+        "packet_count": {
+          "ks_statistic": 0.2601503678551217,
+          "p_value": 8.589363895116563e-247,
+          "source_mean": 96.7696,
+          "target_mean": 379.2014714204867
+        },
+        "byte_count": {
+          "ks_statistic": 0.22357781550650824,
+          "p_value": 7.680382823007955e-182,
+          "source_mean": 2152704.1408,
+          "target_mean": 663220.7973967176
+        },
+        "forward_packet_count": {
+          "ks_statistic": 0.28731329937747596,
+          "p_value": 1.0482099434583229e-301,
+          "source_mean": 96.7696,
+          "target_mean": 137.830220713073
+        },
+        "reverse_packet_count": {
+          "ks_statistic": 0.9750990379173741,
+          "p_value": 0.0,
+          "source_mean": 0.0,
+          "target_mean": 241.3712507074137
+        },
+        "forward_byte_count": {
+          "ks_statistic": 0.30377860780984717,
+          "p_value": 1.5e-320,
+          "source_mean": 2152704.1408,
+          "target_mean": 40036.30263157895
+        },
+        "reverse_byte_count": {
+          "ks_statistic": 0.9750990379173741,
+          "p_value": 0.0,
+          "source_mean": 0.0,
+          "target_mean": 623184.4947651386
+        },
+        "packet_length_mean": {
+          "ks_statistic": 0.18449207696661007,
+          "p_value": 1.255899779617652e-123,
+          "source_mean": 1849460.960427464,
+          "target_mean": 672.0292975014394
+        },
+        "packet_length_std": {
+          "ks_statistic": 0.3868109790605547,
+          "p_value": 6.947e-321,
+          "source_mean": 151534.50160691465,
+          "target_mean": 923.4021276657475
+        },
+        "packet_length_min": {
+          "ks_statistic": 0.7801880588568195,
+          "p_value": 0.0,
+          "source_mean": 1718176.8664,
+          "target_mean": 53.48641765704584
+        },
+        "packet_length_max": {
+          "ks_statistic": 0.5234424448217319,
+          "p_value": 0.0,
+          "source_mean": 2041213.755,
+          "target_mean": 5191.631013016412
+        },
+        "inter_arrival_mean": {
+          "ks_statistic": 0.9895302773061686,
+          "p_value": 0.0,
+          "source_mean": 0.0,
+          "target_mean": 1.1956391403712399
+        },
+        "inter_arrival_std": {
+          "ks_statistic": 0.6669496321448782,
+          "p_value": 0.0,
+          "source_mean": 0.0,
+          "target_mean": 3.510899280516717
+        },
+        "inter_arrival_min": {
+          "ks_statistic": 0.9769383135257499,
+          "p_value": 0.0,
+          "source_mean": 0.0,
+          "target_mean": 0.022097875860092254
+        },
+        "inter_arrival_max": {
+          "ks_statistic": 0.9895302773061686,
+          "p_value": 0.0,
+          "source_mean": 0.0,
+          "target_mean": 18.616543127779376
+        }
+      },
+      "single_feature_classifier": {
+        "duration": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.29258630447085454
+        },
+        "packet_count": {
+          "source_within_accuracy": 0.634,
+          "target_accuracy_on_unicauca": 0.5618279569892473
+        },
+        "byte_count": {
+          "source_within_accuracy": 0.515,
+          "target_accuracy_on_unicauca": 0.681239388794567
+        },
+        "forward_packet_count": {
+          "source_within_accuracy": 0.634,
+          "target_accuracy_on_unicauca": 0.5785229202037352
+        },
+        "reverse_packet_count": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.29258630447085454
+        },
+        "forward_byte_count": {
+          "source_within_accuracy": 0.515,
+          "target_accuracy_on_unicauca": 0.7098189020939445
+        },
+        "reverse_byte_count": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.29258630447085454
+        },
+        "packet_length_mean": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "packet_length_std": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "packet_length_min": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "packet_length_max": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "inter_arrival_mean": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.29258630447085454
+        },
+        "inter_arrival_std": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.29258630447085454
+        },
+        "inter_arrival_min": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.29258630447085454
+        },
+        "inter_arrival_max": {
+          "source_within_accuracy": 0.5,
+          "target_accuracy_on_unicauca": 0.29258630447085454
+        }
+      }
+    },
+    "5G_to_Unicauca": {
+      "per_feature_ks": {
+        "duration": {
+          "ks_statistic": 0.2711016329178572,
+          "p_value": 2.442380634955602e-08,
+          "source_mean": 19.53013431707317,
+          "target_mean": 41.258699739289675
+        },
+        "packet_count": {
+          "ks_statistic": 0.25174955484699163,
+          "p_value": 3.0747016234026467e-07,
+          "source_mean": 284.5528455284553,
+          "target_mean": 379.2014714204867
+        },
+        "byte_count": {
+          "ks_statistic": 0.21201360994934226,
+          "p_value": 3.0145197201512742e-05,
+          "source_mean": 303211.55284552847,
+          "target_mean": 663220.7973967176
+        },
+        "forward_packet_count": {
+          "ks_statistic": 0.29699297417422393,
+          "p_value": 6.024225306075134e-10,
+          "source_mean": 284.5528455284553,
+          "target_mean": 137.830220713073
+        },
+        "reverse_packet_count": {
+          "ks_statistic": 0.9750990379173741,
+          "p_value": 1.213135599088158e-182,
+          "source_mean": 0.0,
+          "target_mean": 241.3712507074137
+        },
+        "forward_byte_count": {
+          "ks_statistic": 0.3336922163788701,
+          "p_value": 1.6885208855182066e-12,
+          "source_mean": 303211.55284552847,
+          "target_mean": 40036.30263157895
+        },
+        "reverse_byte_count": {
+          "ks_statistic": 0.9750990379173741,
+          "p_value": 1.213135599088158e-182,
+          "source_mean": 0.0,
+          "target_mean": 623184.4947651386
+        },
+        "packet_length_mean": {
+          "ks_statistic": 0.1668254033983464,
+          "p_value": 0.002072829643564806,
+          "source_mean": 554.9033029043904,
+          "target_mean": 672.0292975014394
+        },
+        "packet_length_std": {
+          "ks_statistic": 0.3987949811586402,
+          "p_value": 7.529822795378421e-18,
+          "source_mean": 344.6086016361032,
+          "target_mean": 923.4021276657475
+        },
+        "packet_length_min": {
+          "ks_statistic": 0.3276360649854376,
+          "p_value": 4.687187290468374e-12,
+          "source_mean": 157.15447154471545,
+          "target_mean": 53.48641765704584
+        },
+        "packet_length_max": {
+          "ks_statistic": 0.49397835659171546,
+          "p_value": 9.953143440308834e-28,
+          "source_mean": 1161.30081300813,
+          "target_mean": 5191.631013016412
+        },
+        "inter_arrival_mean": {
+          "ks_statistic": 0.2638308004472235,
+          "p_value": 6.474612226403895e-08,
+          "source_mean": 1.3124693691915823,
+          "target_mean": 1.1956391403712399
+        },
+        "inter_arrival_std": {
+          "ks_statistic": 0.2658978287575745,
+          "p_value": 4.921036008833045e-08,
+          "source_mean": 2.6404060275533325,
+          "target_mean": 3.510899280516717
+        },
+        "inter_arrival_min": {
+          "ks_statistic": 0.558670476348227,
+          "p_value": 5.1617737789506156e-36,
+          "source_mean": 0.04112853658536586,
+          "target_mean": 0.022097875860092254
+        },
+        "inter_arrival_max": {
+          "ks_statistic": 0.2467666017916546,
+          "p_value": 5.716839750927072e-07,
+          "source_mean": 9.235894138211382,
+          "target_mean": 18.616543127779376
+        }
+      },
+      "single_feature_classifier": {
+        "duration": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.6907187323146576
+        },
+        "packet_count": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7059988681380871
+        },
+        "byte_count": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7057159026598755
+        },
+        "forward_packet_count": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7068477645727221
+        },
+        "reverse_packet_count": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "forward_byte_count": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7078381437464629
+        },
+        "reverse_byte_count": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "packet_length_mean": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "packet_length_std": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "packet_length_min": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "packet_length_max": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "inter_arrival_mean": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "inter_arrival_std": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7076966610073571
+        },
+        "inter_arrival_min": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.7074136955291455
+        },
+        "inter_arrival_max": {
+          "source_within_accuracy": 0.88,
+          "target_accuracy_on_unicauca": 0.6549235993208828
+        }
+      }
+    },
+    "direction_byte_unit_conventions": {
+      "UTMobileNet2021": "forward/reverse packet counts and byte counts are grouped by source/destination 5-tuple; UTC frame time, frame.len bytes.",
+      "5G": "5G source/destination/protocol fallback groups are all counted as forward; packet Length bytes.",
+      "Unicauca": "flowDuration seconds; octet and packet counts; avg/min/max packet size bytes; packet IAT seconds."
+    }
+  }
+}

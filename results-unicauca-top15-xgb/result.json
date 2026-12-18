@@ -1,0 +1,24 @@
+{
+  "protocol": "paper-like local Unicauca top-15: 15k/class, 90/10 test",
+  "test_accuracy": 0.8670666666666667,
+  "rows": 225000,
+  "features": 45,
+  "classes": [
+    "Google",
+    "DNS",
+    "TLS",
+    "Unknown",
+    "Microsoft",
+    "HTTP",
+    "Facebook",
+    "Amazon",
+    "GoogleServices",
+    "BitTorrent",
+    "YouTube",
+    "Messenger",
+    "HTTP_Proxy",
+    "Office365",
+    "NetBIOS"
+  ],
+  "warning": "Not exact paper reproduction; prepared 73-feature dataset/notebook unavailable."
+}

@@ -1,0 +1,20 @@
+file=E:\mini project\Dataset\UTMobileNet2021\UTMobileNet2021\Action-Specific Wild Test Data\netflix_man-browse-home_2019-04-24_16-19-17_4fd1c357.csv
+raw_timestamp_column=frame.time
+dtype=str
+first5=['Apr 24, 2019 16:19:20.684332000 CDT', 'Apr 24, 2019 16:19:20.700372000 CDT', 'Apr 24, 2019 16:19:20.709542000 CDT', 'Apr 24, 2019 16:19:20.751571000 CDT', 'Apr 24, 2019 16:19:20.751749000 CDT']
+unit=nanosecond precision text; timezone suffix CDT
+file=E:\mini project\Dataset\UTMobileNet2021\UTMobileNet2021\Action-Specific Wild Test Data\netflix_man-browse-home_2019-04-24_16-44-17_4fd1c357.csv
+raw_timestamp_column=frame.time
+dtype=str
+first5=['Apr 24, 2019 16:44:21.731184000 CDT', 'Apr 24, 2019 16:44:21.826530000 CDT', 'Apr 24, 2019 16:44:21.827973000 CDT', 'Apr 24, 2019 16:44:21.830268000 CDT', 'Apr 24, 2019 16:44:22.303725000 CDT']
+unit=nanosecond precision text; timezone suffix CDT
+file=E:\mini project\Dataset\UTMobileNet2021\UTMobileNet2021\Action-Specific Wild Test Data\netflix_man-watch-video_2019-04-24_16-22-40_4fd1c357.csv
+raw_timestamp_column=frame.time
+dtype=str
+first5=['Apr 24, 2019 16:22:44.840458000 CDT', 'Apr 24, 2019 16:22:44.840518000 CDT', 'Apr 24, 2019 16:22:44.844328000 CDT', 'Apr 24, 2019 16:22:44.844497000 CDT', 'Apr 24, 2019 16:22:45.146399000 CDT']
+unit=nanosecond precision text; timezone suffix CDT
+before_fix duration={'min': 0.0, 'median': 0.0, 'max': 0.0}
+before_fix inter_arrival_mean={'min': 0.0, 'median': 0.0, 'max': 0.0}
+after_fix duration={'min': 0.0, 'median': 0.11614298820495605, 'max': 9.6062650680542}
+after_fix inter_arrival_mean={'min': 0.0, 'median': 0.0075000677958573445, 'max': 7.78233003616333}
+parsing_fix=timezone suffix removed; UTC-aware format=mixed

@@ -1,0 +1,3 @@
+Unicauca: folder_exists=True file_count=1 row_count=2704839 netflix=2068 youtube=55847 OK
+UTMobileNet2021: folder_exists=True file_count=3783 row_count=23962385 netflix=4158408 youtube=314644 OK
+5G_Traffic_Datasets: folder_exists=True file_count=75 row_count=330118265 netflix=4290778 youtube=16750031 OK

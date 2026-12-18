@@ -1,0 +1,10 @@
+{
+  "dataset_name": "UTMobileNet2021",
+  "mean_absolute_shap_values": {
+    "inter_arrival_seconds": 0.005434585517105879,
+    "packet_length": 0.07071530259124709,
+    "protocol_TCP": 0.28199831958474075,
+    "protocol_UDP": 0.010931308943313513,
+    "protocol_Unknown": 0.149457616258254
+  }
+}

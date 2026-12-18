@@ -1,0 +1,76 @@
+{
+    "5G-Traffic": {
+        "Top_5": {
+            "overlap_percentage": 100.0,
+            "shared_features": [
+                "protocol_TCP",
+                "protocol_Unknown",
+                "packet_length",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ],
+            "source_top_k": [
+                "protocol_TCP",
+                "protocol_Unknown",
+                "packet_length",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ],
+            "target_top_k": [
+                "packet_length",
+                "protocol_TCP",
+                "protocol_Unknown",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ]
+        },
+        "Top_10": {
+            "overlap_percentage": 50.0,
+            "shared_features": [
+                "protocol_TCP",
+                "protocol_Unknown",
+                "packet_length",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ],
+            "source_top_k": [
+                "protocol_TCP",
+                "protocol_Unknown",
+                "packet_length",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ],
+            "target_top_k": [
+                "packet_length",
+                "protocol_TCP",
+                "protocol_Unknown",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ]
+        },
+        "Top_20": {
+            "overlap_percentage": 25.0,
+            "shared_features": [
+                "protocol_TCP",
+                "protocol_Unknown",
+                "packet_length",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ],
+            "source_top_k": [
+                "protocol_TCP",
+                "protocol_Unknown",
+                "packet_length",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ],
+            "target_top_k": [
+                "packet_length",
+                "protocol_TCP",
+                "protocol_Unknown",
+                "protocol_UDP",
+                "inter_arrival_seconds"
+            ]
+        }
+    }
+}

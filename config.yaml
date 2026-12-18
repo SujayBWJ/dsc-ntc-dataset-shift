@@ -1,0 +1,28 @@
+datasets:
+  unicauca:
+    path: "E:/mini project/Dataset/Unicauca dataset"
+    zip_fallback: "E:/mini project/Dataset/Unicauca dataset.zip"
+    label_column: "web_service"
+  utmobile:
+    path: "E:/mini project/Dataset/UTMobileNet2021/UTMobileNet2021"
+    zip_fallback: "E:/mini project/Dataset/UTMobileNet2021.zip"
+    label_source: "filename"
+  5g:
+    path: "E:/mini project/Dataset/5G_Traffic_Datasets"
+    zip_fallback: "E:/mini project/Dataset/5G_Traffic_Datasets.zip"
+    label_source: "parent_directory"
+
+global:
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  seed_split: 42
+  max_rows_per_class: 2000
+  flow_cap_per_class: 5000
+  epochs: 10
+  batch_size: 128
+  learning_rate: 0.001
+
+label_map:
+  netflix: 0
+  youtube: 1
+  YouTube: 1
+  YouTube_Live: 1

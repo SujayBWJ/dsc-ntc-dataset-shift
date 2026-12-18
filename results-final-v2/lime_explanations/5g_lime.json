@@ -1,0 +1,322 @@
+{
+  "dataset": "5G",
+  "seed": 0,
+  "sample_count": 10,
+  "correct_count": 5,
+  "misclassified_count": 5,
+  "lime_background_rows": 3200,
+  "perturbation_samples_per_explanation": 1000,
+  "feature_names": [
+    "inter_arrival_seconds",
+    "packet_length",
+    "protocol_TCP",
+    "protocol_UDP",
+    "protocol_Unknown"
+  ],
+  "aggregated_ranking": [
+    "protocol_TCP",
+    "protocol_Unknown",
+    "packet_length",
+    "protocol_UDP",
+    "inter_arrival_seconds"
+  ],
+  "aggregated_absolute_weights": {
+    "inter_arrival_seconds": 0.1171024920388517,
+    "packet_length": 0.943461944082642,
+    "protocol_TCP": 5.245622261146733,
+    "protocol_UDP": 0.5947640870718501,
+    "protocol_Unknown": 4.455981356761211
+  },
+  "samples": [
+    {
+      "sample_index": 0,
+      "kind": "correct",
+      "true_label": "youtube",
+      "predicted_label": "youtube",
+      "confidence": 0.7139578461647034,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": 0.5406189074230832
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": -0.45018406004179917
+        },
+        {
+          "feature": "packet_length",
+          "weight": -0.104363105088816
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": -0.06405696731093734
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": 0.00572817946355538
+        }
+      ]
+    },
+    {
+      "sample_index": 1,
+      "kind": "correct",
+      "true_label": "youtube",
+      "predicted_label": "youtube",
+      "confidence": 0.7068208456039429,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": 0.5312857859249365
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": -0.4148827650983725
+        },
+        {
+          "feature": "packet_length",
+          "weight": -0.08490733997864713
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": -0.05928721037952134
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": -0.02439320648253652
+        }
+      ]
+    },
+    {
+      "sample_index": 3,
+      "kind": "correct",
+      "true_label": "youtube",
+      "predicted_label": "youtube",
+      "confidence": 0.6677908897399902,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": 0.5115178399917891
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": -0.44610917148512563
+        },
+        {
+          "feature": "packet_length",
+          "weight": -0.10145159263849456
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": -0.040346426862337595
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": 0.025204766439053783
+        }
+      ]
+    },
+    {
+      "sample_index": 4,
+      "kind": "correct",
+      "true_label": "youtube",
+      "predicted_label": "youtube",
+      "confidence": 0.667659342288971,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": 0.5342954436719377
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": -0.45505687602261485
+        },
+        {
+          "feature": "packet_length",
+          "weight": -0.10465202501226022
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": -0.033167906838214106
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": -0.02829537684885784
+        }
+      ]
+    },
+    {
+      "sample_index": 6,
+      "kind": "correct",
+      "true_label": "youtube",
+      "predicted_label": "youtube",
+      "confidence": 0.7143130302429199,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": 0.5271850113719396
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": -0.44958314145044964
+        },
+        {
+          "feature": "packet_length",
+          "weight": -0.08680158567135796
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": -0.05668441997667476
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": 0.007340841233086211
+        }
+      ]
+    },
+    {
+      "sample_index": 2,
+      "kind": "misclassified",
+      "true_label": "youtube",
+      "predicted_label": "netflix",
+      "confidence": 0.5415830612182617,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": -0.530165622841075
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": 0.42024347847364035
+        },
+        {
+          "feature": "packet_length",
+          "weight": 0.09378142410839255
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": 0.06198893244484303
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": -0.006507863180081279
+        }
+      ]
+    },
+    {
+      "sample_index": 5,
+      "kind": "misclassified",
+      "true_label": "youtube",
+      "predicted_label": "netflix",
+      "confidence": 0.6779164671897888,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": -0.503788070808987
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": 0.47638751874117846
+        },
+        {
+          "feature": "packet_length",
+          "weight": 0.09034969471135557
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": 0.0663787117170577
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": 0.006425509389233901
+        }
+      ]
+    },
+    {
+      "sample_index": 12,
+      "kind": "misclassified",
+      "true_label": "youtube",
+      "predicted_label": "netflix",
+      "confidence": 0.6665372848510742,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": -0.5117023852172073
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": 0.4455966926810059
+        },
+        {
+          "feature": "packet_length",
+          "weight": 0.09515737785830974
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": 0.07365593489691369
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": -0.0016632862089372281
+        }
+      ]
+    },
+    {
+      "sample_index": 528,
+      "kind": "misclassified",
+      "true_label": "youtube",
+      "predicted_label": "netflix",
+      "confidence": 0.5640945434570312,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": -0.510956449115075
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": 0.47135737145461565
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": 0.06975238382645312
+        },
+        {
+          "feature": "packet_length",
+          "weight": 0.06826161808402978
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": 0.0029617298820522244
+        }
+      ]
+    },
+    {
+      "sample_index": 572,
+      "kind": "misclassified",
+      "true_label": "youtube",
+      "predicted_label": "netflix",
+      "confidence": 0.6302038431167603,
+      "top_10_features": [
+        {
+          "feature": "protocol_TCP",
+          "weight": -0.5441067447807022
+        },
+        {
+          "feature": "protocol_Unknown",
+          "weight": 0.4265802813124094
+        },
+        {
+          "feature": "packet_length",
+          "weight": 0.11373618093097854
+        },
+        {
+          "feature": "protocol_UDP",
+          "weight": 0.06944519281889752
+        },
+        {
+          "feature": "inter_arrival_seconds",
+          "weight": -0.008581732911457326
+        }
+      ]
+    }
+  ]
+}

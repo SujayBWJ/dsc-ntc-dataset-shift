@@ -1,0 +1,16 @@
+{
+  "task": "Unicauca Netflix vs YouTube",
+  "test_accuracy": 0.9745145631067961,
+  "rows": 4136,
+  "per_class": 2068,
+  "features": 41,
+  "class_counts": {
+    "YouTube": 55847,
+    "Netflix": 2068
+  },
+  "split": "GroupShuffleSplit by flow_key",
+  "mean_confidence": 0.9614362716674805,
+  "sample_accuracy": 0.9745145631067961,
+  "confidence_minus_accuracy": -0.013078291439315604,
+  "ece": 0.020042657490494192
+}

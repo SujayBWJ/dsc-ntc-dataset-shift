@@ -14,7 +14,7 @@ def _group_count(channels: int, requested: int = 4) -> int:
 
 
 class BaselineCNN(nn.Module):
-    """Two standard convolution layers followed by global pooling."""
+    """Fair standard-convolution baseline with DSC-CNN-equivalent stages."""
 
     def __init__(
         self,
@@ -34,23 +34,65 @@ class BaselineCNN(nn.Module):
             raise ValueError("dropout_rate must be between 0 and 1.")
 
         self.in_features = in_features
-        self.features = nn.Sequential(
+        self.stem = nn.Sequential(
             nn.Conv1d(1, base_channels, kernel_size=3, padding=1, bias=False),
             nn.GroupNorm(_group_count(base_channels), base_channels),
             nn.ReLU(inplace=True),
-            nn.Conv1d(
-                base_channels,
-                base_channels * 2,
-                kernel_size=3,
-                padding=1,
-                bias=False,
-            ),
-            nn.GroupNorm(_group_count(base_channels * 2), base_channels * 2),
-            nn.ReLU(inplace=True),
-            nn.AdaptiveAvgPool1d(1),
         )
+        self.stage_b1 = nn.ModuleDict(
+            {
+                "branch1": nn.Sequential(
+                    nn.Conv1d(
+                        base_channels,
+                        base_channels,
+                        kernel_size=1,
+                        bias=False,
+                    ),
+                    nn.GroupNorm(_group_count(base_channels), base_channels),
+                    nn.ReLU(inplace=True),
+                ),
+                "branch2": nn.Sequential(
+                    nn.Conv1d(
+                        base_channels,
+                        base_channels,
+                        kernel_size=3,
+                        padding=1,
+                        bias=False,
+                    ),
+                    nn.GroupNorm(_group_count(base_channels), base_channels),
+                    nn.ReLU(inplace=True),
+                ),
+            }
+        )
+        self.stage_b2 = nn.ModuleDict(
+            {
+                "branch1": nn.Sequential(
+                    nn.Conv1d(
+                        base_channels * 2,
+                        base_channels * 2,
+                        kernel_size=3,
+                        padding=1,
+                        bias=False,
+                    ),
+                    nn.GroupNorm(_group_count(base_channels * 2), base_channels * 2),
+                    nn.ReLU(inplace=True),
+                ),
+                "branch2": nn.Sequential(
+                    nn.Conv1d(
+                        base_channels * 2,
+                        base_channels * 2,
+                        kernel_size=5,
+                        padding=2,
+                        bias=False,
+                    ),
+                    nn.GroupNorm(_group_count(base_channels * 2), base_channels * 2),
+                    nn.ReLU(inplace=True),
+                ),
+            }
+        )
+        self.gap = nn.AdaptiveAvgPool1d(1)
         self.dropout = nn.Dropout(p=dropout_rate)
-        self.classifier = nn.Linear(base_channels * 2, num_classes)
+        self.classifier = nn.Linear(base_channels * 4, num_classes)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if x.ndim == 2:
@@ -67,5 +109,20 @@ class BaselineCNN(nn.Module):
                 f"Expected {self.in_features} input features, got {x.shape[2]}."
             )
 
-        x = self.features(x).squeeze(-1)
+        x = self.stem(x)
+        x = torch.cat(
+            (
+                self.stage_b1["branch1"](x),
+                self.stage_b1["branch2"](x),
+            ),
+            dim=1,
+        )
+        x = torch.cat(
+            (
+                self.stage_b2["branch1"](x),
+                self.stage_b2["branch2"](x),
+            ),
+            dim=1,
+        )
+        x = self.gap(x).squeeze(-1)
         return self.classifier(self.dropout(x))

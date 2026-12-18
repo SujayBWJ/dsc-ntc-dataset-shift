@@ -6,3 +6,6 @@ joblib
 shap
 lime
 matplotlib
+seaborn
+streamlit
+PyYAML

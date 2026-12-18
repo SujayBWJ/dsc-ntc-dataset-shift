@@ -1,0 +1,2762 @@
+{
+  "task": "packet-level bidirectional cross-dataset evaluation",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "row_cap_per_class": 2000,
+  "sampling": "Existing packet loader caps rows while traversing files; no replacement.",
+  "features": {
+    "utmobilenet2021_to_5g_traffic": {
+      "numeric": [
+        "inter_arrival_seconds",
+        "packet_length"
+      ],
+      "categorical": [
+        "protocol"
+      ],
+      "source_rows": {
+        "netflix": 2000,
+        "youtube": 2000
+      },
+      "target_rows": {
+        "youtube": 2000,
+        "netflix": 2000
+      }
+    },
+    "5g_traffic_to_utmobilenet2021": {
+      "numeric": [
+        "inter_arrival_seconds",
+        "packet_length"
+      ],
+      "categorical": [
+        "protocol"
+      ],
+      "source_rows": {
+        "youtube": 2000,
+        "netflix": 2000
+      },
+      "target_rows": {
+        "netflix": 2000,
+        "youtube": 2000
+      }
+    }
+  },
+  "results": {
+    "utmobilenet2021_to_5g_traffic": {
+      "dsc": {
+        "per_seed": [
+          {
+            "seed": 0,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.975,
+              "balanced_accuracy": 0.9750000000000001,
+              "predicted_netflix_fraction": 0.5075,
+              "macro_precision": 0.9751068990522868,
+              "macro_recall": 0.9750000000000001,
+              "macro_f1": 0.974998593670894,
+              "confusion_matrix": [
+                [
+                  393,
+                  7
+                ],
+                [
+                  13,
+                  387
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9679802955665024,
+                  "recall": 0.9825,
+                  "f1": 0.9751861042183623,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9822335025380711,
+                  "recall": 0.9675,
+                  "f1": 0.9748110831234257,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9679802955665024,
+                  "recall": 0.9825,
+                  "f1-score": 0.9751861042183623,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9822335025380711,
+                  "recall": 0.9675,
+                  "f1-score": 0.9748110831234257,
+                  "support": 400.0
+                },
+                "accuracy": 0.975,
+                "macro avg": {
+                  "precision": 0.9751068990522868,
+                  "recall": 0.9750000000000001,
+                  "f1-score": 0.974998593670894,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9751068990522868,
+                  "recall": 0.975,
+                  "f1-score": 0.974998593670894,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.9635,
+              "balanced_accuracy": 0.9635,
+              "predicted_netflix_fraction": 0.4715,
+              "macro_precision": 0.9650108201546825,
+              "macro_recall": 0.9635,
+              "macro_f1": 0.9634703287745472,
+              "confusion_matrix": [
+                [
+                  1870,
+                  130
+                ],
+                [
+                  16,
+                  1984
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9915164369034994,
+                  "recall": 0.935,
+                  "f1": 0.9624292331446217,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9385052034058656,
+                  "recall": 0.992,
+                  "f1": 0.9645114244044726,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9915164369034994,
+                  "recall": 0.935,
+                  "f1-score": 0.9624292331446217,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9385052034058656,
+                  "recall": 0.992,
+                  "f1-score": 0.9645114244044726,
+                  "support": 2000.0
+                },
+                "accuracy": 0.9635,
+                "macro avg": {
+                  "precision": 0.9650108201546825,
+                  "recall": 0.9635,
+                  "f1-score": 0.9634703287745472,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.9650108201546825,
+                  "recall": 0.9635,
+                  "f1-score": 0.9634703287745472,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.9725,
+              "balanced_accuracy": 0.9724999999999999,
+              "predicted_netflix_fraction": 0.5125,
+              "macro_precision": 0.9727954971857411,
+              "macro_recall": 0.9724999999999999,
+              "macro_f1": 0.9724957024535084,
+              "confusion_matrix": [
+                [
+                  394,
+                  6
+                ],
+                [
+                  16,
+                  384
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9609756097560975,
+                  "recall": 0.985,
+                  "f1": 0.9728395061728395,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9846153846153847,
+                  "recall": 0.96,
+                  "f1": 0.9721518987341772,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9609756097560975,
+                  "recall": 0.985,
+                  "f1-score": 0.9728395061728395,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9846153846153847,
+                  "recall": 0.96,
+                  "f1-score": 0.9721518987341772,
+                  "support": 400.0
+                },
+                "accuracy": 0.9725,
+                "macro avg": {
+                  "precision": 0.9727954971857411,
+                  "recall": 0.9724999999999999,
+                  "f1-score": 0.9724957024535084,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9727954971857412,
+                  "recall": 0.9725,
+                  "f1-score": 0.9724957024535084,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.94375,
+              "balanced_accuracy": 0.94375,
+              "predicted_netflix_fraction": 0.49625,
+              "macro_precision": 0.9437749623416317,
+              "macro_recall": 0.94375,
+              "macro_f1": 0.9437492089732512,
+              "confusion_matrix": [
+                [
+                  1880,
+                  120
+                ],
+                [
+                  105,
+                  1895
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.947103274559194,
+                  "recall": 0.94,
+                  "f1": 0.9435382685069009,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9404466501240695,
+                  "recall": 0.9475,
+                  "f1": 0.9439601494396015,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.947103274559194,
+                  "recall": 0.94,
+                  "f1-score": 0.9435382685069009,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9404466501240695,
+                  "recall": 0.9475,
+                  "f1-score": 0.9439601494396015,
+                  "support": 2000.0
+                },
+                "accuracy": 0.94375,
+                "macro avg": {
+                  "precision": 0.9437749623416317,
+                  "recall": 0.94375,
+                  "f1-score": 0.9437492089732512,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.9437749623416317,
+                  "recall": 0.94375,
+                  "f1-score": 0.9437492089732512,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.96875,
+              "balanced_accuracy": 0.96875,
+              "predicted_netflix_fraction": 0.50625,
+              "macro_precision": 0.9688232536333802,
+              "macro_recall": 0.96875,
+              "macro_f1": 0.9687487792491895,
+              "confusion_matrix": [
+                [
+                  390,
+                  10
+                ],
+                [
+                  15,
+                  385
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9629629629629629,
+                  "recall": 0.975,
+                  "f1": 0.968944099378882,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9746835443037974,
+                  "recall": 0.9625,
+                  "f1": 0.9685534591194969,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9629629629629629,
+                  "recall": 0.975,
+                  "f1-score": 0.968944099378882,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9746835443037974,
+                  "recall": 0.9625,
+                  "f1-score": 0.9685534591194969,
+                  "support": 400.0
+                },
+                "accuracy": 0.96875,
+                "macro avg": {
+                  "precision": 0.9688232536333802,
+                  "recall": 0.96875,
+                  "f1-score": 0.9687487792491895,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9688232536333803,
+                  "recall": 0.96875,
+                  "f1-score": 0.9687487792491893,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.9615,
+              "balanced_accuracy": 0.9615,
+              "predicted_netflix_fraction": 0.4755,
+              "macro_precision": 0.9626107283587895,
+              "macro_recall": 0.9615,
+              "macro_f1": 0.9614768764951163,
+              "confusion_matrix": [
+                [
+                  1874,
+                  126
+                ],
+                [
+                  28,
+                  1972
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9852786540483701,
+                  "recall": 0.937,
+                  "f1": 0.9605330599692465,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9399428026692088,
+                  "recall": 0.986,
+                  "f1": 0.9624206930209859,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9852786540483701,
+                  "recall": 0.937,
+                  "f1-score": 0.9605330599692465,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9399428026692088,
+                  "recall": 0.986,
+                  "f1-score": 0.9624206930209859,
+                  "support": 2000.0
+                },
+                "accuracy": 0.9615,
+                "macro avg": {
+                  "precision": 0.9626107283587895,
+                  "recall": 0.9615,
+                  "f1-score": 0.9614768764951163,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.9626107283587894,
+                  "recall": 0.9615,
+                  "f1-score": 0.9614768764951162,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.9775,
+              "balanced_accuracy": 0.9775,
+              "predicted_netflix_fraction": 0.51,
+              "macro_precision": 0.9776910764305722,
+              "macro_recall": 0.9775,
+              "macro_f1": 0.9774977497749775,
+              "confusion_matrix": [
+                [
+                  395,
+                  5
+                ],
+                [
+                  13,
+                  387
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9681372549019608,
+                  "recall": 0.9875,
+                  "f1": 0.9777227722772277,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9872448979591837,
+                  "recall": 0.9675,
+                  "f1": 0.9772727272727273,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9681372549019608,
+                  "recall": 0.9875,
+                  "f1-score": 0.9777227722772277,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9872448979591837,
+                  "recall": 0.9675,
+                  "f1-score": 0.9772727272727273,
+                  "support": 400.0
+                },
+                "accuracy": 0.9775,
+                "macro avg": {
+                  "precision": 0.9776910764305722,
+                  "recall": 0.9775,
+                  "f1-score": 0.9774977497749775,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9776910764305723,
+                  "recall": 0.9775,
+                  "f1-score": 0.9774977497749775,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.9645,
+              "balanced_accuracy": 0.9645,
+              "predicted_netflix_fraction": 0.4705,
+              "macro_precision": 0.9661225726754834,
+              "macro_recall": 0.9645,
+              "macro_f1": 0.9644690792161879,
+              "confusion_matrix": [
+                [
+                  1870,
+                  130
+                ],
+                [
+                  12,
+                  1988
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9936238044633369,
+                  "recall": 0.935,
+                  "f1": 0.9634209170530654,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9386213408876298,
+                  "recall": 0.994,
+                  "f1": 0.9655172413793104,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9936238044633369,
+                  "recall": 0.935,
+                  "f1-score": 0.9634209170530654,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9386213408876298,
+                  "recall": 0.994,
+                  "f1-score": 0.9655172413793104,
+                  "support": 2000.0
+                },
+                "accuracy": 0.9645,
+                "macro avg": {
+                  "precision": 0.9661225726754834,
+                  "recall": 0.9645,
+                  "f1-score": 0.9644690792161879,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.9661225726754833,
+                  "recall": 0.9645,
+                  "f1-score": 0.9644690792161879,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.98125,
+              "balanced_accuracy": 0.98125,
+              "predicted_netflix_fraction": 0.51125,
+              "macro_precision": 0.9814937562140833,
+              "macro_recall": 0.98125,
+              "macro_f1": 0.9812476266527482,
+              "confusion_matrix": [
+                [
+                  397,
+                  3
+                ],
+                [
+                  12,
+                  388
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9706601466992665,
+                  "recall": 0.9925,
+                  "f1": 0.9814585908529048,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9923273657289002,
+                  "recall": 0.97,
+                  "f1": 0.9810366624525917,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9706601466992665,
+                  "recall": 0.9925,
+                  "f1-score": 0.9814585908529048,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9923273657289002,
+                  "recall": 0.97,
+                  "f1-score": 0.9810366624525917,
+                  "support": 400.0
+                },
+                "accuracy": 0.98125,
+                "macro avg": {
+                  "precision": 0.9814937562140833,
+                  "recall": 0.98125,
+                  "f1-score": 0.9812476266527482,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9814937562140833,
+                  "recall": 0.98125,
+                  "f1-score": 0.9812476266527483,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.965,
+              "balanced_accuracy": 0.9650000000000001,
+              "predicted_netflix_fraction": 0.4685,
+              "macro_precision": 0.9668529393161458,
+              "macro_recall": 0.9650000000000001,
+              "macro_f1": 0.9649652367561713,
+              "confusion_matrix": [
+                [
+                  1867,
+                  133
+                ],
+                [
+                  7,
+                  1993
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.996264674493063,
+                  "recall": 0.9335,
+                  "f1": 0.9638616417139907,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9374412041392286,
+                  "recall": 0.9965,
+                  "f1": 0.9660688317983519,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.996264674493063,
+                  "recall": 0.9335,
+                  "f1-score": 0.9638616417139907,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9374412041392286,
+                  "recall": 0.9965,
+                  "f1-score": 0.9660688317983519,
+                  "support": 2000.0
+                },
+                "accuracy": 0.965,
+                "macro avg": {
+                  "precision": 0.9668529393161458,
+                  "recall": 0.9650000000000001,
+                  "f1-score": 0.9649652367561713,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.9668529393161458,
+                  "recall": 0.965,
+                  "f1-score": 0.9649652367561713,
+                  "support": 4000.0
+                }
+              }
+            }
+          }
+        ],
+        "within_summary": {
+          "accuracy": {
+            "mean": 0.975,
+            "std": 0.004759858191164929,
+            "min": 0.96875,
+            "max": 0.98125
+          },
+          "balanced_accuracy": {
+            "mean": 0.975,
+            "std": 0.004759858191164943,
+            "min": 0.96875,
+            "max": 0.98125
+          },
+          "macro_f1": {
+            "mean": 0.9749976903602635,
+            "std": 0.004759748814613057,
+            "min": 0.9687487792491895,
+            "max": 0.9812476266527482
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.5095,
+            "std": 0.002592055169165966,
+            "min": 0.50625,
+            "max": 0.5125
+          }
+        },
+        "target_summary": {
+          "accuracy": {
+            "mean": 0.9596500000000001,
+            "std": 0.008988882021697706,
+            "min": 0.94375,
+            "max": 0.965
+          },
+          "balanced_accuracy": {
+            "mean": 0.9596500000000001,
+            "std": 0.008988882021697722,
+            "min": 0.94375,
+            "max": 0.9650000000000001
+          },
+          "macro_f1": {
+            "mean": 0.9596261460430547,
+            "std": 0.00897552179764657,
+            "min": 0.9437492089732512,
+            "max": 0.9649652367561713
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.47645,
+            "std": 0.011358366960087189,
+            "min": 0.4685,
+            "max": 0.49625
+          }
+        },
+        "efficiency": {
+          "trainable_parameters": 11650,
+          "approximate_flops_per_sample": 109952,
+          "cpu_inference_latency_ms_per_sample": 2.6702060003299266,
+          "cpu_inference_threads": 1
+        }
+      },
+      "baseline": {
+        "per_seed": [
+          {
+            "seed": 0,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.975,
+              "balanced_accuracy": 0.9750000000000001,
+              "predicted_netflix_fraction": 0.5075,
+              "macro_precision": 0.9751068990522868,
+              "macro_recall": 0.9750000000000001,
+              "macro_f1": 0.974998593670894,
+              "confusion_matrix": [
+                [
+                  393,
+                  7
+                ],
+                [
+                  13,
+                  387
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9679802955665024,
+                  "recall": 0.9825,
+                  "f1": 0.9751861042183623,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9822335025380711,
+                  "recall": 0.9675,
+                  "f1": 0.9748110831234257,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9679802955665024,
+                  "recall": 0.9825,
+                  "f1-score": 0.9751861042183623,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9822335025380711,
+                  "recall": 0.9675,
+                  "f1-score": 0.9748110831234257,
+                  "support": 400.0
+                },
+                "accuracy": 0.975,
+                "macro avg": {
+                  "precision": 0.9751068990522868,
+                  "recall": 0.9750000000000001,
+                  "f1-score": 0.974998593670894,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9751068990522868,
+                  "recall": 0.975,
+                  "f1-score": 0.974998593670894,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.9575,
+              "balanced_accuracy": 0.9575,
+              "predicted_netflix_fraction": 0.4805,
+              "macro_precision": 0.958196917511535,
+              "macro_recall": 0.9575,
+              "macro_f1": 0.9574838332275848,
+              "confusion_matrix": [
+                [
+                  1876,
+                  124
+                ],
+                [
+                  46,
+                  1954
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9760665972944849,
+                  "recall": 0.938,
+                  "f1": 0.9566547679755227,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9403272377285852,
+                  "recall": 0.977,
+                  "f1": 0.9583128984796468,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9760665972944849,
+                  "recall": 0.938,
+                  "f1-score": 0.9566547679755227,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9403272377285852,
+                  "recall": 0.977,
+                  "f1-score": 0.9583128984796468,
+                  "support": 2000.0
+                },
+                "accuracy": 0.9575,
+                "macro avg": {
+                  "precision": 0.958196917511535,
+                  "recall": 0.9575,
+                  "f1-score": 0.9574838332275848,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.958196917511535,
+                  "recall": 0.9575,
+                  "f1-score": 0.9574838332275848,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.9725,
+              "balanced_accuracy": 0.9724999999999999,
+              "predicted_netflix_fraction": 0.5125,
+              "macro_precision": 0.9727954971857411,
+              "macro_recall": 0.9724999999999999,
+              "macro_f1": 0.9724957024535084,
+              "confusion_matrix": [
+                [
+                  394,
+                  6
+                ],
+                [
+                  16,
+                  384
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9609756097560975,
+                  "recall": 0.985,
+                  "f1": 0.9728395061728395,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9846153846153847,
+                  "recall": 0.96,
+                  "f1": 0.9721518987341772,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9609756097560975,
+                  "recall": 0.985,
+                  "f1-score": 0.9728395061728395,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9846153846153847,
+                  "recall": 0.96,
+                  "f1-score": 0.9721518987341772,
+                  "support": 400.0
+                },
+                "accuracy": 0.9725,
+                "macro avg": {
+                  "precision": 0.9727954971857411,
+                  "recall": 0.9724999999999999,
+                  "f1-score": 0.9724957024535084,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9727954971857412,
+                  "recall": 0.9725,
+                  "f1-score": 0.9724957024535084,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.55525,
+              "balanced_accuracy": 0.55525,
+              "predicted_netflix_fraction": 0.92975,
+              "macro_precision": 0.7114753612066153,
+              "macro_recall": 0.55525,
+              "macro_f1": 0.454505272080827,
+              "confusion_matrix": [
+                [
+                  1970,
+                  30
+                ],
+                [
+                  1749,
+                  251
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5297122882495294,
+                  "recall": 0.985,
+                  "f1": 0.6889316314040916,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.8932384341637011,
+                  "recall": 0.1255,
+                  "f1": 0.22007891275756247,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5297122882495294,
+                  "recall": 0.985,
+                  "f1-score": 0.6889316314040916,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.8932384341637011,
+                  "recall": 0.1255,
+                  "f1-score": 0.22007891275756247,
+                  "support": 2000.0
+                },
+                "accuracy": 0.55525,
+                "macro avg": {
+                  "precision": 0.7114753612066153,
+                  "recall": 0.55525,
+                  "f1-score": 0.454505272080827,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7114753612066153,
+                  "recall": 0.55525,
+                  "f1-score": 0.454505272080827,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.96875,
+              "balanced_accuracy": 0.96875,
+              "predicted_netflix_fraction": 0.50625,
+              "macro_precision": 0.9688232536333802,
+              "macro_recall": 0.96875,
+              "macro_f1": 0.9687487792491895,
+              "confusion_matrix": [
+                [
+                  390,
+                  10
+                ],
+                [
+                  15,
+                  385
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9629629629629629,
+                  "recall": 0.975,
+                  "f1": 0.968944099378882,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9746835443037974,
+                  "recall": 0.9625,
+                  "f1": 0.9685534591194969,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9629629629629629,
+                  "recall": 0.975,
+                  "f1-score": 0.968944099378882,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9746835443037974,
+                  "recall": 0.9625,
+                  "f1-score": 0.9685534591194969,
+                  "support": 400.0
+                },
+                "accuracy": 0.96875,
+                "macro avg": {
+                  "precision": 0.9688232536333802,
+                  "recall": 0.96875,
+                  "f1-score": 0.9687487792491895,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9688232536333803,
+                  "recall": 0.96875,
+                  "f1-score": 0.9687487792491893,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.55525,
+              "balanced_accuracy": 0.55525,
+              "predicted_netflix_fraction": 0.92975,
+              "macro_precision": 0.7114753612066153,
+              "macro_recall": 0.55525,
+              "macro_f1": 0.454505272080827,
+              "confusion_matrix": [
+                [
+                  1970,
+                  30
+                ],
+                [
+                  1749,
+                  251
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5297122882495294,
+                  "recall": 0.985,
+                  "f1": 0.6889316314040916,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.8932384341637011,
+                  "recall": 0.1255,
+                  "f1": 0.22007891275756247,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5297122882495294,
+                  "recall": 0.985,
+                  "f1-score": 0.6889316314040916,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.8932384341637011,
+                  "recall": 0.1255,
+                  "f1-score": 0.22007891275756247,
+                  "support": 2000.0
+                },
+                "accuracy": 0.55525,
+                "macro avg": {
+                  "precision": 0.7114753612066153,
+                  "recall": 0.55525,
+                  "f1-score": 0.454505272080827,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7114753612066153,
+                  "recall": 0.55525,
+                  "f1-score": 0.454505272080827,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.9775,
+              "balanced_accuracy": 0.9775,
+              "predicted_netflix_fraction": 0.51,
+              "macro_precision": 0.9776910764305722,
+              "macro_recall": 0.9775,
+              "macro_f1": 0.9774977497749775,
+              "confusion_matrix": [
+                [
+                  395,
+                  5
+                ],
+                [
+                  13,
+                  387
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9681372549019608,
+                  "recall": 0.9875,
+                  "f1": 0.9777227722772277,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9872448979591837,
+                  "recall": 0.9675,
+                  "f1": 0.9772727272727273,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9681372549019608,
+                  "recall": 0.9875,
+                  "f1-score": 0.9777227722772277,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9872448979591837,
+                  "recall": 0.9675,
+                  "f1-score": 0.9772727272727273,
+                  "support": 400.0
+                },
+                "accuracy": 0.9775,
+                "macro avg": {
+                  "precision": 0.9776910764305722,
+                  "recall": 0.9775,
+                  "f1-score": 0.9774977497749775,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9776910764305723,
+                  "recall": 0.9775,
+                  "f1-score": 0.9774977497749775,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.96175,
+              "balanced_accuracy": 0.96175,
+              "predicted_netflix_fraction": 0.47475,
+              "macro_precision": 0.9629305887339186,
+              "macro_recall": 0.96175,
+              "macro_f1": 0.9617255976763686,
+              "confusion_matrix": [
+                [
+                  1873,
+                  127
+                ],
+                [
+                  26,
+                  1974
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9863085834649815,
+                  "recall": 0.9365,
+                  "f1": 0.9607591690176969,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9395525940028557,
+                  "recall": 0.987,
+                  "f1": 0.9626920263350403,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9863085834649815,
+                  "recall": 0.9365,
+                  "f1-score": 0.9607591690176969,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9395525940028557,
+                  "recall": 0.987,
+                  "f1-score": 0.9626920263350403,
+                  "support": 2000.0
+                },
+                "accuracy": 0.96175,
+                "macro avg": {
+                  "precision": 0.9629305887339186,
+                  "recall": 0.96175,
+                  "f1-score": 0.9617255976763686,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.9629305887339187,
+                  "recall": 0.96175,
+                  "f1-score": 0.9617255976763686,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.98125,
+              "balanced_accuracy": 0.98125,
+              "predicted_netflix_fraction": 0.51125,
+              "macro_precision": 0.9814937562140833,
+              "macro_recall": 0.98125,
+              "macro_f1": 0.9812476266527482,
+              "confusion_matrix": [
+                [
+                  397,
+                  3
+                ],
+                [
+                  12,
+                  388
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9706601466992665,
+                  "recall": 0.9925,
+                  "f1": 0.9814585908529048,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9923273657289002,
+                  "recall": 0.97,
+                  "f1": 0.9810366624525917,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9706601466992665,
+                  "recall": 0.9925,
+                  "f1-score": 0.9814585908529048,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9923273657289002,
+                  "recall": 0.97,
+                  "f1-score": 0.9810366624525917,
+                  "support": 400.0
+                },
+                "accuracy": 0.98125,
+                "macro avg": {
+                  "precision": 0.9814937562140833,
+                  "recall": 0.98125,
+                  "f1-score": 0.9812476266527482,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9814937562140833,
+                  "recall": 0.98125,
+                  "f1-score": 0.9812476266527483,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.96475,
+              "balanced_accuracy": 0.96475,
+              "predicted_netflix_fraction": 0.47025,
+              "macro_precision": 0.966401176766046,
+              "macro_recall": 0.96475,
+              "macro_f1": 0.9647187739098335,
+              "confusion_matrix": [
+                [
+                  1870,
+                  130
+                ],
+                [
+                  11,
+                  1989
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9941520467836257,
+                  "recall": 0.935,
+                  "f1": 0.9636691574336511,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9386503067484663,
+                  "recall": 0.9945,
+                  "f1": 0.965768390386016,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9941520467836257,
+                  "recall": 0.935,
+                  "f1-score": 0.9636691574336511,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9386503067484663,
+                  "recall": 0.9945,
+                  "f1-score": 0.965768390386016,
+                  "support": 2000.0
+                },
+                "accuracy": 0.96475,
+                "macro avg": {
+                  "precision": 0.966401176766046,
+                  "recall": 0.96475,
+                  "f1-score": 0.9647187739098335,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.966401176766046,
+                  "recall": 0.96475,
+                  "f1-score": 0.9647187739098335,
+                  "support": 4000.0
+                }
+              }
+            }
+          }
+        ],
+        "within_summary": {
+          "accuracy": {
+            "mean": 0.975,
+            "std": 0.004759858191164929,
+            "min": 0.96875,
+            "max": 0.98125
+          },
+          "balanced_accuracy": {
+            "mean": 0.975,
+            "std": 0.004759858191164943,
+            "min": 0.96875,
+            "max": 0.98125
+          },
+          "macro_f1": {
+            "mean": 0.9749976903602635,
+            "std": 0.004759748814613057,
+            "min": 0.9687487792491895,
+            "max": 0.9812476266527482
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.5095,
+            "std": 0.002592055169165966,
+            "min": 0.50625,
+            "max": 0.5125
+          }
+        },
+        "target_summary": {
+          "accuracy": {
+            "mean": 0.7988999999999999,
+            "std": 0.2224359177381207,
+            "min": 0.55525,
+            "max": 0.96475
+          },
+          "balanced_accuracy": {
+            "mean": 0.7988999999999999,
+            "std": 0.2224359177381207,
+            "min": 0.55525,
+            "max": 0.96475
+          },
+          "macro_f1": {
+            "mean": 0.7585877497950883,
+            "std": 0.27759995625670897,
+            "min": 0.454505272080827,
+            "max": 0.9647187739098335
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.657,
+            "std": 0.24901204790130133,
+            "min": 0.47025,
+            "max": 0.92975
+          }
+        },
+        "efficiency": {
+          "trainable_parameters": 37666,
+          "approximate_flops_per_sample": 370112,
+          "cpu_inference_latency_ms_per_sample": 1.3218760001473129,
+          "cpu_inference_threads": 1
+        }
+      }
+    },
+    "5g_traffic_to_utmobilenet2021": {
+      "dsc": {
+        "per_seed": [
+          {
+            "seed": 0,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.9975,
+              "balanced_accuracy": 0.9975,
+              "predicted_netflix_fraction": 0.4975,
+              "macro_precision": 0.9975124378109452,
+              "macro_recall": 0.9975,
+              "macro_f1": 0.9974999843749024,
+              "confusion_matrix": [
+                [
+                  398,
+                  2
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 0.995,
+                  "f1": 0.9974937343358395,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9950248756218906,
+                  "recall": 1.0,
+                  "f1": 0.9975062344139651,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 0.995,
+                  "f1-score": 0.9974937343358395,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9950248756218906,
+                  "recall": 1.0,
+                  "f1-score": 0.9975062344139651,
+                  "support": 400.0
+                },
+                "accuracy": 0.9975,
+                "macro avg": {
+                  "precision": 0.9975124378109452,
+                  "recall": 0.9975,
+                  "f1-score": 0.9974999843749024,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9975124378109453,
+                  "recall": 0.9975,
+                  "f1-score": 0.9974999843749024,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.656,
+              "balanced_accuracy": 0.656,
+              "predicted_netflix_fraction": 0.844,
+              "macro_precision": 0.7962085308056872,
+              "macro_recall": 0.656,
+              "macro_f1": 0.60982868757259,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1376,
+                  624
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1": 0.7440476190476191,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1": 0.47560975609756095,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1-score": 0.7440476190476191,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1-score": 0.47560975609756095,
+                  "support": 2000.0
+                },
+                "accuracy": 0.656,
+                "macro avg": {
+                  "precision": 0.7962085308056872,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7962085308056871,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0,
+              "predicted_netflix_fraction": 0.5,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "macro_f1": 1.0,
+              "confusion_matrix": [
+                [
+                  400,
+                  0
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.5975,
+              "balanced_accuracy": 0.5975,
+              "predicted_netflix_fraction": 0.9025,
+              "macro_precision": 0.7770083102493075,
+              "macro_recall": 0.5975,
+              "macro_f1": 0.5196861551771716,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1610,
+                  390
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.554016620498615,
+                  "recall": 1.0,
+                  "f1": 0.7130124777183601,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.195,
+                  "f1": 0.3263598326359833,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.554016620498615,
+                  "recall": 1.0,
+                  "f1-score": 0.7130124777183601,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.195,
+                  "f1-score": 0.3263598326359833,
+                  "support": 2000.0
+                },
+                "accuracy": 0.5975,
+                "macro avg": {
+                  "precision": 0.7770083102493075,
+                  "recall": 0.5975,
+                  "f1-score": 0.5196861551771716,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7770083102493074,
+                  "recall": 0.5975,
+                  "f1-score": 0.5196861551771718,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0,
+              "predicted_netflix_fraction": 0.5,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "macro_f1": 1.0,
+              "confusion_matrix": [
+                [
+                  400,
+                  0
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.6565,
+              "balanced_accuracy": 0.6565,
+              "predicted_netflix_fraction": 0.8435,
+              "macro_precision": 0.7963841138114998,
+              "macro_recall": 0.6565,
+              "macro_f1": 0.6105476397457958,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1374,
+                  626
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5927682276229994,
+                  "recall": 1.0,
+                  "f1": 0.744324525493115,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.313,
+                  "f1": 0.4767707539984768,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5927682276229994,
+                  "recall": 1.0,
+                  "f1-score": 0.744324525493115,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.313,
+                  "f1-score": 0.4767707539984768,
+                  "support": 2000.0
+                },
+                "accuracy": 0.6565,
+                "macro avg": {
+                  "precision": 0.7963841138114998,
+                  "recall": 0.6565,
+                  "f1-score": 0.6105476397457958,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7963841138114996,
+                  "recall": 0.6565,
+                  "f1-score": 0.6105476397457958,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.99875,
+              "balanced_accuracy": 0.99875,
+              "predicted_netflix_fraction": 0.49875,
+              "macro_precision": 0.9987531172069826,
+              "macro_recall": 0.99875,
+              "macro_f1": 0.9987499980468719,
+              "confusion_matrix": [
+                [
+                  399,
+                  1
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 0.9975,
+                  "f1": 0.9987484355444305,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9975062344139651,
+                  "recall": 1.0,
+                  "f1": 0.9987515605493134,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 0.9975,
+                  "f1-score": 0.9987484355444305,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9975062344139651,
+                  "recall": 1.0,
+                  "f1-score": 0.9987515605493134,
+                  "support": 400.0
+                },
+                "accuracy": 0.99875,
+                "macro avg": {
+                  "precision": 0.9987531172069826,
+                  "recall": 0.99875,
+                  "f1-score": 0.9987499980468719,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9987531172069825,
+                  "recall": 0.99875,
+                  "f1-score": 0.9987499980468719,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.65625,
+              "balanced_accuracy": 0.65625,
+              "predicted_netflix_fraction": 0.84325,
+              "macro_precision": 0.795526299240001,
+              "macro_recall": 0.65625,
+              "macro_f1": 0.6103400449072471,
+              "confusion_matrix": [
+                [
+                  1999,
+                  1
+                ],
+                [
+                  1374,
+                  626
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5926474948117403,
+                  "recall": 0.9995,
+                  "f1": 0.7440908244928346,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9984051036682615,
+                  "recall": 0.313,
+                  "f1": 0.4765892653216597,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5926474948117403,
+                  "recall": 0.9995,
+                  "f1-score": 0.7440908244928346,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9984051036682615,
+                  "recall": 0.313,
+                  "f1-score": 0.4765892653216597,
+                  "support": 2000.0
+                },
+                "accuracy": 0.65625,
+                "macro avg": {
+                  "precision": 0.795526299240001,
+                  "recall": 0.65625,
+                  "f1-score": 0.6103400449072471,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.795526299240001,
+                  "recall": 0.65625,
+                  "f1-score": 0.6103400449072471,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0,
+              "predicted_netflix_fraction": 0.5,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "macro_f1": 1.0,
+              "confusion_matrix": [
+                [
+                  400,
+                  0
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.656,
+              "balanced_accuracy": 0.656,
+              "predicted_netflix_fraction": 0.844,
+              "macro_precision": 0.7962085308056872,
+              "macro_recall": 0.656,
+              "macro_f1": 0.60982868757259,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1376,
+                  624
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1": 0.7440476190476191,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1": 0.47560975609756095,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1-score": 0.7440476190476191,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1-score": 0.47560975609756095,
+                  "support": 2000.0
+                },
+                "accuracy": 0.656,
+                "macro avg": {
+                  "precision": 0.7962085308056872,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7962085308056871,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                }
+              }
+            }
+          }
+        ],
+        "within_summary": {
+          "accuracy": {
+            "mean": 0.99925,
+            "std": 0.001118033988749871,
+            "min": 0.9975,
+            "max": 1.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.99925,
+            "std": 0.001118033988749871,
+            "min": 0.9975,
+            "max": 1.0
+          },
+          "macro_f1": {
+            "mean": 0.999249996484355,
+            "std": 0.001118040321405702,
+            "min": 0.9974999843749024,
+            "max": 1.0
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.49924999999999997,
+            "std": 0.0011180339887498928,
+            "min": 0.4975,
+            "max": 0.5
+          }
+        },
+        "target_summary": {
+          "accuracy": {
+            "mean": 0.6444500000000001,
+            "std": 0.026246666454999564,
+            "min": 0.5975,
+            "max": 0.6565
+          },
+          "balanced_accuracy": {
+            "mean": 0.6444500000000001,
+            "std": 0.026246666454999564,
+            "min": 0.5975,
+            "max": 0.6565
+          },
+          "macro_f1": {
+            "mean": 0.592046242995079,
+            "std": 0.04045175475009968,
+            "min": 0.5196861551771716,
+            "max": 0.6105476397457958
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.85545,
+            "std": 0.026303754484863925,
+            "min": 0.84325,
+            "max": 0.9025
+          }
+        },
+        "efficiency": {
+          "trainable_parameters": 11650,
+          "approximate_flops_per_sample": 109952,
+          "cpu_inference_latency_ms_per_sample": 2.8422260005027056,
+          "cpu_inference_threads": 1
+        }
+      },
+      "baseline": {
+        "per_seed": [
+          {
+            "seed": 0,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.9975,
+              "balanced_accuracy": 0.9975,
+              "predicted_netflix_fraction": 0.4975,
+              "macro_precision": 0.9975124378109452,
+              "macro_recall": 0.9975,
+              "macro_f1": 0.9974999843749024,
+              "confusion_matrix": [
+                [
+                  398,
+                  2
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 0.995,
+                  "f1": 0.9974937343358395,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 0.9950248756218906,
+                  "recall": 1.0,
+                  "f1": 0.9975062344139651,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 0.995,
+                  "f1-score": 0.9974937343358395,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 0.9950248756218906,
+                  "recall": 1.0,
+                  "f1-score": 0.9975062344139651,
+                  "support": 400.0
+                },
+                "accuracy": 0.9975,
+                "macro avg": {
+                  "precision": 0.9975124378109452,
+                  "recall": 0.9975,
+                  "f1-score": 0.9974999843749024,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9975124378109453,
+                  "recall": 0.9975,
+                  "f1-score": 0.9974999843749024,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.656,
+              "balanced_accuracy": 0.656,
+              "predicted_netflix_fraction": 0.844,
+              "macro_precision": 0.7962085308056872,
+              "macro_recall": 0.656,
+              "macro_f1": 0.60982868757259,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1376,
+                  624
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1": 0.7440476190476191,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1": 0.47560975609756095,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1-score": 0.7440476190476191,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1-score": 0.47560975609756095,
+                  "support": 2000.0
+                },
+                "accuracy": 0.656,
+                "macro avg": {
+                  "precision": 0.7962085308056872,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7962085308056871,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 0.99875,
+              "balanced_accuracy": 0.99875,
+              "predicted_netflix_fraction": 0.50125,
+              "macro_precision": 0.9987531172069826,
+              "macro_recall": 0.99875,
+              "macro_f1": 0.9987499980468719,
+              "confusion_matrix": [
+                [
+                  400,
+                  0
+                ],
+                [
+                  1,
+                  399
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.9975062344139651,
+                  "recall": 1.0,
+                  "f1": 0.9987515605493134,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.9975,
+                  "f1": 0.9987484355444305,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.9975062344139651,
+                  "recall": 1.0,
+                  "f1-score": 0.9987515605493134,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.9975,
+                  "f1-score": 0.9987484355444305,
+                  "support": 400.0
+                },
+                "accuracy": 0.99875,
+                "macro avg": {
+                  "precision": 0.9987531172069826,
+                  "recall": 0.99875,
+                  "f1-score": 0.9987499980468719,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 0.9987531172069825,
+                  "recall": 0.99875,
+                  "f1-score": 0.9987499980468719,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.65575,
+              "balanced_accuracy": 0.65575,
+              "predicted_netflix_fraction": 0.84425,
+              "macro_precision": 0.7961208172934557,
+              "macro_recall": 0.65575,
+              "macro_f1": 0.6094689181431112,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1377,
+                  623
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5922416345869115,
+                  "recall": 1.0,
+                  "f1": 0.7439092430723452,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.3115,
+                  "f1": 0.47502859321387725,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5922416345869115,
+                  "recall": 1.0,
+                  "f1-score": 0.7439092430723452,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.3115,
+                  "f1-score": 0.47502859321387725,
+                  "support": 2000.0
+                },
+                "accuracy": 0.65575,
+                "macro avg": {
+                  "precision": 0.7961208172934557,
+                  "recall": 0.65575,
+                  "f1-score": 0.6094689181431112,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7961208172934557,
+                  "recall": 0.65575,
+                  "f1-score": 0.6094689181431112,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0,
+              "predicted_netflix_fraction": 0.5,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "macro_f1": 1.0,
+              "confusion_matrix": [
+                [
+                  400,
+                  0
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.661,
+              "balanced_accuracy": 0.661,
+              "predicted_netflix_fraction": 0.838,
+              "macro_precision": 0.7964878163764401,
+              "macro_recall": 0.661,
+              "macro_f1": 0.6172760895777167,
+              "confusion_matrix": [
+                [
+                  1998,
+                  2
+                ],
+                [
+                  1354,
+                  646
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5960620525059666,
+                  "recall": 0.999,
+                  "f1": 0.7466367713004485,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 0.9969135802469136,
+                  "recall": 0.323,
+                  "f1": 0.4879154078549849,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5960620525059666,
+                  "recall": 0.999,
+                  "f1-score": 0.7466367713004485,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 0.9969135802469136,
+                  "recall": 0.323,
+                  "f1-score": 0.4879154078549849,
+                  "support": 2000.0
+                },
+                "accuracy": 0.661,
+                "macro avg": {
+                  "precision": 0.7964878163764401,
+                  "recall": 0.661,
+                  "f1-score": 0.6172760895777167,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7964878163764401,
+                  "recall": 0.661,
+                  "f1-score": 0.6172760895777166,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 3,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0,
+              "predicted_netflix_fraction": 0.5,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "macro_f1": 1.0,
+              "confusion_matrix": [
+                [
+                  400,
+                  0
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.65575,
+              "balanced_accuracy": 0.65575,
+              "predicted_netflix_fraction": 0.84425,
+              "macro_precision": 0.7961208172934557,
+              "macro_recall": 0.65575,
+              "macro_f1": 0.6094689181431112,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1377,
+                  623
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5922416345869115,
+                  "recall": 1.0,
+                  "f1": 0.7439092430723452,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.3115,
+                  "f1": 0.47502859321387725,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5922416345869115,
+                  "recall": 1.0,
+                  "f1-score": 0.7439092430723452,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.3115,
+                  "f1-score": 0.47502859321387725,
+                  "support": 2000.0
+                },
+                "accuracy": 0.65575,
+                "macro avg": {
+                  "precision": 0.7961208172934557,
+                  "recall": 0.65575,
+                  "f1-score": 0.6094689181431112,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7961208172934557,
+                  "recall": 0.65575,
+                  "f1-score": 0.6094689181431112,
+                  "support": 4000.0
+                }
+              }
+            }
+          },
+          {
+            "seed": 4,
+            "within_dataset": {
+              "sample_count": 800,
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0,
+              "predicted_netflix_fraction": 0.5,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "macro_f1": 1.0,
+              "confusion_matrix": [
+                [
+                  400,
+                  0
+                ],
+                [
+                  0,
+                  400
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 400
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 400.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                },
+                "weighted avg": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1-score": 1.0,
+                  "support": 800.0
+                }
+              }
+            },
+            "target": {
+              "sample_count": 4000,
+              "accuracy": 0.656,
+              "balanced_accuracy": 0.656,
+              "predicted_netflix_fraction": 0.844,
+              "macro_precision": 0.7962085308056872,
+              "macro_recall": 0.656,
+              "macro_f1": 0.60982868757259,
+              "confusion_matrix": [
+                [
+                  2000,
+                  0
+                ],
+                [
+                  1376,
+                  624
+                ]
+              ],
+              "class_metrics": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1": 0.7440476190476191,
+                  "support": 2000
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1": 0.47560975609756095,
+                  "support": 2000
+                }
+              },
+              "classification_report": {
+                "netflix": {
+                  "precision": 0.5924170616113744,
+                  "recall": 1.0,
+                  "f1-score": 0.7440476190476191,
+                  "support": 2000.0
+                },
+                "youtube": {
+                  "precision": 1.0,
+                  "recall": 0.312,
+                  "f1-score": 0.47560975609756095,
+                  "support": 2000.0
+                },
+                "accuracy": 0.656,
+                "macro avg": {
+                  "precision": 0.7962085308056872,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                },
+                "weighted avg": {
+                  "precision": 0.7962085308056871,
+                  "recall": 0.656,
+                  "f1-score": 0.60982868757259,
+                  "support": 4000.0
+                }
+              }
+            }
+          }
+        ],
+        "within_summary": {
+          "accuracy": {
+            "mean": 0.99925,
+            "std": 0.001118033988749871,
+            "min": 0.9975,
+            "max": 1.0
+          },
+          "balanced_accuracy": {
+            "mean": 0.99925,
+            "std": 0.001118033988749871,
+            "min": 0.9975,
+            "max": 1.0
+          },
+          "macro_f1": {
+            "mean": 0.999249996484355,
+            "std": 0.001118040321405702,
+            "min": 0.9974999843749024,
+            "max": 1.0
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.49975,
+            "std": 0.0013693063937629088,
+            "min": 0.4975,
+            "max": 0.50125
+          }
+        },
+        "target_summary": {
+          "accuracy": {
+            "mean": 0.6569,
+            "std": 0.002295375786227601,
+            "min": 0.65575,
+            "max": 0.661
+          },
+          "balanced_accuracy": {
+            "mean": 0.6569,
+            "std": 0.002295375786227601,
+            "min": 0.65575,
+            "max": 0.661
+          },
+          "macro_f1": {
+            "mean": 0.611174260201824,
+            "std": 0.0034157662466869853,
+            "min": 0.6094689181431112,
+            "max": 0.6172760895777167
+          },
+          "predicted_netflix_fraction": {
+            "mean": 0.8429,
+            "std": 0.0027420339166392485,
+            "min": 0.838,
+            "max": 0.84425
+          }
+        },
+        "efficiency": {
+          "trainable_parameters": 37666,
+          "approximate_flops_per_sample": 370112,
+          "cpu_inference_latency_ms_per_sample": 1.4401080005336553,
+          "cpu_inference_threads": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "source_dataset": "UTMobileNet2021",
+  "target_dataset": "5G-Traffic",
+  "class_names": [
+    "netflix",
+    "youtube"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "source_train_samples": 3200,
+  "source_test_samples": 800,
+  "target_samples": 4000,
+  "feature_names": [
+    "inter_arrival_seconds",
+    "packet_length",
+    "protocol_TCP",
+    "protocol_UDP",
+    "protocol_Unknown"
+  ],
+  "sampling": {
+    "method": "existing loader max-rows-per-class",
+    "source_rows_per_class": 2000,
+    "target_rows_per_class": 2000,
+    "split_seed": 42
+  },
+  "sampling_limitation": "This first-priority seed test uses the current loader. Random across-file sampling and flow/file-group splitting are implemented in a later step.",
+  "experiments": {
+    "dsc": {
+      "all": {
+        "cross_accuracy_mean": 0.7200500000000001,
+        "cross_accuracy_std": 0.2092142641727216,
+        "cross_accuracy_min": 0.555,
+        "cross_accuracy_max": 0.96525,
+        "fraction_predicted_netflix_mean": 0.7448500000000001,
+        "fraction_predicted_netflix_std": 0.2347399920952731,
+        "per_seed": [
+          {
+            "seed": 0,
+            "cross_accuracy": 0.55575,
+            "fraction_predicted_netflix": 0.92925,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 1,
+            "cross_accuracy": 0.96275,
+            "fraction_predicted_netflix": 0.47325,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 2,
+            "cross_accuracy": 0.57175,
+            "fraction_predicted_netflix": 0.91175,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 3,
+            "cross_accuracy": 0.96325,
+            "fraction_predicted_netflix": 0.47175,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 4,
+            "cross_accuracy": 0.96525,
+            "fraction_predicted_netflix": 0.46825,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 5,
+            "cross_accuracy": 0.555,
+            "fraction_predicted_netflix": 0.9295,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 6,
+            "cross_accuracy": 0.55525,
+            "fraction_predicted_netflix": 0.92975,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 7,
+            "cross_accuracy": 0.55525,
+            "fraction_predicted_netflix": 0.92975,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 8,
+            "cross_accuracy": 0.55525,
+            "fraction_predicted_netflix": 0.92975,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 9,
+            "cross_accuracy": 0.961,
+            "fraction_predicted_netflix": 0.4755,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          }
+        ]
+      },
+      "top5": {
+        "cross_accuracy_mean": 0.9605,
+        "cross_accuracy_std": 0.014513403766480455,
+        "cross_accuracy_min": 0.9195,
+        "cross_accuracy_max": 0.96625,
+        "fraction_predicted_netflix_mean": 0.47195,
+        "fraction_predicted_netflix_std": 0.016693228833538718,
+        "per_seed": [
+          {
+            "seed": 0,
+            "cross_accuracy": 0.966,
+            "fraction_predicted_netflix": 0.466,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 1,
+            "cross_accuracy": 0.96575,
+            "fraction_predicted_netflix": 0.46575,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 2,
+            "cross_accuracy": 0.966,
+            "fraction_predicted_netflix": 0.466,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 3,
+            "cross_accuracy": 0.9195,
+            "fraction_predicted_netflix": 0.5185,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 4,
+            "cross_accuracy": 0.96475,
+            "fraction_predicted_netflix": 0.46475,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "inter_arrival_seconds",
+              "protocol_UDP"
+            ]
+          },
+          {
+            "seed": 5,
+            "cross_accuracy": 0.966,
+            "fraction_predicted_netflix": 0.466,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 6,
+            "cross_accuracy": 0.96625,
+            "fraction_predicted_netflix": 0.46625,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 7,
+            "cross_accuracy": 0.96625,
+            "fraction_predicted_netflix": 0.46625,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 8,
+            "cross_accuracy": 0.9605,
+            "fraction_predicted_netflix": 0.476,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 9,
+            "cross_accuracy": 0.964,
+            "fraction_predicted_netflix": 0.464,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "inter_arrival_seconds",
+              "protocol_UDP"
+            ]
+          }
+        ]
+      },
+      "top3": {
+        "cross_accuracy_mean": 0.8486500000000001,
+        "cross_accuracy_std": 0.12475215429001615,
+        "cross_accuracy_min": 0.73,
+        "cross_accuracy_max": 0.967,
+        "fraction_predicted_netflix_mean": 0.34865,
+        "fraction_predicted_netflix_std": 0.12475215429001618,
+        "per_seed": [
+          {
+            "seed": 0,
+            "cross_accuracy": 0.73,
+            "fraction_predicted_netflix": 0.23,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 1,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 2,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 3,
+            "cross_accuracy": 0.73075,
+            "fraction_predicted_netflix": 0.23075,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 4,
+            "cross_accuracy": 0.73075,
+            "fraction_predicted_netflix": 0.23075,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 5,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 6,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 7,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 8,
+            "cross_accuracy": 0.73,
+            "fraction_predicted_netflix": 0.23,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 9,
+            "cross_accuracy": 0.73,
+            "fraction_predicted_netflix": 0.23,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          }
+        ]
+      }
+    },
+    "baseline": {
+      "all": {
+        "cross_accuracy_mean": 0.7589,
+        "cross_accuracy_std": 0.2145694720442154,
+        "cross_accuracy_min": 0.5545,
+        "cross_accuracy_max": 0.965,
+        "fraction_predicted_netflix_mean": 0.6974000000000001,
+        "fraction_predicted_netflix_std": 0.23728236227002727,
+        "per_seed": [
+          {
+            "seed": 0,
+            "cross_accuracy": 0.555,
+            "fraction_predicted_netflix": 0.9315,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 1,
+            "cross_accuracy": 0.96325,
+            "fraction_predicted_netflix": 0.47225,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 2,
+            "cross_accuracy": 0.556,
+            "fraction_predicted_netflix": 0.8825,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 3,
+            "cross_accuracy": 0.965,
+            "fraction_predicted_netflix": 0.4685,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 4,
+            "cross_accuracy": 0.963,
+            "fraction_predicted_netflix": 0.4715,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 5,
+            "cross_accuracy": 0.5555,
+            "fraction_predicted_netflix": 0.933,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 6,
+            "cross_accuracy": 0.55575,
+            "fraction_predicted_netflix": 0.93125,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 7,
+            "cross_accuracy": 0.5545,
+            "fraction_predicted_netflix": 0.932,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 8,
+            "cross_accuracy": 0.9575,
+            "fraction_predicted_netflix": 0.481,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          },
+          {
+            "seed": 9,
+            "cross_accuracy": 0.9635,
+            "fraction_predicted_netflix": 0.4705,
+            "selected_features": [
+              "inter_arrival_seconds",
+              "packet_length",
+              "protocol_TCP",
+              "protocol_UDP",
+              "protocol_Unknown"
+            ]
+          }
+        ]
+      },
+      "top5": {
+        "cross_accuracy_mean": 0.9550750000000001,
+        "cross_accuracy_std": 0.022991559441576742,
+        "cross_accuracy_min": 0.9095,
+        "cross_accuracy_max": 0.96625,
+        "fraction_predicted_netflix_mean": 0.47952500000000003,
+        "fraction_predicted_netflix_std": 0.02693419192113335,
+        "per_seed": [
+          {
+            "seed": 0,
+            "cross_accuracy": 0.96625,
+            "fraction_predicted_netflix": 0.46625,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 1,
+            "cross_accuracy": 0.966,
+            "fraction_predicted_netflix": 0.466,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 2,
+            "cross_accuracy": 0.9095,
+            "fraction_predicted_netflix": 0.533,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 3,
+            "cross_accuracy": 0.966,
+            "fraction_predicted_netflix": 0.466,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 4,
+            "cross_accuracy": 0.96625,
+            "fraction_predicted_netflix": 0.46625,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "inter_arrival_seconds",
+              "protocol_UDP"
+            ]
+          },
+          {
+            "seed": 5,
+            "cross_accuracy": 0.96625,
+            "fraction_predicted_netflix": 0.46625,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 6,
+            "cross_accuracy": 0.96625,
+            "fraction_predicted_netflix": 0.46625,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 7,
+            "cross_accuracy": 0.9645,
+            "fraction_predicted_netflix": 0.471,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 8,
+            "cross_accuracy": 0.9135,
+            "fraction_predicted_netflix": 0.528,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          },
+          {
+            "seed": 9,
+            "cross_accuracy": 0.96625,
+            "fraction_predicted_netflix": 0.46625,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length",
+              "protocol_UDP",
+              "inter_arrival_seconds"
+            ]
+          }
+        ]
+      },
+      "top3": {
+        "cross_accuracy_mean": 0.8484499999999999,
+        "cross_accuracy_std": 0.12496420598626541,
+        "cross_accuracy_min": 0.7285,
+        "cross_accuracy_max": 0.967,
+        "fraction_predicted_netflix_mean": 0.34845000000000004,
+        "fraction_predicted_netflix_std": 0.12496420598626545,
+        "per_seed": [
+          {
+            "seed": 0,
+            "cross_accuracy": 0.73075,
+            "fraction_predicted_netflix": 0.23075,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 1,
+            "cross_accuracy": 0.73075,
+            "fraction_predicted_netflix": 0.23075,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 2,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 3,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 4,
+            "cross_accuracy": 0.7285,
+            "fraction_predicted_netflix": 0.2285,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 5,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 6,
+            "cross_accuracy": 0.72975,
+            "fraction_predicted_netflix": 0.22975,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 7,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 8,
+            "cross_accuracy": 0.967,
+            "fraction_predicted_netflix": 0.467,
+            "selected_features": [
+              "protocol_TCP",
+              "protocol_Unknown",
+              "packet_length"
+            ]
+          },
+          {
+            "seed": 9,
+            "cross_accuracy": 0.72975,
+            "fraction_predicted_netflix": 0.22975,
+            "selected_features": [
+              "protocol_Unknown",
+              "protocol_TCP",
+              "packet_length"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

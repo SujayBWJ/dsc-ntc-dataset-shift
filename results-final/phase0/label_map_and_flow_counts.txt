@@ -1,0 +1,13 @@
+Unicauca:
+  raw labels mapped to netflix: ['NetFlix']
+  raw labels mapped to youtube: ['YouTube']
+UTMobileNet2021:
+  raw label convention: filename prefix netflix/youtube
+  netflix session/file groups: 298
+  youtube session/file groups: 258
+  risk: NO
+5G_Traffic_Datasets:
+  raw label convention: parent directory Netflix/YouTube/YouTube_Live
+  netflix session/file groups: 1
+  youtube session/file groups including YouTube_Live: 6
+  risk: YES

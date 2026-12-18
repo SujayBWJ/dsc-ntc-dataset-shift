@@ -3,12 +3,47 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+import torch
 
-from train_and_eval import run_experiment
+from train_and_eval import _evaluate, run_experiment
 
 
 class RunExperimentTests(unittest.TestCase):
+    def test_evaluation_reports_balanced_accuracy_and_netflix_fraction(self) -> None:
+        class NetflixOnlyModel(torch.nn.Module):
+            def forward(self, features: torch.Tensor) -> torch.Tensor:
+                return torch.tensor([[2.0, 0.0]], device=features.device).repeat(
+                    len(features), 1
+                )
+
+        result = _evaluate(
+            NetflixOnlyModel(),
+            np.asarray([[0.0], [1.0]], dtype=np.float32),
+            np.asarray([0, 1], dtype=np.int64),
+            ["netflix", "youtube"],
+            torch.device("cpu"),
+        )
+
+        self.assertEqual(result["balanced_accuracy"], 0.5)
+        self.assertEqual(result["predicted_netflix_fraction"], 1.0)
+
+    def test_train_test_indices_are_disjoint_and_stratified(self) -> None:
+        labels = pd.Series(["A", "A", "A", "A", "B", "B", "B", "B"])
+        indices = range(len(labels))
+        from sklearn.model_selection import train_test_split
+        train_indices, test_indices = train_test_split(
+            list(indices),
+            test_size=0.25,
+            random_state=42,
+            stratify=labels,
+        )
+        self.assertFalse(set(train_indices).intersection(test_indices))
+        self.assertEqual(set(train_indices), set(range(8)) - set(test_indices))
+        self.assertTrue(set(labels.iloc[train_indices].unique()) == {"A", "B"})
+        self.assertTrue(set(labels.iloc[test_indices].unique()) == {"A", "B"})
+
     def test_trains_and_evaluates_on_explicitly_aligned_labels(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

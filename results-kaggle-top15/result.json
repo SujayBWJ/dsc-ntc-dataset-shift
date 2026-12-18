@@ -1,0 +1,47 @@
+{
+  "protocol": "paper-like Kaggle raw top-15: 15k/class, 90/10 test",
+  "test_accuracy": 0.6270222222222223,
+  "rows": 225000,
+  "features": 68,
+  "removed_constant_features": [
+    "Bwd.PSH.Flags",
+    "Fwd.URG.Flags",
+    "Bwd.URG.Flags",
+    "CWE.Flag.Count",
+    "Fwd.Avg.Bytes.Bulk",
+    "Fwd.Avg.Packets.Bulk",
+    "Fwd.Avg.Bulk.Rate",
+    "Bwd.Avg.Bytes.Bulk",
+    "Bwd.Avg.Packets.Bulk",
+    "Bwd.Avg.Bulk.Rate"
+  ],
+  "classes": [
+    "GOOGLE",
+    "HTTP",
+    "HTTP_PROXY",
+    "SSL",
+    "HTTP_CONNECT",
+    "YOUTUBE",
+    "AMAZON",
+    "MICROSOFT",
+    "GMAIL",
+    "WINDOWS_UPDATE",
+    "SKYPE",
+    "FACEBOOK",
+    "DROPBOX",
+    "YAHOO",
+    "TWITTER"
+  ],
+  "excluded_columns": [
+    "Destination.IP",
+    "Destination.Port",
+    "Flow.ID",
+    "L7Protocol",
+    "Label",
+    "ProtocolName",
+    "Source.IP",
+    "Source.Port",
+    "Timestamp"
+  ],
+  "warning": "Not exact paper reproduction: prepared CSV/notebook and 73-feature protocol are unavailable."
+}

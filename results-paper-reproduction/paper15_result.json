@@ -1,0 +1,23 @@
+{
+  "protocol": "paper-style 15-class Unicauca: 15k/class, 90/10 test, 90/10 train/validation",
+  "test_accuracy": 0.7596888888888889,
+  "features": 45,
+  "parameters": 30611,
+  "classes": [
+    "Google",
+    "DNS",
+    "TLS",
+    "Unknown",
+    "Microsoft",
+    "HTTP",
+    "Facebook",
+    "Amazon",
+    "GoogleServices",
+    "BitTorrent",
+    "YouTube",
+    "Messenger",
+    "HTTP_Proxy",
+    "Office365",
+    "NetBIOS"
+  ]
+}

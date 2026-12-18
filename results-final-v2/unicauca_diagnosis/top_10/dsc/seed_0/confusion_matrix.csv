@@ -1,0 +1,11 @@
+true_label,Amazon,BitTorrent,DNS,Facebook,Google,GoogleServices,HTTP,Microsoft,TLS,Unknown
+Amazon,10,0,0,1,1,12,1,1,2,11
+BitTorrent,0,2,9,1,0,11,2,14,2,4
+DNS,0,0,36,0,0,0,0,1,0,4
+Facebook,4,0,7,7,0,1,2,2,0,8
+Google,2,0,8,1,2,18,1,1,1,2
+GoogleServices,3,0,11,3,0,11,0,4,2,0
+HTTP,1,0,0,2,0,8,9,0,14,11
+Microsoft,3,0,25,0,0,8,0,2,10,0
+TLS,2,0,0,2,0,11,3,0,13,11
+Unknown,0,0,1,0,3,2,0,0,0,33

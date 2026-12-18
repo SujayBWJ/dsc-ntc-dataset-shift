@@ -1,0 +1,73 @@
+{
+  "minimum_packets_per_flow": 5,
+  "flow_definition": {
+    "Unicauca": "whole flow as provided",
+    "UTMobileNet2021": "10-second window x 5-tuple",
+    "5G-Traffic": "10-second window x source/destination/protocol (ports unavailable)"
+  },
+  "counts": {
+    "Unicauca": {
+      "youtube": 5000,
+      "netflix": 2068
+    },
+    "UTMobileNet2021": {
+      "youtube": 2347,
+      "netflix": 1654
+    },
+    "5G-Traffic": {
+      "youtube": 33836,
+      "netflix": 11944
+    },
+    "UTMobile packets_read": 877072,
+    "5G packets_read": 21040809,
+    "UTMobile files_per_class": {
+      "netflix": 59,
+      "youtube": 60
+    },
+    "5G files_per_class": {
+      "netflix": 1,
+      "youtube": 6
+    }
+  },
+  "excluded_files": [
+    "E:\\mini project\\Dataset\\UTMobileNet2021\\UTMobileNet2021\\Deterministic Automated Data\\netflix_browse-home_2019-03-17_09-27-47_5bd0c615.csv"
+  ],
+  "5g_protocol": "Protocol",
+  "5g_protocol_counts": {
+    "netflix": {
+      "TCP": 3942556,
+      "TLSv1.3": 348222
+    },
+    "youtube": {
+      "GQUIC": 4395234,
+      "TCP": 99294,
+      "DNS": 520,
+      "QUIC": 10691880,
+      "TLSv1.3": 9422,
+      "UDP": 1552972,
+      "DCP-AF": 163,
+      "DCP-PFT": 165,
+      "R-GOOSE": 303,
+      "THRIFT": 38,
+      "CLTP": 7,
+      "MPEG TS": 9,
+      "TLSv1": 23,
+      "ar_drone": 1
+    }
+  },
+  "5g_netflix_file_count": 1,
+  "sampled_utmobile_files": 120,
+  "earlier_packet_seed_instability_read_sampled_extracted_files": false,
+  "class_order_flips": [
+    "packet_length_mean",
+    "packet_length_std",
+    "inter_arrival_mean",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "5g_protocol_decision": "drop protocol: 5G has heterogeneous protocol labels; TCP/UDP cannot be mapped reliably across all values",
+  "decision": "Unicauca is not cross-comparable",
+  "plan": "Plan B",
+  "feature_sanity_v2": "E:\\mini project\\repo\\results-final\\phase1c\\feature_sanity_v2.csv",
+  "same_class_ks": "E:\\mini project\\repo\\results-final\\phase1c\\same_class_ks.csv"
+}

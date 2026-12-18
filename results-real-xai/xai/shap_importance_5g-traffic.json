@@ -1,0 +1,10 @@
+{
+  "dataset_name": "5G-Traffic",
+  "mean_absolute_shap_values": {
+    "inter_arrival_seconds": 0.025056255043305043,
+    "packet_length": 0.20836778586119165,
+    "protocol_TCP": 0.20326045677236562,
+    "protocol_UDP": 0.03128080133422044,
+    "protocol_Unknown": 0.13754927221513805
+  }
+}

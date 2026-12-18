@@ -1,0 +1,11 @@
+Dataset,Feature,Mean absolute SHAP,evaluation_samples,background_rows
+UTMobileNet2021,inter_arrival_seconds,0.009304025545682933,10,8
+UTMobileNet2021,packet_length,0.29328991511190405,10,8
+UTMobileNet2021,protocol_TCP,1.1600052505304337,10,8
+UTMobileNet2021,protocol_UDP,0.09038642628362867,10,8
+UTMobileNet2021,protocol_Unknown,1.055563323740098,10,8
+5G,inter_arrival_seconds,0.009169176222013804,10,8
+5G,packet_length,0.5404681401862707,10,8
+5G,protocol_TCP,1.0073862805404006,10,8
+5G,protocol_UDP,0.07571165583678521,10,8
+5G,protocol_Unknown,0.9110162034784489,10,8

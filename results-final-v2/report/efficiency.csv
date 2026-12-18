@@ -1,0 +1,7 @@
+Dataset/model,Parameters,FLOPs/sample,CPU ms/sample,Timing
+Unicauca / DSC-CNN,29581,1042944,3.852912300004391,"1 CPU thread, 100 warmup + 1,000 timed forwards"
+Unicauca / Standard-conv baseline,55597,3436416,2.2480426999973133,"1 CPU thread, 100 warmup + 1,000 timed forwards"
+UTMobileNet2021 / DSC-CNN,11650,109952,3.7062639999203384,"1 CPU thread, 5 warmup + 50 timed forwards"
+UTMobileNet2021 / Standard-conv baseline,37666,370112,1.8251700000837445,"1 CPU thread, 5 warmup + 50 timed forwards"
+5G / DSC-CNN,11650,109952,3.709596000262536,"1 CPU thread, 5 warmup + 50 timed forwards"
+5G / Standard-conv baseline,37666,370112,1.6427200002362952,"1 CPU thread, 5 warmup + 50 timed forwards"
