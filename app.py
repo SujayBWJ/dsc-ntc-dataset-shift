@@ -168,7 +168,34 @@ def main() -> None:
     .stApp { background:#f4f7fb !important; color:#172033 !important; }
     .block-container { max-width:1450px; padding-top:0.6rem; }
     [data-testid="stSidebar"] { background:#172033; }
-    [data-testid="stSidebar"] * { color:#ffffff !important; }
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color:#ffffff !important; }
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {
+        background:#ffffff !important;
+        color:#172033 !important;
+        border:2px solid #2878b5 !important;
+        border-radius:10px !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] * {
+        color:#172033 !important;
+        -webkit-text-fill-color:#172033 !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] svg {
+        fill:#172033 !important;
+        color:#172033 !important;
+    }
+    [data-baseweb="popover"] [role="option"] {
+        color:#172033 !important;
+        background:#ffffff !important;
+    }
+    [data-baseweb="popover"] [role="option"]:hover,
+    [data-baseweb="popover"] [aria-selected="true"] {
+        color:#ffffff !important;
+        background:#2878b5 !important;
+    }
     [data-testid="stMetric"] { background:#ffffff !important; border:1px solid #d8e0ec; border-radius:14px; padding:14px; }
     [data-testid="stMetricLabel"], [data-testid="stMetricValue"] { color:#172033 !important; }
     .page-title { color:#172033; font-size:1.8rem; font-weight:700; }
@@ -224,13 +251,45 @@ def main() -> None:
         st.markdown("### 1. Choose a dataset")
         dataset = st.selectbox("Dataset task", DATASETS)
         st.markdown("### 2. Choose a model")
-        model_choice = st.selectbox("Model", tuple(MODELS))
+        model_choice = st.selectbox(
+            "Model",
+            (*tuple(MODELS), "XGBoost"),
+            help="XGBoost is a classical gradient-boosted-tree model.",
+        )
         st.divider()
         st.markdown("**First visit?**")
         st.write("1. Read Overview.")
         st.write("2. Open Results.")
         st.write("3. Try a sample.")
         st.write("4. Use Explain for SHAP.")
+
+    if model_choice == "XGBoost":
+        st.markdown("## XGBoost comparison")
+        st.info(
+            "XGBoost is a classical gradient-boosted-tree model, not a neural-network "
+            "checkpoint. The table below is the saved cross-dataset XGBoost evaluation."
+        )
+        xgb_path = REPORT / "cross_dataset_xgb" / "evaluation.json"
+        if not xgb_path.is_file():
+            st.error("Missing XGBoost results. Run `python cross_dataset_xgb.py`.")
+            st.stop()
+        xgb = json.loads(xgb_path.read_text(encoding="utf-8"))
+        rows = []
+        for pair, pair_result in xgb["results"].items():
+            rows.append({
+                "Transfer pair": pair,
+                "Within accuracy": pair_result["within_summary"]["accuracy"]["mean"],
+                "Within accuracy std": pair_result["within_summary"]["accuracy"]["std"],
+                "Target accuracy": pair_result["target_summary"]["accuracy"]["mean"],
+                "Target accuracy std": pair_result["target_summary"]["accuracy"]["std"],
+                "Mean training seconds": pair_result["mean_training_seconds"],
+                "Mean inference seconds": pair_result["mean_inference_seconds"],
+            })
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.caption(
+            "Neural parameters/FLOPs are not directly comparable with XGBoost tree structure."
+        )
+        st.stop()
 
     try:
         bundle, model, sample_features, sample_labels = load_bundle(dataset, model_choice)
