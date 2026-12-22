@@ -1,691 +1,474 @@
-# Project Guide: DSC-NTC Dataset Shift
+# Project Guide
 
-This document explains the repository so that a teammate or another LLM can trace
-the project from raw datasets through training, evaluation, XGBoost comparison,
-saved artifacts, and the dashboard.
+## 1. Project summary
 
-## 1. Project in one paragraph
+This repository studies network traffic classification under dataset shift.
+The implemented work has three main areas:
 
-The project studies network traffic classification under dataset shift. It
-compares a depthwise-separable-convolution CNN (DSC-CNN) with a conventional
-CNN baseline and, in the packet-transfer experiments, XGBoost. The packet
-experiments use UTMobileNet2021 and 5G traffic and evaluate both within-dataset
-holdouts and bidirectional cross-dataset transfer. Unicauca is handled separately;
-its repository includes a large-class reconstruction and focused two-class
-experiments.
+1. A reconstructed **Unicauca** flow-classification task.
+2. A bidirectional packet-level transfer experiment between
+   **UTMobileNet2021** and **5G-Traffic**.
+3. A Streamlit dashboard that presents saved results, sample predictions,
+   confidence, calibration, and SHAP explanations.
 
-## 2. Repository layout
+The primary neural comparison is:
 
-| Path | Role |
+- **LightweightDSCCNN**: depthwise-separable 1-D convolution.
+- **BaselineCNN**: conventional 1-D convolution.
+
+A classical **XGBoost** classifier is included for packet-transfer
+comparison and a focused two-class Unicauca task. Neural parameter counts
+and FLOPs are not directly comparable to tree count or structure.
+
+## 2. Repository map
+
+| Path | Purpose |
 |---|---|
-| `app.py` | Streamlit dashboard |
-| `models/lightweight_dsc.py` | DSC-CNN implementation |
-| `models/baseline_cnn.py` | conventional CNN implementation |
-| `utils/preprocess.py` | dataset loading and feature transformation helpers |
-| `train_and_eval.py` | shared neural experiment/training/evaluation code |
-| `cross_dataset_runs.py` | five-seed DSC/baseline packet cross-dataset experiment |
-| `cross_dataset_xgb.py` | XGBoost packet cross-dataset experiment |
-| `unicauca_reproduction.py` | reconstructed Unicauca model experiment |
-| `unicauca_binary_improve.py` | focused binary XGBoost experiment |
-| `run_all.py` | bounded orchestration entry point |
-| `config.yaml` | dataset paths and global settings |
-| `experiment_config.json` | source/target packet experiment configuration |
-| `tests/` | unit tests |
-| `results-final-v2/` | saved evaluation JSON, checkpoints, reports, and explainability files |
+| `app.py` | Streamlit dashboard and saved-artifact loader |
+| `models/baseline_cnn.py` | Conventional 1-D CNN baseline |
+| `models/lightweight_dsc.py` | Depthwise-separable 1-D DSC-CNN |
+| `utils/preprocess.py` | Dataset discovery, label mapping, feature selection, and transformers |
+| `train_and_eval.py` | Shared label encoding, neural training, metrics, and efficiency helpers |
+| `cross_dataset_runs.py` | Five-seed neural UTMobileNet2021/5G bidirectional experiment |
+| `cross_dataset_xgb.py` | Five-seed XGBoost UTMobileNet2021/5G comparison |
+| `unicauca_reproduction.py` | Group-aware reconstructed many-class Unicauca neural experiment |
+| `unicauca_binary_improve.py` | Balanced Netflix versus YouTube Unicauca XGBoost task |
+| `run_all.py` | Bounded quick reproduction pipeline |
+| `generate_final_reports.py` | Generates final neural/cross-dataset report tables |
+| `diagnose_unicauca.py` | Audits and diagnoses the reconstructed Unicauca task |
+| `explainability_v2.py` | Generates SHAP and consistency artifacts |
+| `write_v2_summary.py` | Writes the final result summary |
+| `config.yaml` | Dataset locations and global experiment settings |
+| `experiment_config.json` | Source/target packet-transfer specification |
+| `tests/` | Unit and artifact tests |
+| `PROJECT_REPORT.md` | Detailed project report |
+| `PROJECT_GUIDE.md` | This operating and code guide |
+| `README.md` | Short setup and launch instructions |
+| `results-final-v2/` | Current saved final report, checkpoints, transforms, and charts |
+| `results-unicauca-binary/` | Saved binary Unicauca XGBoost artifacts |
 
-Datasets and research PDFs are intentionally not assumed to be in this repository.
-The project README and `config.yaml` explain machine-specific dataset paths.
+## 3. Required data
 
-## 3. Data and task boundaries
+The datasets are not committed to this repository. Configure paths in
+`config.yaml` before running experiments.
 
-### 3.1 UTMobileNet2021 and 5G
+### 3.1 Unicauca
 
-The packet-level task is primarily binary.
+The default location is:
 
-UTMobileNet2021 labels are inferred from CSV filename prefixes. 5G labels are
-inferred from parent directories. One 5G live label is mapped to the corresponding
-selected label.
+```text
+E:\mini project\Dataset\Unicauca dataset
+E:\mini project\Dataset\Unicauca dataset\Unicauca-dataset-April-June-2019-Network-flows.csv
+```
 
-The packet loader derives or selects canonical features and caps rows per class.
-Shared source/target features are identified so the source transformer can be
-applied to the target dataset.
+The input must contain `web_service` and `flow_key`. Flow keys are excluded
+from model features and used for group-aware splitting. Identifiers and
+timestamp-like columns are also excluded.
 
-### 3.2 Unicauca
+### 3.2 UTMobileNet2021
 
-There are multiple distinct Unicauca tasks in the repository:
+The default location is:
 
-1. A reconstructed many-class task.
-2. A focused binary task.
-3. Paper-style reproduction attempts in other scripts.
+```text
+E:\mini project\Dataset\UTMobileNet2021\UTMobileNet2021
+```
 
-These must not be described as equivalent.
+The loader recursively finds CSV/TSV/ZIP inputs and recognizes labels from
+lowercase filename prefixes such as `netflix_` and `youtube_`.
 
-## 4. Dataset loading and preprocessing
+### 3.3 5G-Traffic
 
-`utils/preprocess.py` contains the reusable loader and feature transformer.
+The default location is:
 
-Important responsibilities:
+```text
+E:\mini project\Dataset\5G_Traffic_Datasets
+```
 
-- locate CSV/TSV or ZIP inputs;
-- detect delimiters;
-- infer labels from a label column, parent directory, or filename;
-- apply label maps;
-- cap rows per class;
-- derive canonical packet features;
-- identify common numeric/categorical features across datasets;
-- create source-fitted transformations.
+The loader recognizes labels from parent directories:
 
-`create_feature_transformer()` uses a `ColumnTransformer`:
+| Capture label | Project label |
+|---|---|
+| `Netflix` | `netflix` |
+| `YouTube` | `youtube` |
+| `YouTube_Live` | `youtube` |
 
-- numeric columns: median imputation and `StandardScaler`;
-- categorical columns: constant imputation and one-hot encoding;
-- unknown target categories can be handled safely.
+The final five-seed packet experiments cap each class at 2,000 source/target
+rows. Some record-location diagnostics indicate that the 5G Netflix scope
+may come from a limited capture source, so this is a dataset-shift limitation
+and should not be treated as broad real-world proof.
 
-The source-side transformer is fitted on source training data and is then applied
-to source test data and target data. This prevents target data and target test
-labels from influencing the fitted source preprocessing.
+## 4. Environment setup
 
-For a new dataset run, inspect `utils/preprocess.py` and `config.yaml` rather
-than assuming every CSV schema is identical.
+Use the project virtual environment or create a new isolated environment.
 
-## 5. Neural models
+```powershell
+cd "E:\mini project\repo"
+& "E:\mini project\.venv314\Scripts\python.exe" -m pip install -r requirements.txt
+```
 
-### 5.1 DSC-CNN
+The dependency list includes PyTorch, NumPy, pandas, scikit-learn, XGBoost,
+SHAP, LIME, Matplotlib, seaborn, Streamlit, joblib, and PyYAML.
 
-`models/lightweight_dsc.py` implements a 1-D depthwise-separable CNN.
+When moving to another machine, update all absolute dataset paths in
+`config.yaml`. Python package versions can affect XGBoost/SHAP behavior;
+record the working environment before submitting or publishing results.
 
+## 5. Running the dashboard
+
+Start Streamlit from the repository root:
+
+```powershell
+cd "E:\mini project\repo"
+& "E:\mini project\.venv314\Scripts\python.exe" -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+```
+
+Open `http://localhost:8501`.
+
+The dashboard loads artifacts from `results-final-v2/report` by default.
+Set `PROJECT_RESULTS_ROOT` to use a different results directory:
+
+```powershell
+$env:PROJECT_RESULTS_ROOT = "E:\other-results"
+& "E:\mini project\.venv314\Scripts\python.exe" -m streamlit run app.py
+```
+
+Dashboard controls:
+
+- **Dataset task**: Unicauca, UTMobileNet2021, or 5G.
+- **Model**: DSC-CNN, Baseline, or XGBoost.
+- **Overview**: concise purpose and setup.
+- **Results**: accuracy, confidence, calibration, and saved aggregate metrics.
+- **Try a sample**: navigate saved test rows for neural and XGBoost models.
+- **Explain prediction**: SHAP for saved neural/XGBoost examples.
+- **Research findings**: within-dataset and target-transfer comparisons.
+- **Glossary**: beginner-friendly traffic and experiment definitions.
+
+The dashboard assumes that the saved artifacts already exist. Missing
+checkpoints or evaluation files produce an explicit Streamlit error rather
+than fabricated metrics.
+
+### 5.1 How to explain the dashboard to a non-specialist
+
+The project classifies network traffic. A new traffic record does not normally
+arrive with a label such as `DHCP` or `DNS`; the label is known for training and
+evaluation examples, while the model must predict the label for an unseen row.
+The loader extracts numerical/categorical traffic features (for example packet,
+protocol, timing, and flow information), applies the saved source-fitted
+transformer, and passes the resulting vector to the selected model.
+
+For a neural model, the learned **parameters** are its trainable weights and
+biases. Each layer combines input values with these parameters, detects useful
+patterns, and passes the result to the next layer. The final layer produces a
+score/probability for each class; the class with the highest score is the
+prediction. Parameters are not the same as input features, examples, classes,
+or predictions.
+
+**FLOPs/sample** estimates how many floating-point mathematical operations are
+needed for one neural prediction. It is a computational-cost indicator, not a
+prediction-quality score and not the parameter count. Lower FLOPs generally
+means less computation, although actual time also depends on the hardware and
+implementation. XGBoost is a tree model, so its tree structure should not be
+compared directly with neural parameter or FLOP counts.
+
+For the current saved artifacts, efficiency is architecture- and task-specific:
+
+| Task/model | Trainable parameters | Approximate FLOPs/sample |
+|---|---:|---:|
+| Packet DSC-CNN | 11,650 | 109,952 |
+| Packet Baseline CNN | 37,666 | 370,112 |
+| Unicauca DSC-CNN | 29,581 | 1,042,944 |
+| Unicauca Baseline CNN | 55,597 | 3,436,416 |
+
+The dashboard's `Parameters` card is the total number of trainable weights and
+biases for the selected neural checkpoint. The `FLOPs/sample` card is the
+estimated forward-pass work for one sample. These values can change when the
+dataset, feature dimension, or model architecture changes.
+
+## 6. Running experiments
+
+Run the complete bounded pipeline:
+
+```powershell
+cd "E:\mini project\repo"
+& "E:\mini project\.venv314\Scripts\python.exe" run_all.py --quick
+```
+
+`run_all.py --quick` performs:
+
+1. A 200-row-per-class Unicauca reconstruction for 12 epochs.
+2. Five-seed bidirectional DSC/baseline packet evaluation.
+3. Five-seed bidirectional XGBoost packet evaluation.
+4. Final report generation.
+5. Unicauca diagnosis.
+6. Explainability report generation.
+7. Final summary generation.
+8. Unit test discovery.
+9. Python compile validation.
+
+Set `PROJECT_RESULTS_ROOT` before `run_all.py` to redirect all child scripts:
+
+```powershell
+$env:PROJECT_RESULTS_ROOT = "E:\mini project\repo\results-custom"
+& "E:\mini project\.venv314\Scripts\python.exe" run_all.py --quick
+```
+
+Individual scripts can also be run directly:
+
+```powershell
+& "E:\mini project\.venv314\Scripts\python.exe" unicauca_reproduction.py --per-class-cap 200 --epochs 12
+& "E:\mini project\.venv314\Scripts\python.exe" cross_dataset_runs.py
+& "E:\mini project\.venv314\Scripts\python.exe" cross_dataset_xgb.py
+& "E:\mini project\.venv314\Scripts\python.exe" unicauca_binary_improve.py
+& "E:\mini project\.venv314\Scripts\python.exe" generate_final_reports.py
+& "E:\mini project\.venv314\Scripts\python.exe" diagnose_unicauca.py
+& "E:\mini project\.venv314\Scripts\python.exe" explainability_v2.py
+& "E:\mini project\.venv314\Scripts\python.exe" write_v2_summary.py
+```
+
+Run tests:
+
+```powershell
+& "E:\mini project\.venv314\Scripts\python.exe" -m unittest discover -s tests -v
+```
+
+## 7. Preprocessing and leak prevention
+
+`utils/preprocess.py` provides:
+
+- CSV, TSV, and ZIP discovery;
+- delimiter detection;
+- label inference from filename, parent directory, or label column;
+- label-map application;
+- row caps;
+- canonical/common feature selection;
+- numeric/categorical type handling;
+- source-fitted transformation.
+
+Numeric features use median imputation followed by standardization. Categorical
+features use constant imputation and one-hot encoding with unknown-category
+handling. The transformer is fitted on source training data and later applied
+to source holdout and target data. Target data does not participate in fitting
+the preprocessing pipeline.
+
+Unicauca uses `flow_key` as a group to reduce leakage across train, validation,
+and test splits. IDs, addresses, ports, flow start/end fields, web-service
+labels, categories, and other explicitly excluded fields are not model inputs.
+
+## 8. Neural architecture
+
+### 8.1 DSC-CNN
+
+`models/lightweight_dsc.py` implements a 1-D depthwise-separable classifier.
 Depthwise separable convolution separates:
 
-1. a depthwise convolution, which applies convolution within channels; and
-2. a pointwise 1x1 convolution, which combines channels.
+1. a depthwise channel filter; and
+2. a pointwise `1 x 1` channel combination.
 
-This usually reduces parameters and operations compared with ordinary full
-convolutions. The implementation is 1-D because tabular traffic features are
-represented as an input sequence/channel rather than as an image.
+This normally reduces parameters and operations compared with ordinary full
+convolution. The implementation also uses pooling, normalization, activations,
+dropout, and a final projection.
 
-The exact architecture includes:
+### 8.2 Baseline CNN
 
-- 1-D DSC blocks;
-- Inception-style branches;
-- GroupNorm;
-- ReLU activations;
-- adaptive pooling;
-- dropout;
-- final classification projection.
+`models/baseline_cnn.py` is the conventional convolution comparison. It uses
+ordinary convolution stages rather than depthwise followed by pointwise
+convolution. The baseline and DSC checkpoints are saved at the same seed
+locations and evaluated with the same source split and preprocessing rules.
 
-### 5.2 Standard CNN baseline
+### 8.3 Training
 
-`models/baseline_cnn.py` implements conventional 1-D convolution stages intended
-to provide a standard CNN comparison. It is not simply a renamed DSC model:
-it uses ordinary convolutions rather than depthwise followed by pointwise
-convolutions.
-
-The project attempts to keep stages comparable, but parameter counts and FLOPs
-must still be interpreted according to the implementations actually in the
-repository.
-
-### 5.3 MLP
-
-An MLP is a fully connected neural network. It was considered as an alternative
-third model, but XGBoost was selected for the implemented third-model
-comparison. If asked why XGBoost was used: the project features are tabular,
-XGBoost is a meaningfully different classical ensemble approach, and neural
-parameters/FLOPs are not directly comparable to tree structure.
-
-## 6. Neural training
-
-Shared neural training in `train_and_eval.py` uses:
+`train_and_eval.py` uses:
 
 - PyTorch `TensorDataset` and `DataLoader`;
-- shuffled training batches;
+- shuffled batches;
 - Adam;
-- cross-entropy loss;
-- class weights to account for class imbalance;
-- a fixed or supplied random seed;
-- CPU or configured device.
+- weighted cross-entropy;
+- fixed seeds;
+- CPU execution;
+- 10 epochs and batch size 128 in the packet experiment;
+- configurable Unicauca epochs and early stopping.
 
-The training loop:
+Packet experiments use 5 seeds: `0, 1, 2, 3, 4`.
 
-1. convert features/labels to tensors;
-2. zero gradients;
-3. forward pass;
-4. calculate cross entropy;
-5. backpropagate;
-6. update parameters;
-7. repeat for the configured epochs.
+## 9. Packet cross-dataset tasks
 
-The packet runner `_train_model()` in `train_and_eval.py` should be inspected
-for exact learning rate, batch size, epochs, and device behavior.
+The bidirectional experiment is:
 
-## 7. Packet cross-dataset experiment
+| Source | Target |
+|---|---|
+| UTMobileNet2021 | 5G-Traffic |
+| 5G-Traffic | UTMobileNet2021 |
 
-`cross_dataset_runs.py` evaluates DSC-CNN and the baseline bidirectionally:
+For each direction and seed:
 
-- UTMobileNet2021 → 5G-Traffic;
-- 5G-Traffic → UTMobileNet2021.
+1. select `netflix` and `youtube`;
+2. split the source with 20% test/80% train stratified split;
+3. fit preprocessing on source training rows;
+4. transform source holdout and the target;
+5. train one DSC-CNN or BaselineCNN;
+6. evaluate source holdout and unchanged target data;
+7. save model, transformer, features, labels, and efficiency metrics.
 
-For each seed:
+Within-dataset means source holdout performance. Target accuracy means
+training on the source and testing on the complete/evaluated target scope.
+These values must not be reported as one combined accuracy.
 
-1. select the two applications in scope;
-2. split the source dataset into train/test;
-3. fit source preprocessing on source training data;
-4. transform source test and target data;
-5. train on source train data;
-6. evaluate on source holdout;
-7. evaluate unchanged on target data;
-8. save model/checkpoint and sample arrays.
+## 10. XGBoost tasks
 
-Five seeds are used for the packet result. Summary JSON contains:
-
-- per-seed rows;
-- mean;
-- standard deviation;
-- minimum;
-- maximum;
-- efficiency values.
-
-## 8. XGBoost experiment
-
-`cross_dataset_xgb.py` is the third-model packet experiment.
-
-For every seed it:
-
-1. performs a source train/test split;
-2. fits source preprocessing;
-3. creates an `XGBClassifier`;
-4. trains on source train data;
-5. predicts source test rows;
-6. predicts target rows;
-7. calculates accuracy, balanced accuracy, macro F1, and selected-class fraction;
-8. saves seed model, transformer, feature names, and test samples.
-
-The XGBoost configuration is documented in the script:
+`cross_dataset_xgb.py` applies XGBoost to the same packet datasets and
+bidirectional tasks using five seeds. The implementation uses:
 
 - binary logistic objective;
 - 300 estimators;
 - maximum depth 6;
 - learning rate 0.08;
-- subsampling and column subsampling;
+- 0.9 row/column subsampling;
+- minimum child weight 2;
+- lambda regularization;
 - histogram tree method;
-- fixed seed.
+- per-seed random state.
 
-XGBoost timing is reported as training/inference seconds. Neural
-parameters/FLOPs are not directly comparable to tree count/structure.
+`unicauca_binary_improve.py` is a separate focused Unicauca experiment:
 
-## 9. Accuracy and other metrics
+- labels normalized to Netflix/YouTube;
+- classes balanced to the smaller class count;
+- `flow_key` group split;
+- XGBoost;
+- 500 estimators;
+- maximum depth 8;
+- learning rate 0.05.
 
-The neural `_evaluate()` function in `train_and_eval.py` is a good code location
-for metric questions.
+It is a focused binary task, not evidence for the reconstructed many-class
+Unicauca task or exact reproduction of an external paper.
 
-Accuracy is:
+## 11. Metrics
 
-\[
-\text{Accuracy} = \frac{\text{correct predictions}}{\text{total predictions}}
-\]
+Accuracy is the fraction of correct predictions.
 
-In code, scikit-learn's `accuracy_score(labels, predictions)` implements this.
+Balanced accuracy averages recall over classes. Macro F1 calculates precision,
+recall, and F1 per class and averages the class values equally.
 
-Balanced accuracy is scikit-learn's per-class recall average, including class
-balance. Macro precision/recall/F1 are computed with
-`precision_recall_fscore_support(..., average="macro", zero_division=0)`.
+The predicted-Netflix fraction is the fraction of predictions assigned to
+class `0`/`netflix`. In a binary class-collapse failure, 0.0 or 1.0 can reveal
+that the model predicts nearly only one class even if accuracy appears 50%.
 
-The confusion matrix shows:
+For neural predictions:
 
-- rows: true classes;
-- columns: predicted classes;
-- diagonal: correct predictions;
-- off-diagonal: mistakes.
+- softmax converts logits into class probabilities;
+- confidence is the largest class probability;
+- ECE bins predictions by confidence and compares average confidence with
+  observed accuracy inside each bin;
+- lower ECE indicates better calibration but does not prove calibration outside
+  the tested distribution.
 
-The selected-class fraction is simply the fraction of predictions assigned to
-the selected reference class when that class exists.
+## 12. Saved artifacts
 
-Accuracy should not be used alone for every claim:
+### Neural packet results
 
-- with severe imbalance, majority prediction can look plausible;
-- macro metrics treat rare classes more equally;
-- target/cross-dataset accuracy should not be conflated with within-dataset
-  holdout accuracy;
-- capture/domain leakage can inflate or deflate results.
-
-## 10. Confidence and calibration
-
-For neural predictions, `predict_probabilities()` applies softmax to logits and
-`predict()` takes the highest probability.
-
-Mean confidence is the average maximum softmax probability.
-
-ECE (Expected Calibration Error) is calculated by:
-
-1. grouping predictions into confidence bins;
-2. calculating mean confidence in each bin;
-3. calculating observed correctness in each bin;
-4. weighting the absolute gap by bin fraction.
-
-Lower ECE generally means confidence is better aligned with correctness.
-Confidence minus accuracy is a simpler aggregate gap and can be positive or
-negative.
-
-Softmax confidence is not automatically reliable probability. Temperature
-scaling/calibration should be evaluated on a separate calibration set. The
-dashboard does not claim guaranteed future calibration.
-
-For XGBoost, `predict_proba()` supplies class probabilities; the saved
-Unicauca binary result includes mean confidence, sample accuracy, confidence
-minus accuracy, and ECE.
-
-## 11. Unicauca experiments
-
-### 11.1 Reconstructed neural run
-
-`unicauca_reproduction.py` reads the local Unicauca CSV in chunks, samples rows,
-removes identifier/time/target-adjacent columns, transforms features, creates
-group-aware partitions, and trains DSC/baseline.
-
-Group splitting uses `flow_key` to reduce flow leakage between partitions.
-
-If asked about a poor saved 141-class result, explain that it is a
-reconstructed task and not the paper's exact prepared 15-class experiment.
-
-### 11.2 Focused binary XGBoost
-
-`unicauca_binary_improve.py`:
-
-1. reads the local Unicauca CSV;
-2. filters the selected labels;
-3. balances the two classes;
-4. transforms features;
-5. uses `GroupShuffleSplit` by `flow_key`;
-6. trains XGBoost;
-7. exports model, transformer, test samples, feature names, and metrics.
-
-The saved focused binary test result is around 97.45% in the repository artifacts.
-This is a focused binary task. It must not be presented as exact paper
-reproduction or as 141-class Unicauca accuracy.
-
-## 12. SHAP explainability
-
-The dashboard's SHAP tab uses:
-
-- neural/DSC saved checkpoints and `KernelExplainer` for the neural sample view;
-- XGBoost saved checkpoints and `TreeExplainer` for XGBoost;
-- a selected saved test row;
-- feature names associated with the saved transformed data.
-
-SHAP values estimate how each input feature changes the model output for the
-selected prediction relative to a baseline.
-
-SHAP should be described as an explanation aid:
-
-- it is sensitive to correlated features;
-- it does not prove causation;
-- a high absolute SHAP value means high influence for that prediction/output,
-  not necessarily real-world importance.
-
-## 13. Dashboard
-
-`app.py` uses Streamlit.
-
-Tabs:
-
-- **Overview:** task/model summary and beginner navigation.
-- **Results:** saved metrics and confidence/calibration cards.
-- **Try a sample:** selected test row, prediction, true label, confidence,
-  and correct/incorrect status.
-- **Explain prediction:** SHAP for neural or XGBoost saved samples.
-- **Research findings:** within-dataset and cross-dataset comparisons,
-  including XGBoost.
-- **Glossary:** plain-English terms.
-
-### 13.1 Overview tab
-
-**Purpose:** orient the user before they interpret individual metrics.
-
-The Overview tab:
-
-1. shows the dashboard title and startup instructions;
-2. summarizes the currently selected dataset and model;
-3. provides a three-step route for using the dashboard;
-4. for Unicauca, shows the focused task summary/accuracy;
-5. for neural packet datasets, can show within-dataset accuracy, parameter count,
-   and FLOPs/sample.
-
-The user should read this tab first because the repository contains several
-different tasks. The 97% Unicauca number is not the same task as a 141-class
-Unicauca reconstruction or an exact paper reproduction.
-
-Code locations: the `with overview:` block in `app.py`, plus `load_bundle()`
-and `load_real_metrics()`.
-
-### 13.2 Results tab
-
-**Purpose:** show aggregate performance and confidence/calibration for the
-selected model/task.
-
-For neural DSC-CNN/Baseline selections, the tab can display:
-
-- saved within-dataset or task metrics;
-- mean confidence;
-- sample accuracy;
-- confidence minus accuracy;
-- ECE.
-
-For Unicauca XGBoost, the tab loads `results-unicauca-binary/result.json`
-and presents the focused binary-task accuracy and saved calibration values.
-
-For packet XGBoost, the tab loads
-`results-final-v2/report/cross_dataset_xgb/evaluation.json` and builds a table
-of within-dataset and target/cross-dataset accuracy, seed standard deviation,
-training time, and inference time.
-
-What to interpret:
-
-- accuracy: fraction of test examples predicted correctly;
-- mean confidence: average maximum model probability;
-- sample accuracy: correctness on the loaded sample set;
-- confidence minus accuracy: aggregate confidence/calibration gap;
-- ECE: confidence bin error, generally lower is better.
-
-This tab should not be read as if every metric applies to every task. In
-particular, within-dataset and cross-dataset accuracy answer different questions.
-
-Code locations: `with results:` in `app.py`; `load_real_metrics()`;
-`confidence_summary()`; `_evaluate()` in `train_and_eval.py`; XGBoost
-`_metrics()` and summaries in `cross_dataset_xgb.py`.
-
-### 13.3 Try a sample tab
-
-**Purpose:** inspect one saved test example instead of only looking at aggregate
-metrics.
-
-Controls:
-
-- Previous/Next or an example-number control;
-- a row index derived from the selected control;
-- saved prediction;
-- true label;
-- model confidence;
-- correct/incorrect status.
-
-For neural models, `app.py` loads saved test features/labels and runs the
-checkpoint model in inference mode. For XGBoost, it loads the seed-0
-`model.joblib`, `sample_data.npz`, and feature names, calls `predict_proba()`,
-and derives the selected row.
-
-What to interpret:
-
-- “Predicted class” is the model's answer;
-- “True label” is the known answer for that saved row;
-- “Confidence” is the model's probability for the selected/predicted answer;
-- “Correct/Incorrect” compares prediction and true label.
-
-Changing the example number should change the selected row. It should not change
-the aggregate 97% or other overall task metric.
-
-Code locations: `load_bundle()`, `load_xgb_bundle()`, `predict()`,
-`predict_probabilities()`, and `with sample:` in `app.py`.
-
-### 13.4 Explain prediction tab
-
-**Purpose:** show which features or feature directions contributed to one
-prediction.
-
-Controls:
-
-- selected example number;
-- SHAP/TreeSHAP calculation for the chosen row;
-- a bar or force-style explanation, depending on implementation.
-
-For neural saved checkpoints, the app uses SHAP/KernelExplainer-like logic in
-`explain_sample()` and evaluates the selected probability/output.
-
-For XGBoost, the app uses `shap.TreeExplainer(model)` on saved transformed test
-features. For binary XGBoost, SHAP values are interpreted for the selected
-predicted/output class.
-
-What to interpret:
-
-- positive values generally push the selected output in a positive direction;
-- negative values generally push it in the opposite direction;
-- absolute magnitude indicates influence for the selected row/output;
-- SHAP does not prove causation;
-- correlated features can share or distort explanations.
-
-The tab does not prove that a feature is the real-world cause of traffic
-behavior.
-
-Code locations: `explain_sample()` and `with explain:` in `app.py`, and the
-SHAP export/usage in `explainability_v2.py` and XGBoost artifact loading.
-
-### 13.5 Research findings tab
-
-**Purpose:** compare experimental scopes and place model results in the project
-story.
-
-The tab combines or displays:
-
-- neural within-dataset summaries;
-- neural target/cross-dataset summaries;
-- XGBoost within-dataset summaries;
-- XGBoost target/cross-dataset summaries;
-- Unicauca focused XGBoost where included;
-- training/inference time for XGBoost.
-
-Users should distinguish:
-
-- within-dataset/source holdout;
-- target/cross-dataset;
-- bidirectional transfer pairs;
-- Unicauca tasks;
-- classical XGBoost versus neural DSC/baseline.
-
-The tab also should surface dataset limitations, especially 5G capture
-confounding if applicable.
-
-Code locations: `with findings:` in `app.py`,
-`results-final-v2/report/cross_dataset/evaluation.json`,
-`results-final-v2/report/cross_dataset_xgb/evaluation.json`, and
-`results-unicauca-binary/result.json`.
-
-### 13.6 Glossary tab
-
-**Purpose:** explain technical and network terms for a user who is not familiar
-with the project.
-
-The glossary should define, for example:
-
-- accuracy;
-- confidence;
-- ECE;
-- balanced accuracy;
-- macro F1;
-- within-dataset;
-- cross-dataset;
-- dataset shift;
-- SHAP;
-- parameters;
-- FLOPs;
-- packet and flow;
-- DHCP, DNS, HTTP/HTTPS, TLS/SSL, NetBIOS, and TCP flags.
-
-Users should open each term and read the short definition and, where provided,
-the practical example or interpretation.
-
-Code location: `with glossary:` in `app.py`.
-
-### 13.7 Tab/session caveats
-
-If a tab appears to “not change”:
-
-- verify the sidebar dataset/model selection;
-- verify the example-number control and rerun state;
-- distinguish “saved aggregate 97%” from “one-row prediction”;
-- check that the running Streamlit process is serving the updated repository;
-- hard-refresh after code updates;
-- for XGBoost SHAP/sample, verify model and `.npz`/JSON artifacts exist.
-
-XGBoost is added to the model selector. For Unicauca XGBoost, the app loads
-the focused binary model and samples. For packet XGBoost, the app loads
-the seed-0 saved model/sample for the selected transfer pair.
-
-The dashboard's code should be distinguished from the saved experiment:
-
-- the app loads result JSON/checkpoints;
-- it does not rerun training merely because a page is opened;
-- if an artifact is missing, the app shows an error/stops instead of inventing
-  a metric.
-
-## 14. Run pipeline
-
-Typical quick run:
-
-```powershell
-pip install -r requirements.txt
-python run_all.py --quick
-python -m streamlit run app.py
+```text
+results-final-v2/report/cross_dataset/evaluation.json
+results-final-v2/report/cross_dataset/<pair>/<model>/seed_<n>/model.pt
+results-final-v2/report/cross_dataset/<pair>/<model>/seed_<n>/transformer.joblib
+results-final-v2/report/cross_dataset/<pair>/<model>/seed_<n>/sample_data.npz
 ```
 
-`run_all.py --quick`:
+### XGBoost packet results
 
-1. runs bounded Unicauca reproduction;
-2. runs neural cross-dataset experiments;
-3. runs XGBoost cross-dataset experiments;
-4. generates reports;
-5. runs diagnosis/explainability/report writers;
-6. runs unit tests and compile-all.
+```text
+results-final-v2/report/cross_dataset_xgb/evaluation.json
+results-final-v2/report/cross_dataset_xgb/<pair>/xgboost/seed_<n>/model.joblib
+results-final-v2/report/cross_dataset_xgb/<pair>/xgboost/seed_<n>/transformer.joblib
+results-final-v2/report/cross_dataset_xgb/<pair>/xgboost/seed_<n>/sample_data.npz
+```
 
-Run scripts directly for targeted debugging.
+### Unicauca neural results
 
-## 15. Saved artifacts
+```text
+results-final-v2/report/unicauca/evaluation.json
+results-final-v2/report/unicauca/<model>/seed_<n>/model.pt
+```
 
-`PROJECT_RESULTS_ROOT` can redirect result outputs.
-The default is `results-final-v2/`.
+### Focused Unicauca XGBoost
 
-Common locations:
+```text
+results-unicauca-binary/result.json
+results-unicauca-binary/model.joblib
+results-unicauca-binary/transformer.joblib
+results-unicauca-binary/sample_data.npz
+results-unicauca-binary/feature_names.json
+```
 
-- `results-final-v2/report/cross_dataset/evaluation.json`;
-- `results-final-v2/report/cross_dataset_xgb/evaluation.json`;
-- `results-final-v2/report/unicauca/evaluation.json`;
-- `results-unicauca-binary/`.
+Saved checkpoints may be loaded with `torch.load(..., weights_only=False)` and
+joblib for XGBoost. Use the matching feature transformer before generating
+predictions on a new row.
 
-Checkpoints include:
+## 13. Explainability
 
-- PyTorch `model.pt`;
-- scikit-learn/joblib transformer;
-- XGBoost `model.joblib`;
-- sample `.npz`;
-- feature-name JSON.
+SHAP is available in the dashboard for saved test rows:
 
-An artifact should be considered missing if:
+- neural explanations use a kernel SHAP wrapper around the selected output
+  probability;
+- XGBoost explanations use `TreeExplainer`;
+- bars show the estimated feature contribution for the selected saved row.
 
-- result JSON is absent;
-- checkpoint is absent;
-- sample data is absent;
-- feature names are absent;
-- a test expects the wrong dataset pair.
+SHAP is explanatory, not causal. Positive values generally push the selected
+class output upward; negative values push it downward. It does not prove that
+the learned shortcut is correct or benign.
 
-## 16. Known limitations and responsible statements
+## 14. Scope and limitations
 
-Do not claim exact paper reproduction unless:
+Do not report the following claims as universally validated:
 
-- exact dataset/export;
-- exact prepared features;
-- exact class list;
-- exact preprocessing;
-- exact split and seeds;
-- exact code/hyperparameters;
-- independent or untouched test protocol
+- a single universal accuracy across every dataset;
+- exact reproduction of an external paper if the exact prepared notebook or
+  dataset pipeline is unavailable;
+- real-world generalization from one or two local datasets;
+- calibrated confidence after dataset shift;
+- XGBoost and neural performance as directly comparable architecture costs.
 
-are all available and verified.
+Important cautions:
 
-The repository has known task boundaries:
+- source and target distributions can differ strongly;
+- some 5G files and capture identities are concentrated;
+- Unicauca flow splitting must remain group-aware;
+- labels from external sources may use different conventions;
+- high Unicauca accuracy does not imply packet-transfer accuracy;
+- a 50% cross-dataset accuracy can result from class collapse.
 
-- focused Unicauca binary task is not 141-class Unicauca;
-- within-dataset accuracy is not cross-dataset target accuracy;
-- one 5G selected application is described as capture-confounded in repository analyses;
-- cross-dataset reverse-transfer values may indicate severe shift/bias;
-- saved hardcoded or synthetic metrics in older artifacts should not be trusted
-  over honest reruns.
+## 15. Troubleshooting
 
-Example safe phrasing:
+### Dashboard reports missing artifacts
 
-> “We evaluated a focused Unicauca binary task and obtained
-> 97.45% test accuracy in that protocol. This is not an exact reproduction of
-> the paper or a 141-class Unicauca result.”
+Run `run_all.py --quick`, or run the specific scripts that create the missing
+file. Confirm `PROJECT_RESULTS_ROOT` has not redirected the app to a different
+directory.
 
-## 17. Typical instructor questions
+### Streamlit port is already in use
 
-### “How do you calculate accuracy?”
+Choose another port:
 
-Open `train_and_eval.py`, `_evaluate()`, and see
-`accuracy_score(labels, predictions)`. Accuracy is correct predictions divided
-by total predictions.
+```powershell
+& "E:\mini project\.venv314\Scripts\python.exe" -m streamlit run app.py --server.port 8502
+```
 
-### “How do you calculate macro F1?”
+### Dataset path not found
 
-Open `_evaluate()` and `precision_recall_fscore_support(...,
-average="macro")`, or inspect per-class precision/recall/F1 and average.
+Check `config.yaml`, drive letters, extracted folder names, and ZIP fallbacks.
+The loaders also require the label-bearing filename or directory conventions
+described in Section 3.
 
-### “How does XGBoost differ?”
+### Port or process verification
 
-XGBoost is a classical gradient-boosted decision-tree ensemble. DSC/baseline
-are neural networks. It is evaluated on the same packet labels/features/splits
-where implemented, but parameter/FLOP metrics are not directly comparable.
+Check whether the app responds:
 
-### “How does 5G→UTMobileNet differ from UTMobileNet→5G?”
+```powershell
+Invoke-WebRequest -Uri "http://localhost:8501" -UseBasicParsing
+```
 
-Source and target datasets, preprocessing fit, feature domains, and captures
-change. The result must be reported as directional; one direction is not
-automatically symmetric.
+### Import/package error
 
-### “How does the dashboard know a result?”
+Activate or explicitly call the project environment:
 
-It loads JSON and saved checkpoints in `app.py`. It does not generally rerun
-training when the page loads.
-
-### “What is confidence?”
-
-For neural models, confidence is typically the maximum softmax probability.
-For XGBoost, it is the maximum `predict_proba()` value. Confidence is not
-proof of correctness.
-
-### “What is SHAP?”
-
-SHAP decomposes a model output into feature contributions for a selected
-prediction. It is an explanation aid, not a causal proof.
-
-### “What is dataset shift?”
-
-It is mismatch between training/distribution and deployment/target data.
-It can come from different captures, devices, networks, feature distributions,
-class mix, or time.
-
-### “What is a flow key?”
-
-It is an identifier used to group related rows/flows. In the Unicauca binary
-flow-aware split, it helps keep rows from the same flow from appearing in
-multiple partitions.
-
-## 18. Recommended verification before presentation
-
-1. State task, dataset, class count, and split for every number.
-2. Distinguish within-dataset, target/cross-dataset, and binary tasks.
-3. Report seed mean and standard deviation.
-4. Disclose 5G capture limitations.
-5. Do not compare exact paper 99.96% unless exact protocol is verified.
-6. Do not call a dashboard softmax confidence an accuracy.
-7. Ensure repository and dashboard agree with the displayed saved JSON.
-
-## 19. First place to read code
-
-For a fast oral explanation, read in this order:
-
-1. `README.md`;
-2. `utils/preprocess.py`;
-3. `models/lightweight_dsc.py`;
-4. `models/baseline_cnn.py`;
-5. `train_and_eval.py`;
-6. `cross_dataset_runs.py`;
-7. `cross_dataset_xgb.py`;
-8. `unicauca_binary_improve.py`;
-9. `app.py`;
-10. `run_all.py`.
+```powershell
+& "E:\mini project\.venv314\Scripts\python.exe" -c "import torch, streamlit, xgboost, shap; print('Dependencies OK')"
+```
